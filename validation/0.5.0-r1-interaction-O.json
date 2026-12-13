@@ -1,0 +1,628 @@
+{
+  "package": "taffish-report-render",
+  "version": "0.5.0-r1",
+  "candidate": "O",
+  "date": "2026-12-13",
+  "published": false,
+  "release_status": "blocked_not_published",
+  "scope": "Same language controls for schema 0.2 reading and presentation; preserve the visible slide, history, zoom, bounded pan, ink and undo. Anonymous fixtures only.",
+  "parent_git_head": "a5e485ba79932c79420b53f79dae106231fec773",
+  "source_toml_sha256": "6bf4dbfb29bb9e0c89680e0da1ef86c7ae279265a8a0de05cf370bec69cf33e6",
+  "assets_and_tests_sha256": {
+    "python/taffish_report_render/assets/presentation-editorial.css": "6035b06f40203f12f9ffa2eb46ca3ae4865eb9b1de92fa68289fd91dc77aa936",
+    "python/taffish_report_render/assets/presentation.css": "acaceb3985cf1d85a517baed76649200de296d5cc89f18b203395cdefea3c855",
+    "python/taffish_report_render/assets/presentation.js": "f955cc73f4042b07790ee27c31c6bc9e056968d2e32ab620de6bebc16b49cafe",
+    "docs/interface.cwl": "da0e09a53be9bb9caad0e3e8cb287381d7d9624e31216161e1ffd04d66861f37",
+    "docker/Dockerfile": "a65b50ae5e98728667638d1228779439c333f4d0a9922644142941a5dc6876d8",
+    ".github/workflows/build-image.yml": "c1f2fa9d87561bb49447ce346dcb2d4d246fa0b1196d02eca10df6afbe5f12ca",
+    "taffish.toml": "b5ea60b04c3e6c79344d31905b0913b99bd4ab8f28d8def90ae095a9cb8f697a",
+    "tests/browser-edit-ink.cjs": "83f573c91a2dc35eea912fc448d6eb0a325b3f0da2c9022656ea2a6e8485b479",
+    "tests/browser-edit-interrupt.cjs": "59e23ac7b8240d469c2e497f74ff6e1f8707e3626181a7abafb1ad9ec1f4a43f",
+    "tests/browser-editorial.cjs": "f6eb70880fd24963c571232646757843b9d35c195bc461a017367a9edaf7b633",
+    "tests/browser-follow.cjs": "9f267958dc0af9750da3463330ab4c52f58fe8b0d3e4051a49a90dba4be462ce",
+    "tests/browser-igv.cjs": "42e2f9de0b6f7d655617d5bedf18d8bd522cae2974f3840b354c1f3fa616091f",
+    "tests/browser-ink.cjs": "d58d5cbfbaddb64d7b65b3bc6a184fac396d80620b51baa95a7452ba69a8dd1d",
+    "tests/browser-input.cjs": "20a44aed754ff61d9c6335c00be1b673aaa10c456cab23f030e14141a8dd0c0c",
+    "tests/browser-interaction.cjs": "38bd74dcefdbeea7dc14be28ce90f27732b8f3f749beae72ac752ba806e95755",
+    "tests/browser-journey.cjs": "d038b9e23d36cd0058ea15fa69ea9981281431e7868eb1bbdef3514455783024",
+    "tests/browser-language-variants.cjs": "bdb93c8997ef3997da49d81b4a77a844ab966ccfb927e2eec2dcd58af12b2d95",
+    "tests/browser-language.cjs": "6c5c74b345d6efc3a11ef1ccd29923c4f121b28735c82318e015b2af1b4a9751",
+    "tests/browser-lightbox.cjs": "16030292508edf1b77b288ae5acd29c222e6cf7e513a3633d4c5271b62f1498b",
+    "tests/browser-minimap.cjs": "0ff766200ed986e410d1ef1744fe2e3f9ac107f2574583e3bd69c7692effea9d",
+    "tests/browser-models.cjs": "4abfac37a82c2f7a33db6209b2d333b2396ea295ac7d3f33c6e3a160cee28ef1",
+    "tests/browser-palette.cjs": "45efa25424565773c3544becd00a76a633a2885aad3c6f1aee9a3b823dc708bb",
+    "tests/browser-presentation.cjs": "ce8870d634b0574d247694c2d594297bd75d1384bd8f16afe0f22319bdd16960",
+    "tests/browser-print.cjs": "edacccdb0b5127f16af5cf327aec0e6623cfc651ec701cf79d073e235b1ded88",
+    "tests/browser-reader.cjs": "2d56bd2a94f1f845cf7d71b06d0bd3cd9be98d42a0756438dd915462b2669f04",
+    "tests/browser-toc.cjs": "b06a8c801d8cfbd3ac4d3af74c20610f73d6fcf9b4f8c47f1f7aa5e52680b3fd",
+    "tests/browser-zoom.cjs": "d49370c8c2d34433bc1dea28709f77f6c842f4ce6e3506c9053354fdafe9a595",
+    "python/taffish_report_render/assets/palette.css": "1ab6d40e5682230882c0a14fbf5ab2f1f9e86c98fb7a534cf8d21ae7174e1923",
+    "python/taffish_report_render/assets/reader.js": "f1667204f8e1dffa7c73824f780bb49672dddf6522f72a6f23d3fc166aa66038",
+    "python/taffish_report_render/cli.py": "16eb7be2d5b8df690daedbefdf85633d7f24ee050f21223bdb93b5dea8238109",
+    "python/taffish_report_render/compiler.py": "d679004d0eb326e3efb68e4dde5e63612fdafb0621cb184e94ae86b608090e2c",
+    "python/taffish_report_render/inspection.py": "8345289128cb57874f1846a23e46c380eb927a80837d824535d65e561370ce18",
+    "python/taffish_report_render/palette.py": "79dac571b053ac2ec17c0cea92bc128d1c58066451451dd4a8cbe68d125e3657",
+    "python/taffish_report_render/spec.py": "8d86bf781563364cea82fbc33c6b4fad3db8bbad9e60c2b873e0894fc9396931",
+    "tests/test_palette.py": "cc724540b9720e2c406a666b3ec548f9b135aad9f2c14f2ac793a9d8539d5a19",
+    "tests/presentation-offline-smoke.py": "b8af6753ba50f9d4278f3938c4a082707572b2592aa36ef4c09c26db876e7fa4",
+    "python/taffish_report_render/assets/report.js": "237f6cc5cf1957711fcc8c85e4638d932a63b58ea1f04c95a485151dbed85a63",
+    "python/taffish_report_render/assets/reader.css": "ba7c9448652d125f79b4fb9fb9f425052921d2d73b6f22cdfa42e3e9851b1cd4",
+    "python/taffish_report_render/assets/reader-editorial.css": "5754cd544965a429c34f14abe592ae5102e37216d6c9c83b42c1cffc5a096829",
+    "python/taffish_report_render/reader.py": "97101bd4d3454db41cfa0dd0fc4b8ad3df83b9f02c5e1aa2beb1094ed9144c7d",
+    "tests/test_editorial.py": "5f8fd0dafd324225453b9d4450804d1868acee50d2b0999593eec1f89c96de87",
+    "tests/browser/mono.toml": "517499f5616fdc9943b32c25499065a667d5b136ef8ea2491e8c68c38b2f30e5",
+    "tests/browser/multi.toml": "61f53df6641a2fb852424e0f09d840452ac687694a30b5da6777613b339ed7c1",
+    "tests/browser/multi-classic.toml": "756cb0291084d76cc7596d16a3502cb4149cbf169a0397b921e7d81b3e93e615",
+    "tests/browser/journey.toml": "dc8e9ee362479e6762f1f6375ac5e2c3634e7bf6716c2582f1149b8e07c295f8",
+    "README.md": "17c6eec10d064227ebc251c9834529580938a8bfea1d3712a28cc7c55b3a6336",
+    "checklist.md": "f99ccd66a23de1dc7d44c37d7c1126587d4a0c61663fcfb57ddf92ddcc6b549f",
+    "docs/presentation.zh.md": "7b1605635121a69e51662bb08558a9a5fc386131e3c29c5376ce159ec77b18ac",
+    "docs/presentation.en.md": "96a43e565765d6f99d53bdf1202a771cebf39b4342fef3e9a85a0945052bac51",
+    "docs/report-spec.zh.md": "1fd9297543ce8b14d424212d4750c28da7f7e426d822abc6bb96c3c6614eae46",
+    "docs/report-spec.en.md": "f14a8eb2dafc139e8747b747fdec8dd7792729353fcd9716f136540de7a1f5e0",
+    "docs/releases/0.5.0-r1.md": "03345d67e9eb7fad9cbfd69f2ae7c6e19dfc14b6ee95315ffb6c5f0ecd1093d0",
+    "docs/help.md": "fb6ca523beac831a53c3ce0635d22298a0b57843631dadfdc69f6ee02c1710a5"
+  },
+  "samples": {
+    "preview-main": {
+      "file": "preview/main/report.html",
+      "sha256": "0660b2370d9de1e680f9d6b6d806d2746194942d27dba0469adbe3a513d21575",
+      "bytes": 781317,
+      "images": 20,
+      "assets": 19,
+      "theme": {
+        "preset": "editorial",
+        "mode": "light",
+        "palette": "taffish"
+      }
+    },
+    "preview-full": {
+      "file": "preview/full/report.html",
+      "sha256": "cf8cd02a5b6a83470525e45102e0a4b0dec6844428596339da75fabe363d2d9a",
+      "bytes": 1253210,
+      "images": 20,
+      "assets": 20,
+      "theme": {
+        "preset": "editorial",
+        "mode": "light",
+        "palette": "taffish"
+      }
+    },
+    "dark-main": {
+      "file": "dark/main/report.html",
+      "sha256": "b5b53313739d2184b526fdd536a4b0b83afb0575eff1a8105832337d63e2d69b",
+      "bytes": 781313,
+      "images": 20,
+      "assets": 19,
+      "theme": {
+        "preset": "editorial",
+        "mode": "dark",
+        "palette": "taffish"
+      }
+    },
+    "dark-full": {
+      "file": "dark/full/report.html",
+      "sha256": "6760a582976151fe6ff2ef3a1498ed8fd5f4cfc250041c659f2166e27afa22b9",
+      "bytes": 1253206,
+      "images": 20,
+      "assets": 20,
+      "theme": {
+        "preset": "editorial",
+        "mode": "dark",
+        "palette": "taffish"
+      }
+    },
+    "teal-main": {
+      "file": "teal/main/report.html",
+      "sha256": "d49d76afd77305711ddc6ed4dd4d523304638d5ba30dd2bc651e2806fc5a44ab",
+      "bytes": 781311,
+      "images": 20,
+      "assets": 19,
+      "theme": {
+        "preset": "editorial",
+        "mode": "light",
+        "palette": "teal"
+      }
+    },
+    "teal-full": {
+      "file": "teal/full/report.html",
+      "sha256": "465086fbc8d90a400277ba528415e8ea0227eee0d2381cd272c6d6c79bf6e08e",
+      "bytes": 1253204,
+      "images": 20,
+      "assets": 20,
+      "theme": {
+        "preset": "editorial",
+        "mode": "light",
+        "palette": "teal"
+      }
+    },
+    "custom-main": {
+      "file": "custom/main/report.html",
+      "sha256": "233b26ca9f3016fa704aca82612fbfb56f496e4d09556a1b41c46a9ae5e57fcf",
+      "bytes": 781728,
+      "images": 20,
+      "assets": 19,
+      "theme": {
+        "preset": "editorial",
+        "mode": "light",
+        "palette": "custom",
+        "light": {
+          "primary": "#70429b",
+          "accent": "#976332",
+          "background": "#f7f3fb"
+        },
+        "dark": {
+          "primary": "#d5afff",
+          "accent": "#f3c28f",
+          "background": "#181320"
+        }
+      }
+    },
+    "custom-full": {
+      "file": "custom/full/report.html",
+      "sha256": "72698559807da15ea149bda5dbb9865f3629135ad64de7c09684f16873eba758",
+      "bytes": 1253621,
+      "images": 20,
+      "assets": 20,
+      "theme": {
+        "preset": "editorial",
+        "mode": "light",
+        "palette": "custom",
+        "light": {
+          "primary": "#70429b",
+          "accent": "#976332",
+          "background": "#f7f3fb"
+        },
+        "dark": {
+          "primary": "#d5afff",
+          "accent": "#f3c28f",
+          "background": "#181320"
+        }
+      }
+    }
+  },
+  "source": {
+    "smoke": "PASS",
+    "unit": 82,
+    "interface": 4,
+    "strict_lint_and_semantic_round_trips": 4,
+    "verified_html": 8,
+    "asset_audits": 8,
+    "checks": [
+      "taf check",
+      "help and documentation",
+      "target/.gitkeep only",
+      "release notes in sync"
+    ]
+  },
+  "browser": {
+    "cases": 60,
+    "visits": 1740,
+    "geometry": 180960,
+    "reader": 7,
+    "palette": 60,
+    "language": 48,
+    "variants": 18,
+    "journey": 12,
+    "extras": 79,
+    "screens": 193,
+    "maxToolbarShift": 0,
+    "maxPanDrift": 0,
+    "geometry_scope": "Values compared against the first slide per case. The new language group is intentionally wider than the old single button. Chrome 1440x900 reference grid 23 checks per Chinese edition.",
+    "screens_scope": "language, variants, palette and extras only",
+    "engines": [
+      {
+        "engine": "chromium",
+        "browser": "159.0.8154.58",
+        "delta": 0,
+        "languageDelta": 0,
+        "contrast": 8.51514828809915,
+        "cases": 20,
+        "visits": 580,
+        "fullscreen": 20,
+        "images": 33
+      },
+      {
+        "engine": "webkit",
+        "browser": "26.5",
+        "delta": 0,
+        "languageDelta": 0,
+        "contrast": 8.51514828809915,
+        "cases": 20,
+        "visits": 580,
+        "fullscreen": 20,
+        "images": 33
+      },
+      {
+        "engine": "firefox",
+        "browser": "153.0",
+        "delta": 0,
+        "languageDelta": 0,
+        "contrast": 8.51514828809915,
+        "cases": 20,
+        "visits": 580,
+        "fullscreen": 0,
+        "images": 33
+      }
+    ],
+    "unchanged_vs_N": "Same default spec; all four palettes: views, TOC, layouts, non-HTML runtime resources, slide order and data preserved. Embedded report rebuilt.",
+    "motion": {
+      "translation_ms": 160,
+      "theme_ms": 200,
+      "slide_ms": 160,
+      "disabled": "reduced motion or print"
+    },
+    "camera": {
+      "checks": 60,
+      "zoomPercent": 200,
+      "basis": "same slide in the same layout; geometric annotation scales with canvas, not image object recognition"
+    },
+    "checks": [
+      {
+        "folder": "palette-main-chromium",
+        "checks": 10,
+        "screens": 8,
+        "frameColors": [
+          13,
+          13,
+          13,
+          13,
+          12,
+          12
+        ],
+        "pageFrames": [
+          11,
+          11,
+          11,
+          13
+        ],
+        "maxShift": 0
+      },
+      {
+        "folder": "palette-full-chromium",
+        "checks": 10,
+        "screens": 8,
+        "frameColors": [
+          13,
+          13,
+          13,
+          13,
+          13,
+          13
+        ],
+        "pageFrames": [
+          11,
+          11,
+          11,
+          10
+        ],
+        "maxShift": 0
+      },
+      {
+        "folder": "palette-main-webkit",
+        "checks": 10,
+        "screens": 8,
+        "frameColors": [
+          9,
+          7,
+          10,
+          14,
+          15,
+          15
+        ],
+        "pageFrames": [
+          12,
+          13,
+          12,
+          12
+        ],
+        "maxShift": 0
+      },
+      {
+        "folder": "palette-full-webkit",
+        "checks": 10,
+        "screens": 8,
+        "frameColors": [
+          8,
+          5,
+          4,
+          11,
+          15,
+          14
+        ],
+        "pageFrames": [
+          11,
+          11,
+          12,
+          10
+        ],
+        "maxShift": 0
+      },
+      {
+        "folder": "palette-main-firefox",
+        "checks": 10,
+        "screens": 8,
+        "frameColors": [
+          10,
+          6,
+          17,
+          4,
+          14,
+          17
+        ],
+        "pageFrames": [
+          7,
+          22,
+          21,
+          17
+        ],
+        "maxShift": 0
+      },
+      {
+        "folder": "palette-full-firefox",
+        "checks": 10,
+        "screens": 8,
+        "frameColors": [
+          16,
+          9,
+          15,
+          27,
+          17,
+          15
+        ],
+        "pageFrames": [
+          21,
+          16,
+          19,
+          21
+        ],
+        "maxShift": 0
+      },
+      {
+        "folder": "language-main-chromium",
+        "checks": 8,
+        "screens": 10,
+        "panDrift": 0,
+        "frames": [
+          14,
+          12,
+          11,
+          10,
+          11,
+          10,
+          11,
+          11,
+          13,
+          12,
+          12,
+          10,
+          9,
+          10,
+          10,
+          10
+        ]
+      },
+      {
+        "folder": "language-full-chromium",
+        "checks": 8,
+        "screens": 10,
+        "panDrift": 0,
+        "frames": [
+          14,
+          12,
+          11,
+          9,
+          11,
+          11,
+          11,
+          10,
+          14,
+          12,
+          12,
+          9,
+          10,
+          10,
+          10,
+          11
+        ]
+      },
+      {
+        "folder": "language-main-webkit",
+        "checks": 8,
+        "screens": 10,
+        "panDrift": 0,
+        "frames": [
+          13,
+          9,
+          10,
+          11,
+          9,
+          11,
+          11,
+          10,
+          13,
+          13,
+          10,
+          11,
+          10,
+          11,
+          8,
+          9
+        ]
+      },
+      {
+        "folder": "language-full-webkit",
+        "checks": 8,
+        "screens": 10,
+        "panDrift": 0,
+        "frames": [
+          11,
+          11,
+          10,
+          11,
+          9,
+          11,
+          9,
+          12,
+          12,
+          14,
+          9,
+          10,
+          9,
+          10,
+          10,
+          10
+        ]
+      },
+      {
+        "folder": "language-main-firefox",
+        "checks": 8,
+        "screens": 10,
+        "panDrift": 0,
+        "frames": [
+          21,
+          22,
+          10,
+          21,
+          17,
+          21,
+          18,
+          20,
+          13,
+          10,
+          13,
+          22,
+          20,
+          21,
+          22,
+          22
+        ]
+      },
+      {
+        "folder": "language-full-firefox",
+        "checks": 8,
+        "screens": 10,
+        "panDrift": 0,
+        "frames": [
+          11,
+          6,
+          14,
+          12,
+          6,
+          8,
+          4,
+          6,
+          15,
+          24,
+          16,
+          23,
+          18,
+          19,
+          21,
+          16
+        ]
+      },
+      {
+        "folder": "viewport-mono-chromium",
+        "checks": 2,
+        "screens": 4
+      },
+      {
+        "folder": "viewport-multi-chromium",
+        "checks": 2,
+        "screens": 4
+      },
+      {
+        "folder": "viewport-multi-classic-chromium",
+        "checks": 2,
+        "screens": 4
+      },
+      {
+        "folder": "viewport-mono-webkit",
+        "checks": 2,
+        "screens": 4
+      },
+      {
+        "folder": "viewport-multi-webkit",
+        "checks": 2,
+        "screens": 4
+      },
+      {
+        "folder": "viewport-multi-classic-webkit",
+        "checks": 2,
+        "screens": 4
+      },
+      {
+        "folder": "viewport-mono-firefox",
+        "checks": 2,
+        "screens": 4
+      },
+      {
+        "folder": "viewport-multi-firefox",
+        "checks": 2,
+        "screens": 4
+      },
+      {
+        "folder": "viewport-multi-classic-firefox",
+        "checks": 2,
+        "screens": 4
+      },
+      {
+        "folder": "interaction-full-chromium",
+        "checks": 7,
+        "screens": 4
+      },
+      {
+        "folder": "edit-ink-full-chromium",
+        "checks": 13,
+        "screens": 5
+      },
+      {
+        "folder": "edit-interrupt-full-chromium",
+        "checks": 9,
+        "screens": 0
+      },
+      {
+        "folder": "minimap-full-chromium",
+        "checks": 6,
+        "screens": 5
+      },
+      {
+        "folder": "zoom-full-chromium",
+        "checks": 13,
+        "screens": 5
+      },
+      {
+        "folder": "presentation-demo-main-chromium",
+        "checks": 10,
+        "screens": 5
+      },
+      {
+        "folder": "input-long-main-chromium",
+        "checks": 2,
+        "screens": 8
+      },
+      {
+        "folder": "presentation-long-full-chromium",
+        "checks": 14,
+        "screens": 8
+      },
+      {
+        "folder": "ink-main-chromium",
+        "checks": 5,
+        "screens": 9
+      }
+    ],
+    "recording_sha256": "57fb79b29487593cbc9e940f0da418d319f1d45ac191874051a0047068abfd29"
+  },
+  "exceptions": [
+    "Preliminary: old reader duration, missing ink, 6 px browser scroll anchoring drift, compact toolbar wrapping. Fixed before final samples.",
+    "Firefox headless fullscreen expanded the first 390 px multi-language test to desktop. Added a real viewport assertion, reran all nine variants; Firefox windowed layout and Chrome/WebKit fullscreen tested.",
+    "Legacy test fixture needed bilingual title metadata even with one language; preserved schema 0.1 rules."
+  ],
+  "not_verified": [
+    "new images, native architectures and wrapper backends",
+    "physical device, projection and independent manual review",
+    "publish and deployment"
+  ]
+}

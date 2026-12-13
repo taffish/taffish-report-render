@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 516.7273" width="550" height="406">
+<title>Riverside • five sectors, two midday shade profiles</title>
+<defs>
+  <linearGradient id="tint" x2=".05" y2="1"><stop stop-color="#bce2da"/><stop offset="1" stop-color="#42958f"/></linearGradient>
+  <linearGradient id="water" x2="0" y2="1"><stop stop-color="#a2d6dc"/><stop offset="1" stop-color="#378c9e"/></linearGradient>
+  <radialGradient id="sun" cx=".3" cy=".25" r=".75"><stop stop-color="#ffe4a6"/><stop offset="1" stop-color="#f0ab50"/></radialGradient>
+  <path id="shore" d="M197 211Q190 180 223 133T332 79Q411 56 456 82T486 182Q466 232 405 262T275 267Q211 254 197 211Z"/>
+  <clipPath id="bank"><use href="#shore"/></clipPath>
+</defs>
+<g fill="none" stroke="#cde5e0" stroke-width="1.5">
+  <path d="M59 74V48H85M615 48H641V74M57 178H168M532 178H643M350 31V59M350 292V320"/>
+  <ellipse cx="350" cy="171" rx="234" ry="120" transform="rotate(-14 350 171)" stroke-dasharray="2 9"/>
+  <path d="M54 340H646"/>
+</g>
+<use href="#shore" stroke="#b1d4c7" stroke-width="10" fill="url(#tint)"/>
+<g clip-path="url(#bank)">
+  <path fill="url(#water)" d="M193 151C260 156 249 233 328 236S401 123 504 155L495 211Q436 195 398 255T283 292L193 235Z"/>
+  <path d="M185 158C250 157 250 232 326 240S407 127 504 161M190 215C267 225 248 297 342 270S432 166 504 201" stroke="#d4f3eb" stroke-width="2" fill="none"/>
+  <path d="M199 130Q240 149 259 180T325 220Q362 224 389 181T482 142M271 111L367 71M272 246L382 227L423 246" fill="none" stroke="#e6f2cf" stroke-width="5"/>
+  <path d="M249 113Q320 186 380 135T445 139M234 187Q308 256 381 186T458 168" stroke="#ecf7f2" stroke-width="2" fill="none" stroke-dasharray="3 4"/>
+  <circle cx="284" cy="152" r="14" fill="#2a8578" stroke="#bbdccb" stroke-width="1.6"/>
+  <circle cx="299" cy="142" r="17" fill="#4c9c82" stroke="#bbdccb" stroke-width="1.6"/>
+  <circle cx="321" cy="129" r="20" fill="#7cb698" stroke="#bbdccb" stroke-width="1.6"/>
+  <circle cx="339" cy="117" r="14" fill="#146e66" stroke="#bbdccb" stroke-width="1.6"/>
+  <circle cx="351" cy="103" r="16" fill="#2a8578" stroke="#bbdccb" stroke-width="1.6"/>
+  <circle cx="376" cy="105" r="21" fill="#4c9c82" stroke="#bbdccb" stroke-width="1.6"/>
+  <circle cx="400" cy="102" r="14" fill="#7cb698" stroke="#bbdccb" stroke-width="1.6"/>
+  <circle cx="428" cy="108" r="21" fill="#146e66" stroke="#bbdccb" stroke-width="1.6"/>
+  <circle cx="455" cy="124" r="17" fill="#2a8578" stroke="#bbdccb" stroke-width="1.6"/>
+  <circle cx="469" cy="143" r="16" fill="#4c9c82" stroke="#bbdccb" stroke-width="1.6"/>
+  <circle cx="291" cy="204" r="17" fill="#7cb698" stroke="#bbdccb" stroke-width="1.6"/>
+  <circle cx="312" cy="201" r="16" fill="#146e66" stroke="#bbdccb" stroke-width="1.6"/>
+  <circle cx="331" cy="192" r="21" fill="#2a8578" stroke="#bbdccb" stroke-width="1.6"/>
+  <circle cx="350" cy="186" r="14" fill="#4c9c82" stroke="#bbdccb" stroke-width="1.6"/>
+  <circle cx="368" cy="199" r="20" fill="#7cb698" stroke="#bbdccb" stroke-width="1.6"/>
+  <circle cx="389" cy="190" r="17" fill="#146e66" stroke="#bbdccb" stroke-width="1.6"/>
+  <circle cx="411" cy="186" r="13" fill="#2a8578" stroke="#bbdccb" stroke-width="1.6"/>
+  <circle cx="427" cy="185" r="20" fill="#4c9c82" stroke="#bbdccb" stroke-width="1.6"/>
+  <circle cx="425" cy="152" r="14" fill="#7cb698" stroke="#bbdccb" stroke-width="1.6"/>
+  <path d="M231 147Q282 171 311 155T421 128L451 136" stroke="#ffe09d" stroke-width="5" fill="none"/>
+  <path d="M318 227L294 274M328 229L304 276" stroke="#ac6b32" stroke-width="2.5"/>
+</g>
+<use href="#shore" stroke="#e2f5e8" stroke-width="2" fill="none"/>
+<circle fill="url(#sun)" cx="452" cy="87" r="34"/>
+<g stroke="#efbe78" stroke-width="2"><path transform="rotate(0 452 87)" d="M452 45v-8"/><path transform="rotate(30 452 87)" d="M452 45v-8"/><path transform="rotate(60 452 87)" d="M452 45v-8"/><path transform="rotate(90 452 87)" d="M452 45v-8"/><path transform="rotate(120 452 87)" d="M452 45v-8"/><path transform="rotate(150 452 87)" d="M452 45v-8"/><path transform="rotate(180 452 87)" d="M452 45v-8"/><path transform="rotate(210 452 87)" d="M452 45v-8"/><path transform="rotate(240 452 87)" d="M452 45v-8"/><path transform="rotate(270 452 87)" d="M452 45v-8"/><path transform="rotate(300 452 87)" d="M452 45v-8"/><path transform="rotate(330 452 87)" d="M452 45v-8"/></g>
+<g font-family="Arial, sans-serif" font-size="26" font-weight="700">
+  <g fill="#067666"><text x="72" y="382">A</text><text x="72" y="406" font-size="18" font-weight="500">80%</text></g>
+  <g fill="#9d570c"><text x="72" y="452">C</text><text x="72" y="476" font-size="18" font-weight="500">20%</text></g>
+</g>
+<path stroke="#dceae8" d="M156 412H560M156 473H560" fill="none"/>
+<path stroke="#0a766a" stroke-width="3" fill="none" stroke-linejoin="round" d="M156,376 L257,371 L358,382 L459,373 L560,379"/><circle cx="156" cy="376" r="5" fill="#0a766a" stroke="white" stroke-width="1.5"/><circle cx="257" cy="371" r="5" fill="#0a766a" stroke="white" stroke-width="1.5"/><circle cx="358" cy="382" r="5" fill="#0a766a" stroke="white" stroke-width="1.5"/><circle cx="459" cy="373" r="5" fill="#0a766a" stroke="white" stroke-width="1.5"/><circle cx="560" cy="379" r="5" fill="#0a766a" stroke="white" stroke-width="1.5"/>
+<path stroke="#af6412" stroke-width="3" fill="none" stroke-linejoin="round" d="M156,451 L257,462 L358,467 L459,465 L560,451"/><circle cx="156" cy="451" r="5" fill="#af6412" stroke="white" stroke-width="1.5"/><circle cx="257" cy="462" r="5" fill="#af6412" stroke="white" stroke-width="1.5"/><circle cx="358" cy="467" r="5" fill="#af6412" stroke="white" stroke-width="1.5"/><circle cx="459" cy="465" r="5" fill="#af6412" stroke="white" stroke-width="1.5"/><circle cx="560" cy="451" r="5" fill="#af6412" stroke="white" stroke-width="1.5"/>
+</svg>

@@ -8,8 +8,17 @@
     if (!nav || !payload || !main) return;
     var index = JSON.parse(payload.textContent);
     var follow = index.interaction === "follow";
+    var shelf = document.querySelector('.trr-reader-slot');
+    function readingLine() {
+      var line = follow ? Math.min(180, window.innerHeight * 0.28) : Math.min(100, window.innerHeight * 0.15);
+      if (shelf) {
+        // A deep link lands just below the mobile controls with a 24px margin.
+        line = Math.max(line, window.TrrReader.offset() + 28);
+      }
+      return line;
+    }
     var byId = Object.create(null), links = Object.create(null), toggles = Object.create(null), branches = Object.create(null);
-    var positions = [], activeBody = null, pending = false;
+    var positions = [], activeBody = null, readingBody = null, pending = false;
     index.nodes.forEach(function (node) {
       byId[node.id] = node;
       var element = document.getElementById(node.id);
@@ -71,8 +80,12 @@
       if (follow && sidebar && link && !nav.contains(document.activeElement) &&
           window.getComputedStyle(sidebar).position === "sticky") {
         var bounds = sidebar.getBoundingClientRect(), item = link.getBoundingClientRect();
+        var top = bounds.top + 8;
+        if (shelf && !shelf.hasAttribute("data-static")) {
+          top += shelf.offsetHeight;
+        }
         if (item.bottom > bounds.bottom - 8) sidebar.scrollTop += item.bottom - bounds.bottom + 8;
-        else if (item.top < bounds.top + 8) sidebar.scrollTop += item.top - bounds.top - 8;
+        else if (item.top < top) sidebar.scrollTop += item.top - top;
       }
     }
     function measure() {
@@ -85,9 +98,13 @@
     function update() {
       pending = false;
       var best = positions[0];
-      var line = (follow ? Math.min(180, window.innerHeight * 0.28) : Math.min(100, window.innerHeight * 0.15)) - main.getBoundingClientRect().top;
+      var line = readingLine() - main.getBoundingClientRect().top;
       positions.forEach(function (p) { if (p.top <= line) best = p; });
       if (window.pageYOffset >= document.documentElement.scrollHeight - window.innerHeight - 4) best = positions[positions.length - 1];
+      // In a stacked layout the language control lives above the article.
+      // Scrolling back to the controls must not replace the last article
+      // position with the synthetic first entry used for sidebar highlighting.
+      if (best && positions[0].top <= line) readingBody = best.node.id;
       if (best) highlight(best.node);
     }
     function refresh() { measure(); update(); }
@@ -97,6 +114,7 @@
       node.ancestors.forEach(function (ancestor) { setOpen(ancestor, true); });
       if (scroll) element.scrollIntoView({ block: "start", behavior: "instant" });
       measure();
+      readingBody = id;
       highlight(node);
     }
     function hashId() {
@@ -126,7 +144,15 @@
     window.addEventListener("resize", refresh);
     window.addEventListener("load", fromHash);
     window.addEventListener("taffish-language-changed", function () {
-      var id = activeBody || hashId();
+      // The editorial chapter map can be several screens tall. While reading
+      // it, the first TOC entry is just a fallback, not the user's location.
+      if (shelf && positions[0] && positions[0].element.getBoundingClientRect().top > readingLine()) {
+        window.requestAnimationFrame(refresh);
+        return;
+      }
+      var sidebar = nav.closest(".report-sidebar");
+      var stacked = sidebar && window.getComputedStyle(sidebar).position !== "sticky";
+      var id = (stacked && readingBody) || activeBody || hashId();
       window.requestAnimationFrame(function () { if (id) navigate(id, true); else refresh(); });
     });
     // 表格展开、字体/图片加载及 viewer 布局变化都可能改变正文位置。

@@ -1,0 +1,53 @@
+<svg width="1040" height="720" viewBox="0 0 1040 720" xmlns="http://www.w3.org/2000/svg" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>不同时段的遮阴率（%） · Mean shade by time of day</title>
+
+<rect x="0" y="0" width="1040" height="720" rx="0" fill="#fff"/>
+<text x="26" y="50" text-anchor="start" font-size="33" font-weight="700" fill="#112e35">不同时段的遮阴率（%）</text>
+<text x="1014" y="48" text-anchor="end" font-size="22" font-weight="600" fill="#4b6570">Mean shade by time of day</text>
+<path d="M26 76h988" stroke="#d6e5e3" stroke-width="1.6" fill="none"/>
+<circle cx="185" cy="122" r="17" fill="#007c70" stroke="none" stroke-width="0"/>
+<text x="185" y="130" text-anchor="middle" font-size="22" font-weight="740" fill="white">A</text>
+<text x="216" y="131" text-anchor="start" font-size="25" font-weight="640" fill="#112e35">林下  Grove</text>
+<circle cx="455" cy="122" r="17" fill="#495aa4" stroke="none" stroke-width="0"/>
+<text x="455" y="130" text-anchor="middle" font-size="22" font-weight="740" fill="white">B</text>
+<text x="486" y="131" text-anchor="start" font-size="25" font-weight="640" fill="#112e35">水岸  Bank</text>
+<circle cx="725" cy="122" r="17" fill="#b8680e" stroke="none" stroke-width="0"/>
+<text x="725" y="130" text-anchor="middle" font-size="22" font-weight="740" fill="white">C</text>
+<text x="756" y="131" text-anchor="start" font-size="25" font-weight="640" fill="#112e35">广场  Plaza</text>
+<path d="M116 564h885" stroke="#98b8b4" stroke-width="2" fill="none"/>
+<text x="94" y="573" text-anchor="end" font-size="23" font-weight="550" fill="#4b6570">0%</text>
+<path d="M116 491h885" stroke="#d6e5e3" stroke-width="1.3" fill="none"/>
+<text x="94" y="500" text-anchor="end" font-size="23" font-weight="550" fill="#4b6570">20%</text>
+<path d="M116 418h885" stroke="#d6e5e3" stroke-width="1.3" fill="none"/>
+<text x="94" y="427" text-anchor="end" font-size="23" font-weight="550" fill="#4b6570">40%</text>
+<path d="M116 345h885" stroke="#d6e5e3" stroke-width="1.3" fill="none"/>
+<text x="94" y="354" text-anchor="end" font-size="23" font-weight="550" fill="#4b6570">60%</text>
+<path d="M116 272h885" stroke="#d6e5e3" stroke-width="1.3" fill="none"/>
+<text x="94" y="281" text-anchor="end" font-size="23" font-weight="550" fill="#4b6570">80%</text>
+<path d="M116 199h885" stroke="#d6e5e3" stroke-width="1.3" fill="none"/>
+<text x="94" y="208" text-anchor="end" font-size="23" font-weight="550" fill="#4b6570">100%</text>
+<rect x="157" y="235.5" width="64" height="328.5" rx="3" fill="#007c70"/>
+<text x="189" y="221.5" text-anchor="middle" font-size="29" font-weight="700" fill="#007c70">90</text>
+<rect x="230" y="290.25" width="64" height="273.75" rx="3" fill="#495aa4"/>
+<text x="262" y="276.25" text-anchor="middle" font-size="29" font-weight="700" fill="#495aa4">75</text>
+<rect x="303" y="363.25" width="64" height="200.75" rx="3" fill="#b8680e"/>
+<text x="335" y="349.25" text-anchor="middle" font-size="29" font-weight="700" fill="#b8680e">55</text>
+<text x="262" y="612" text-anchor="middle" font-size="28" font-weight="650" fill="#112e35">08:00</text>
+<rect x="451" y="272" width="64" height="292" rx="3" fill="#007c70"/>
+<text x="483" y="258" text-anchor="middle" font-size="29" font-weight="700" fill="#007c70">80</text>
+<rect x="524" y="381.5" width="64" height="182.5" rx="3" fill="#495aa4"/>
+<text x="556" y="367.5" text-anchor="middle" font-size="29" font-weight="700" fill="#495aa4">50</text>
+<rect x="597" y="491" width="64" height="73" rx="3" fill="#b8680e"/>
+<text x="629" y="477" text-anchor="middle" font-size="29" font-weight="700" fill="#b8680e">20</text>
+<text x="556" y="612" text-anchor="middle" font-size="28" font-weight="650" fill="#112e35">12:00</text>
+<rect x="745" y="253.75" width="64" height="310.25" rx="3" fill="#007c70"/>
+<text x="777" y="239.75" text-anchor="middle" font-size="29" font-weight="700" fill="#007c70">85</text>
+<rect x="818" y="326.75" width="64" height="237.25" rx="3" fill="#495aa4"/>
+<text x="850" y="312.75" text-anchor="middle" font-size="29" font-weight="700" fill="#495aa4">65</text>
+<rect x="891" y="399.75" width="64" height="164.25" rx="3" fill="#b8680e"/>
+<text x="923" y="385.75" text-anchor="middle" font-size="29" font-weight="700" fill="#b8680e">45</text>
+<text x="850" y="612" text-anchor="middle" font-size="28" font-weight="650" fill="#112e35">16:00</text>
+<path d="M26 646h988" stroke="#d6e5e3" stroke-width="1.6" fill="none"/>
+<text x="26" y="689" text-anchor="start" font-size="22" font-weight="550" fill="#4b6570">五个等长路段的均值   /   Mean of five equal segments</text>
+<text x="1014" y="689" text-anchor="end" font-size="20" font-weight="540" fill="#4b6570">合成示例   /   Synthetic     03</text>
+</svg>

@@ -1,0 +1,531 @@
+{
+  "package": "taffish-report-render",
+  "version": "0.5.0-r1",
+  "candidate": "J",
+  "date": "2026-12-13",
+  "published": false,
+  "release_status": "blocked_not_published",
+  "scope": "Segment-wise laser glow and fading only; synthetic offline reports, unpublished source",
+  "parent_git_head": "a5e485ba79932c79420b53f79dae106231fec773",
+  "source_toml_sha256": "6bf4dbfb29bb9e0c89680e0da1ef86c7ae279265a8a0de05cf370bec69cf33e6",
+  "assets_and_tests_sha256": {
+    "python/taffish_report_render/assets/presentation-editorial.css": "37db7fad0646c44607c8d00f555483abfbb7b5628fb623e7b718271fef81f058",
+    "python/taffish_report_render/assets/presentation.css": "e58a9310b9fcc3de7fd57e90a8e7e92f6dcdecbeb344a3da0829bf7dc9c4a2b8",
+    "python/taffish_report_render/assets/presentation.js": "3c0c55b20ce5ce5b91c4dd648711e1d037d6939e8da41ac837690efc2b88f0e8",
+    "docs/interface.cwl": "da0e09a53be9bb9caad0e3e8cb287381d7d9624e31216161e1ffd04d66861f37",
+    "docker/Dockerfile": "a65b50ae5e98728667638d1228779439c333f4d0a9922644142941a5dc6876d8",
+    ".github/workflows/build-image.yml": "c1f2fa9d87561bb49447ce346dcb2d4d246fa0b1196d02eca10df6afbe5f12ca",
+    "taffish.toml": "b5ea60b04c3e6c79344d31905b0913b99bd4ab8f28d8def90ae095a9cb8f697a",
+    "tests/browser-editorial.cjs": "bbfdb7ff14a59754d63ca55a8c289453ab2af1bc49c75976877f9cea1b87b679",
+    "tests/browser-ink.cjs": "bf1c373859469b2e8fb9eb904a981dc425361c3554492d8ee428aa1f127ec47b",
+    "tests/browser-input.cjs": "8d41c55de00c86f139a8e61abd26cf60e2412d649ce7ad2ba6fcea86756cf94d",
+    "tests/browser-interaction.cjs": "38bd74dcefdbeea7dc14be28ce90f27732b8f3f749beae72ac752ba806e95755",
+    "tests/browser-presentation.cjs": "28adb780d1408476501575fb334908a0a9fd7b050056d8a118815ed33318682c",
+    "tests/browser-zoom.cjs": "d49370c8c2d34433bc1dea28709f77f6c842f4ce6e3506c9053354fdafe9a595"
+  },
+  "source": {
+    "unit": 75,
+    "interface_tests": 4,
+    "interface_revision": 3,
+    "smoke": true,
+    "validate_spec": true,
+    "lint_strict": "0 errors, 0 warnings",
+    "migration": "Deep equality JSON to TOML to JSON, including array order. Not byte-identical: object key order.",
+    "taf_check": true,
+    "app_docs": true,
+    "target": [
+      ".gitkeep"
+    ]
+  },
+  "editorial": {
+    "main": {
+      "sha256": "90b97c4652a78eb254303007dc652e28502dc21567aaa381c77f59c52b90233a",
+      "bytes": 742439,
+      "validated": "ok",
+      "integrity": "verified",
+      "index_entries": 19,
+      "all_files_ok": true,
+      "data_images": 20,
+      "embedded_subreports": 0
+    },
+    "full": {
+      "sha256": "432db7be684f6e1e8b76800308d98bfd98412efcca3aa94474ca4aff24be151d",
+      "bytes": 1195676,
+      "validated": "ok",
+      "integrity": "verified",
+      "index_entries": 20,
+      "all_files_ok": true,
+      "data_images": 20,
+      "embedded_subreports": 1
+    }
+  },
+  "browser": {
+    "result": "PASS",
+    "offline": true,
+    "layout": [
+      {
+        "engine": "chromium",
+        "delta": 0,
+        "browser": "159.0.8154.58",
+        "contrast": 9.140628977782141,
+        "geometry": [
+          {
+            "key": "main-zh-1440x900",
+            "count": 23,
+            "delta": 0
+          },
+          {
+            "key": "full-zh-1440x900",
+            "count": 23,
+            "delta": 0
+          }
+        ],
+        "visits": 580,
+        "images": 33,
+        "layouts": 20,
+        "journeys": 20,
+        "fullscreen": 20,
+        "network": 0
+      },
+      {
+        "engine": "webkit",
+        "delta": 0,
+        "browser": "26.5",
+        "contrast": 9.140628977782141,
+        "geometry": [],
+        "visits": 580,
+        "images": 33,
+        "layouts": 20,
+        "journeys": 20,
+        "fullscreen": 20,
+        "network": 0
+      },
+      {
+        "engine": "firefox",
+        "delta": 0,
+        "browser": "153.0",
+        "contrast": 9.140628977782141,
+        "geometry": [],
+        "visits": 580,
+        "images": 33,
+        "layouts": 20,
+        "journeys": 20,
+        "fullscreen": 0,
+        "network": 0
+      }
+    ],
+    "checks": 168,
+    "checks_by_suite": {
+      "ink": 20,
+      "zoom": 91,
+      "interaction": 14,
+      "input": 4,
+      "presentation": 39
+    },
+    "focus": {
+      "assertions": 2716,
+      "progress_steps": 204,
+      "resize_states": 39,
+      "header_sizes": 28,
+      "canvas_combinations": 132
+    },
+    "warnings": [
+      "THREE legacy lighting deprecation",
+      "Firefox intentional windowed fallback and scroll-linked positioning"
+    ],
+    "limitations": [
+      "Headless browser fullscreen and simulated touch are not physical device tests.",
+      "Desktop geometry is not pixel or scientific equivalence."
+    ],
+    "geometry_basis": "21 retained reference boxes, 2 revised cross-slide positions. Delta in CSS px, 26 common boxes across all slides per configuration.",
+    "cross_slide": {
+      "chrome_configs": 16,
+      "visits": 464,
+      "states": 1392,
+      "max_delta_px": 0,
+      "long_scroll_draws": 7,
+      "compared_with_I": {
+        "coordinates": 158008,
+        "different": 0
+      }
+    },
+    "arrow": {
+      "fill": "rgb(255, 38, 0)",
+      "length_px": 688,
+      "mask_iou": 0.9827453142227123,
+      "method": "Chrome sRGB, reference-fitted subpixel endpoints; not pixel identity.",
+      "identical_screenshot_to_I": true
+    },
+    "laser": {
+      "lifetime_ms": 2500,
+      "bright_ms": 400,
+      "profile": "Each sample ages independently; releasing stops input. No fixed pixel cutoff.",
+      "sampling": "Actual frame times in ms and cross-section alpha sums. No physical luminance measurement.",
+      "runs": [
+        {
+          "key": "ink-main-chromium",
+          "width": 1440,
+          "drag": 840,
+          "span": 750,
+          "visible": 750,
+          "maxGap": 0,
+          "join_spikes": 0,
+          "turn": {
+            "before": 7,
+            "old": 6.65,
+            "fresh": 29,
+            "off": 0
+          },
+          "samples": [
+            {
+              "input": "released",
+              "ms": [
+                83,
+                333,
+                1200,
+                2100,
+                2750
+              ],
+              "energy": [
+                10.26,
+                10.26,
+                7.55,
+                0.98,
+                0
+              ]
+            },
+            {
+              "input": "held",
+              "ms": [
+                84,
+                334,
+                1200,
+                2100,
+                2750
+              ],
+              "energy": [
+                10.26,
+                10.26,
+                7.55,
+                0.99,
+                0
+              ]
+            },
+            {
+              "input": "touch",
+              "ms": [
+                84,
+                333,
+                1201,
+                2100,
+                2750
+              ],
+              "energy": [
+                8.27,
+                8.27,
+                6,
+                0.74,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "key": "ink-full-chromium",
+          "width": 1440,
+          "drag": 840,
+          "span": 750,
+          "visible": 750,
+          "maxGap": 0,
+          "join_spikes": 0,
+          "turn": {
+            "before": 7.07,
+            "old": 6.67,
+            "fresh": 29,
+            "off": 0
+          },
+          "samples": [
+            {
+              "input": "released",
+              "ms": [
+                83,
+                333,
+                1200,
+                2100,
+                2750
+              ],
+              "energy": [
+                10.26,
+                10.26,
+                7.55,
+                0.99,
+                0
+              ]
+            },
+            {
+              "input": "held",
+              "ms": [
+                84,
+                334,
+                1200,
+                2101,
+                2750
+              ],
+              "energy": [
+                10.26,
+                10.26,
+                7.38,
+                0.9,
+                0
+              ]
+            },
+            {
+              "input": "touch",
+              "ms": [
+                83,
+                334,
+                1200,
+                2100,
+                2750
+              ],
+              "energy": [
+                8.27,
+                8.27,
+                5.88,
+                0.62,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "key": "ink-main-webkit",
+          "width": 1440,
+          "drag": 840,
+          "span": 750,
+          "visible": 750,
+          "maxGap": 0,
+          "join_spikes": 0,
+          "turn": {
+            "before": 7.11,
+            "old": 6.9,
+            "fresh": 29,
+            "off": 0
+          },
+          "samples": [
+            {
+              "input": "released",
+              "ms": [
+                86,
+                331,
+                1206,
+                2109,
+                2765
+              ],
+              "energy": [
+                10.26,
+                10.26,
+                7.44,
+                0.91,
+                0
+              ]
+            },
+            {
+              "input": "held",
+              "ms": [
+                81,
+                332,
+                1210,
+                2107,
+                2761
+              ],
+              "energy": [
+                10.26,
+                10.26,
+                7.38,
+                0.91,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "key": "ink-full-webkit",
+          "width": 1440,
+          "drag": 840,
+          "span": 750,
+          "visible": 750,
+          "maxGap": 0,
+          "join_spikes": 0,
+          "turn": {
+            "before": 7.17,
+            "old": 6.98,
+            "fresh": 29,
+            "off": 0
+          },
+          "samples": [
+            {
+              "input": "released",
+              "ms": [
+                80,
+                341,
+                1209,
+                2106,
+                2750
+              ],
+              "energy": [
+                10.26,
+                10.26,
+                7.32,
+                0.86,
+                0
+              ]
+            },
+            {
+              "input": "held",
+              "ms": [
+                91,
+                342,
+                1206,
+                2108,
+                2756
+              ],
+              "energy": [
+                10.26,
+                10.26,
+                7.44,
+                0.91,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "key": "ink-main-firefox",
+          "width": 1366,
+          "drag": 840,
+          "span": 750,
+          "visible": 750,
+          "maxGap": 0,
+          "join_spikes": 0,
+          "turn": {
+            "before": 7.04,
+            "old": 6.95,
+            "fresh": 29,
+            "off": 0
+          },
+          "samples": [
+            {
+              "input": "released",
+              "ms": [
+                81,
+                331,
+                1205,
+                2104,
+                2750
+              ],
+              "energy": [
+                10.25,
+                10.25,
+                7.37,
+                0.79,
+                0
+              ]
+            },
+            {
+              "input": "held",
+              "ms": [
+                90,
+                332,
+                1203,
+                2104,
+                2752
+              ],
+              "energy": [
+                10.25,
+                10.25,
+                7.4,
+                0.82,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "key": "ink-full-firefox",
+          "width": 1366,
+          "drag": 840,
+          "span": 750,
+          "visible": 750,
+          "maxGap": 0,
+          "join_spikes": 0,
+          "turn": {
+            "before": 7,
+            "old": 6.95,
+            "fresh": 29,
+            "off": 0
+          },
+          "samples": [
+            {
+              "input": "released",
+              "ms": [
+                86,
+                330,
+                1201,
+                2275,
+                2751
+              ],
+              "energy": [
+                10.25,
+                10.25,
+                7.37,
+                0.17,
+                0
+              ]
+            },
+            {
+              "input": "held",
+              "ms": [
+                80,
+                334,
+                1201,
+                2110,
+                2756
+              ],
+              "energy": [
+                10.25,
+                10.25,
+                7.37,
+                0.79,
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "chrome_raf_ms": [
+        {
+          "theme": "light",
+          "scale": 1,
+          "frames": 173,
+          "median": 16.7,
+          "p95": 16.8,
+          "worst": 16.8
+        },
+        {
+          "theme": "dark",
+          "scale": 2,
+          "frames": 161,
+          "median": 16.7,
+          "p95": 16.7,
+          "worst": 16.8
+        }
+      ]
+    }
+  },
+  "pending": [
+    "J-specific image build, native platforms, real launchers and three backends",
+    "Independent review, system fullscreen, physical input, assistive technology and print",
+    "Final tree, publishing client and release authorization"
+  ]
+}

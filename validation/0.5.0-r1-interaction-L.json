@@ -1,0 +1,128 @@
+{
+  "package": "taffish-report-render",
+  "version": "0.5.0-r1",
+  "candidate": "L",
+  "date": "2026-12-13",
+  "published": false,
+  "release_status": "blocked_not_published",
+  "scope": "Pen cursor and color, selectable geometric marks with undo, responsive full-slide minimap. Anonymous browser fixtures only.",
+  "parent_git_head": "a5e485ba79932c79420b53f79dae106231fec773",
+  "source_toml_sha256": "6bf4dbfb29bb9e0c89680e0da1ef86c7ae279265a8a0de05cf370bec69cf33e6",
+  "assets_and_tests_sha256": {
+    "python/taffish_report_render/assets/presentation-editorial.css": "37db7fad0646c44607c8d00f555483abfbb7b5628fb623e7b718271fef81f058",
+    "python/taffish_report_render/assets/presentation.css": "e83a0438013ba66f37628a0c1fab824e2fdeb1245d92865b18576297a920e39d",
+    "python/taffish_report_render/assets/presentation.js": "d7982fe27ffc39dee6d78a9130a9290900b61c820a25b0432a0e8602bc62c8df",
+    "docs/interface.cwl": "da0e09a53be9bb9caad0e3e8cb287381d7d9624e31216161e1ffd04d66861f37",
+    "docker/Dockerfile": "a65b50ae5e98728667638d1228779439c333f4d0a9922644142941a5dc6876d8",
+    ".github/workflows/build-image.yml": "c1f2fa9d87561bb49447ce346dcb2d4d246fa0b1196d02eca10df6afbe5f12ca",
+    "taffish.toml": "b5ea60b04c3e6c79344d31905b0913b99bd4ab8f28d8def90ae095a9cb8f697a",
+    "tests/browser-edit-ink.cjs": "fc397e21eda0a6d516a5cdd84d90c9956028b160e32738d0b3e1791fb6fefb07",
+    "tests/browser-editorial.cjs": "bbfdb7ff14a59754d63ca55a8c289453ab2af1bc49c75976877f9cea1b87b679",
+    "tests/browser-follow.cjs": "9f267958dc0af9750da3463330ab4c52f58fe8b0d3e4051a49a90dba4be462ce",
+    "tests/browser-igv.cjs": "42e2f9de0b6f7d655617d5bedf18d8bd522cae2974f3840b354c1f3fa616091f",
+    "tests/browser-ink.cjs": "2aed3c221635bd639286445b44ce98853b610e54726a6e2c5bda6bd479b27a56",
+    "tests/browser-input.cjs": "8d41c55de00c86f139a8e61abd26cf60e2412d649ce7ad2ba6fcea86756cf94d",
+    "tests/browser-interaction.cjs": "38bd74dcefdbeea7dc14be28ce90f27732b8f3f749beae72ac752ba806e95755",
+    "tests/browser-journey.cjs": "544a8e0f93ac4938694b54d392480d28309338cd0c517317203f6c3d0fda055c",
+    "tests/browser-lightbox.cjs": "16030292508edf1b77b288ae5acd29c222e6cf7e513a3633d4c5271b62f1498b",
+    "tests/browser-minimap.cjs": "0ff766200ed986e410d1ef1744fe2e3f9ac107f2574583e3bd69c7692effea9d",
+    "tests/browser-models.cjs": "4abfac37a82c2f7a33db6209b2d333b2396ea295ac7d3f33c6e3a160cee28ef1",
+    "tests/browser-presentation.cjs": "28adb780d1408476501575fb334908a0a9fd7b050056d8a118815ed33318682c",
+    "tests/browser-print.cjs": "edacccdb0b5127f16af5cf327aec0e6623cfc651ec701cf79d073e235b1ded88",
+    "tests/browser-reader.cjs": "2d56bd2a94f1f845cf7d71b06d0bd3cd9be98d42a0756438dd915462b2669f04",
+    "tests/browser-toc.cjs": "b06a8c801d8cfbd3ac4d3af74c20610f73d6fcf9b4f8c47f1f7aa5e52680b3fd",
+    "tests/browser-zoom.cjs": "d49370c8c2d34433bc1dea28709f77f6c842f4ce6e3506c9053354fdafe9a595"
+  },
+  "editorial": {
+    "main": {
+      "sha256": "a18a0832dfe74872f5470bce214b3a2b46cbc572a456fac167d7cb454316103e",
+      "bytes": 757900,
+      "validated": "ok",
+      "integrity": "verified",
+      "index_entries": 19,
+      "all_files_ok": true,
+      "data_images": 20,
+      "embedded_subreports": 0
+    },
+    "full": {
+      "sha256": "24e8917b3518b673562f3b28a8bf6c5ab641b1d7c553c603c1fb052b62eba2a5",
+      "bytes": 1211137,
+      "validated": "ok",
+      "integrity": "verified",
+      "index_entries": 20,
+      "all_files_ok": true,
+      "data_images": 20,
+      "embedded_subreports": 1
+    }
+  },
+  "source": {
+    "unit": 75,
+    "interface_tests": 4,
+    "smoke": true,
+    "validate_spec": true,
+    "lint_strict": "0 errors, 0 warnings",
+    "migration": "TOML to JSON to TOML to JSON, deep-equal JSON objects including array order.",
+    "taf_check": true,
+    "app_docs": true
+  },
+  "browser": {
+    "result": "PASS",
+    "offline": true,
+    "suites": 33,
+    "checks": 276,
+    "cases": 60,
+    "visits": 1740,
+    "screenshots": 288,
+    "browsers": [
+      {
+        "engine": "chromium",
+        "version": "159.0.8154.58",
+        "cases": 20,
+        "fullscreen_cases": 20,
+        "visits": 580
+      },
+      {
+        "engine": "webkit",
+        "version": "26.5",
+        "cases": 20,
+        "fullscreen_cases": 20,
+        "visits": 580
+      },
+      {
+        "engine": "firefox",
+        "version": "153.0",
+        "cases": 20,
+        "fullscreen_cases": 0,
+        "visits": 580
+      }
+    ],
+    "new_tests": {
+      "edit_ink": 60,
+      "minimap": 36
+    },
+    "baseline_K": {
+      "equal_geometry_values": 180960,
+      "same_reference_arrow_screenshot": true,
+      "reference_iou": 0.9827453142227123
+    },
+    "laser_sweeps": [
+      750,
+      750,
+      750,
+      750,
+      750,
+      750
+    ],
+    "negative_control_K": [
+      "No editing handles",
+      "Desktop zoom navigator too small"
+    ],
+    "recording_sha256": "af602982055d186df3bb35c076073ee91dc24c543087d56e9e39f074ae3c631a"
+  },
+  "limits": [
+    "Browser fullscreen and simulated touch are not physical devices or independent human review. Firefox size matrices run windowed.",
+    "Model overview uses static traces. No separate live 3D view in the navigator.",
+    "Candidate L image, native platforms, wrappers, backends, release chain and deployment not verified or inherited. No publish.",
+    "Separate update queue and handoff mismatch reported by workspace docs state check."
+  ]
+}

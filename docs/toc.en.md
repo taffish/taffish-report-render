@@ -1,6 +1,8 @@
 # 0.4.1 table of contents and reading compatibility
 
-Applies to the `0.4.1-r1` candidate, not a publication announcement. Pin the full
+See also [0.5.0 reading, presentation and editions](presentation.en.md).
+
+Applies to the `0.5.0-r1` candidate, not a publication announcement. Pin the full
 renderer identity and check its actual version: 0.3.3 does not understand this DSL.
 
 The body remains a flat ordered `sections` array. TOC configuration never moves,

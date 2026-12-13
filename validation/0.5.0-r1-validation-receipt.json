@@ -1,0 +1,178 @@
+{
+  "package": "taffish-report-render",
+  "version": "0.5.0-r1",
+  "baseline": "a5e485ba79932c79420b53f79dae106231fec773",
+  "release_status": "blocked_not_published",
+  "candidate_commit": null,
+  "template": "taffish-flow-report-render-0.5",
+  "schemas": [
+    "0.1",
+    "0.2"
+  ],
+  "candidate_image": "ghcr.io/taffish/taffish-report-render:0.5.0-r1",
+  "runtime_inputs_archive_sha256": "675427922571ffc0eb50e32cd7033979d4279f1e01e3e10755076be707b5604c",
+  "workflow": {
+    "status": "unchanged_fresh_template_match",
+    "mode": "100644",
+    "sha256": "c1f2fa9d87561bb49447ce346dcb2d4d246fa0b1196d02eca10df6afbe5f12ca"
+  },
+  "wrapper": {
+    "sha256": "27fd92cf9a505c09b822dec9e3ac2e76b9bf831f8367aaba7d91b822c31d4360",
+    "calls_per_combination": 39,
+    "paths": "single line; use literal quoting in launcher arguments",
+    "core_version": "0.12.0",
+    "tested": [
+      "linux/arm64:docker",
+      "linux/arm64:podman",
+      "linux/amd64:docker",
+      "linux/amd64:podman",
+      "linux/amd64:apptainer"
+    ],
+    "total_calls": 195
+  },
+  "interface": {
+    "profile": "help-v1-draft5",
+    "sha256": "07bf148cfde0fa643c650a6d2bcf0dfddc2d0112a0cdac6d3375e08a5f5ca4b5",
+    "processes": 19,
+    "examples": 35,
+    "scope": "candidate E rebuilt Docker arm64: 35 examples, 9 extra, 7 negative; no external registration"
+  },
+  "source": {
+    "unit": 71,
+    "smoke": "PASS",
+    "old_body_toc_comparison": 8,
+    "real_run": {
+      "status": "PASS",
+      "flows": 6,
+      "components": 8,
+      "additional_real_dual_edition": {
+        "editions": 2,
+        "decks_per_edition": 2,
+        "slides_per_edition": 2
+      }
+    }
+  },
+  "browser": {
+    "reader_groups": {
+      "chromium": 7,
+      "webkit": 7,
+      "firefox": 7
+    },
+    "final_chromium_slide_visits": 2592,
+    "ngl_stress_cycles_per_engine": 20,
+    "webkit_context_quota": "fixed_and_retested",
+    "offline": "no unsolicited requests observed",
+    "human_visual_review": "partial",
+    "legacy": {
+      "manual": 14,
+      "follow": 30,
+      "continuous_samples": 1540,
+      "negative_041": "reproduced lost position at 390px",
+      "fix": "preserve last body position when returning to the language control",
+      "fixed_band": "48 steady-state checks and 1540 continuous scroll samples; preserve no-toc follow"
+    },
+    "print": {
+      "reports": 4,
+      "automated_pages": 510,
+      "all_pages_rasterized": true,
+      "payload_rows_per_language": 8,
+      "long_table_rows_checked_per_language": 90,
+      "native_focus_restored": true,
+      "visual": "contact sheets and key pages; no human signoff"
+    },
+    "journey": {
+      "engines": 3,
+      "editions": 2,
+      "languages": 2,
+      "cases_passed": 12,
+      "negative_control": "inverted observation order rejected"
+    },
+    "zoom": "Chromium per-tab 100->200->100%, zh/en, main/full",
+    "scope": "Final E: 14 presentation/model groups, 3 reader engines, both editions with 6 exit sequences and focus contrast, 112 accessibility/theme and 24 mixed checks. 17 paired HTML files differed only in presentation.js and corresponding seals. TOC, print, zoom, journey, media and 300-cycle evidence retained from before the last fullscreen-only fix; not reattributed to the later bytes.",
+    "igv": "embedded/linked, repeated toggles, original download checksums and no unsolicited requests. External review requires explicit opt-in."
+  },
+  "performance": {
+    "controlled_idle_host": false,
+    "scope": "Two complete independent batches, fixed inputs, Chrome, host, warmup, rotation, 5 repetitions and budgets. Dedicated 100 ms libproc tree observer replaces repeated ps for the second batch. No filtering or pooled results.",
+    "prior_ps": {
+      "original": {
+        "passed": 23,
+        "observations": 24,
+        "sampling_flags": 9
+      },
+      "legacy": {
+        "passed": 3,
+        "observations": 4,
+        "sampling_flags": 1
+      }
+    },
+    "release": "Before the fullscreen-only adjustment, 300 cycles without forced collection in the loop: 1 page and 0 active models after each close. Process tree RSS 684.34 MiB warm, 782.59 last, 738.86 after idle, 738.77 after final GC. Not a leak-free guarantee.",
+    "original": {
+      "passed": 24,
+      "observations": 24,
+      "runs": 55,
+      "sampling_flags": 0,
+      "host_idle_percent_median": 1.5884318650758051,
+      "exceptions": []
+    },
+    "legacy": {
+      "passed": 4,
+      "observations": 4,
+      "runs": 12,
+      "sampling_flags": 0,
+      "host_idle_percent_median": 3.1438838334211514,
+      "exceptions": []
+    },
+    "status": "numeric_pass_dedicated_sampler_shared_host"
+  },
+  "images": {
+    "linux/amd64": {
+      "native": true,
+      "host": "xjp",
+      "id": "sha256:3a6aafd70146acdbf7294385c546e17ea3227c0b561c3195b23aab7d648c0ba4",
+      "bytes": 51100334,
+      "files_verified": 70,
+      "probes": {
+        "docker": 82,
+        "podman": 82,
+        "apptainer": 27
+      },
+      "sif_sha256": "7947cf71076804e78e453adf9a8b4667c4f10225db10c8aa0d54f9c135a6a0eb",
+      "archive_sha256": "4c903267fe1e1ecb7d2f9c4882e101b8502fc85efef16ac44204fbe94f6c4da1"
+    },
+    "linux/arm64": {
+      "native": true,
+      "id": "sha256:c1fb61fa67022b4d98c6732f5ada81c48a1235bf923f09f8e3c82c195284a886",
+      "bytes": 57610099,
+      "files_verified": 70,
+      "probes": {
+        "docker": 82,
+        "podman": 82
+      },
+      "archive_sha256": "4683314caa85413a2b6b66ae31110b28eb5dc77c938b13d951e8f2bb6f115b97"
+    }
+  },
+  "pending": [
+    "controlled low-load B12 and sustained resource assessment",
+    "physical touch/trackpad, OS-level fullscreen, accessibility and full visual print signoff",
+    "independent reader and author walkthrough",
+    "maintainer approval"
+  ],
+  "published": false,
+  "deployed": false,
+  "scientific_acceptance": false,
+  "total_runtime_probes": 355,
+  "freeze": "R09 dry-run, final source manifest and target clearance attested separately outside this tree",
+  "candidate": "E",
+  "previous_candidate_B": {
+    "scope": "before narrow-screen reading position fix; not C evidence",
+    "probes": 355,
+    "wrapper_calls": 195,
+    "architectures": [
+      "native linux/amd64 xjp",
+      "native linux/arm64"
+    ]
+  },
+  "previous_candidate_C": "Native gates later passed; blocked for missing table units, page references and agenda artwork, interrupted navigation and clipped A4 inventories. Archived separately.",
+  "previous_candidate_D": "Blocked by linked IGV, large-image layout, focus, fullscreen and MIME defects. E also corrects sample integrity and narrow legacy TOC oscillation. An intermediate E failed rapid fullscreen exit; addressed before the final two native builds."
+}

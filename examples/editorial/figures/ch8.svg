@@ -1,0 +1,63 @@
+<svg width="1040" height="720" viewBox="0 0 1040 720" xmlns="http://www.w3.org/2000/svg" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>正午复核路段与顺序 · Segments for a follow-up at noon</title>
+
+<rect x="0" y="0" width="1040" height="720" rx="0" fill="#fff"/>
+<text x="26" y="50" text-anchor="start" font-size="33" font-weight="700" fill="#112e35">正午复核路段与顺序</text>
+<text x="1014" y="48" text-anchor="end" font-size="22" font-weight="600" fill="#4b6570">Segments for a follow-up at noon</text>
+<path d="M26 76h988" stroke="#d6e5e3" stroke-width="1.6" fill="none"/>
+<text x="38" y="131" text-anchor="start" font-size="23" font-weight="600" fill="#4b6570">路段   /   Segment</text>
+<text x="438" y="131" text-anchor="middle" font-size="23" font-weight="600" fill="#4b6570">遮阴   /   Shade</text>
+<text x="669" y="131" text-anchor="middle" font-size="23" font-weight="600" fill="#4b6570">体感   /   °C</text>
+<text x="870" y="131" text-anchor="middle" font-size="23" font-weight="600" fill="#4b6570">核查   /   Review</text>
+<path d="M26 156h988" stroke="#d6e5e3" stroke-width="1.6" fill="none"/>
+<rect x="27" y="158" width="985" height="112" rx="5" fill="#fff8ed"/>
+<text x="46" y="204" text-anchor="start" font-size="27" font-weight="700" fill="#b8680e">C3</text>
+<rect x="45" y="225" width="41" height="23" rx="3" fill="#e5ecec"/>
+<rect x="90" y="225" width="41" height="23" rx="3" fill="#e5ecec"/>
+<rect x="135" y="225" width="41" height="23" rx="3" fill="#b8680e"/>
+<rect x="180" y="225" width="41" height="23" rx="3" fill="#e5ecec"/>
+<rect x="225" y="225" width="41" height="23" rx="3" fill="#e5ecec"/>
+<text x="438" y="224" text-anchor="middle" font-size="29" font-weight="650" fill="#112e35">5%</text>
+<text x="669" y="224" text-anchor="middle" font-size="29" font-weight="650" fill="#112e35">37.5</text>
+<text x="870" y="212" text-anchor="middle" font-size="25" font-weight="650" fill="#b8680e">优先核查</text>
+<text x="870" y="244" text-anchor="middle" font-size="22" font-weight="520" fill="#4b6570">First check</text>
+<path d="M26 272h988" stroke="#d6e5e3" stroke-width="1.6" fill="none"/>
+<rect x="27" y="276" width="985" height="112" rx="5" fill="#fff"/>
+<text x="46" y="322" text-anchor="start" font-size="27" font-weight="700" fill="#b8680e">C2  +  C4</text>
+<rect x="45" y="343" width="41" height="23" rx="3" fill="#e5ecec"/>
+<rect x="90" y="343" width="41" height="23" rx="3" fill="#b8680e"/>
+<rect x="135" y="343" width="41" height="23" rx="3" fill="#e5ecec"/>
+<rect x="180" y="343" width="41" height="23" rx="3" fill="#b8680e"/>
+<rect x="225" y="343" width="41" height="23" rx="3" fill="#e5ecec"/>
+<text x="438" y="342" text-anchor="middle" font-size="29" font-weight="650" fill="#112e35">15 · 10%</text>
+<text x="669" y="342" text-anchor="middle" font-size="29" font-weight="650" fill="#112e35">36.5 · 37</text>
+<text x="870" y="330" text-anchor="middle" font-size="25" font-weight="650" fill="#b8680e">连同 C3 核查</text>
+<text x="870" y="362" text-anchor="middle" font-size="22" font-weight="520" fill="#4b6570">Check with C3</text>
+<path d="M26 390h988" stroke="#d6e5e3" stroke-width="1.6" fill="none"/>
+<rect x="27" y="394" width="985" height="112" rx="5" fill="#fff"/>
+<text x="46" y="440" text-anchor="start" font-size="27" font-weight="700" fill="#495aa4">B3</text>
+<rect x="45" y="461" width="41" height="23" rx="3" fill="#e5ecec"/>
+<rect x="90" y="461" width="41" height="23" rx="3" fill="#e5ecec"/>
+<rect x="135" y="461" width="41" height="23" rx="3" fill="#495aa4"/>
+<rect x="180" y="461" width="41" height="23" rx="3" fill="#e5ecec"/>
+<rect x="225" y="461" width="41" height="23" rx="3" fill="#e5ecec"/>
+<text x="438" y="460" text-anchor="middle" font-size="29" font-weight="650" fill="#112e35">30%</text>
+<text x="669" y="460" text-anchor="middle" font-size="29" font-weight="650" fill="#112e35">35</text>
+<text x="870" y="448" text-anchor="middle" font-size="25" font-weight="650" fill="#495aa4">复核水岸</text>
+<text x="870" y="480" text-anchor="middle" font-size="22" font-weight="520" fill="#4b6570">Revisit bank</text>
+<path d="M26 508h988" stroke="#d6e5e3" stroke-width="1.6" fill="none"/>
+<rect x="27" y="512" width="985" height="112" rx="5" fill="#fff"/>
+<text x="46" y="558" text-anchor="start" font-size="27" font-weight="700" fill="#007c70">A3</text>
+<rect x="45" y="579" width="41" height="23" rx="3" fill="#e5ecec"/>
+<rect x="90" y="579" width="41" height="23" rx="3" fill="#e5ecec"/>
+<rect x="135" y="579" width="41" height="23" rx="3" fill="#007c70"/>
+<rect x="180" y="579" width="41" height="23" rx="3" fill="#e5ecec"/>
+<rect x="225" y="579" width="41" height="23" rx="3" fill="#e5ecec"/>
+<text x="438" y="578" text-anchor="middle" font-size="29" font-weight="650" fill="#112e35">70%</text>
+<text x="669" y="578" text-anchor="middle" font-size="29" font-weight="650" fill="#112e35">31</text>
+<text x="870" y="566" text-anchor="middle" font-size="25" font-weight="650" fill="#007c70">保留对照</text>
+<text x="870" y="598" text-anchor="middle" font-size="22" font-weight="520" fill="#4b6570">Compare</text>
+<path d="M26 646h988" stroke="#d6e5e3" stroke-width="1.6" fill="none"/>
+<text x="26" y="689" text-anchor="start" font-size="22" font-weight="550" fill="#4b6570">色块标记路段位置   /   Blocks show segment positions</text>
+<text x="1014" y="689" text-anchor="end" font-size="20" font-weight="540" fill="#4b6570">合成示例   /   Synthetic     08</text>
+</svg>

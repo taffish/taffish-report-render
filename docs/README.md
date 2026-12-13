@@ -5,6 +5,8 @@ This directory documents the low-code TAFFISH report model used by
 
 Recommended reading order:
 
+- Reading, presentation and edition delivery (0.5.0): [English](presentation.en.md) / [中文](presentation.zh.md)
+
 0. Reading-follow and hierarchical navigation (0.4.1): [English](toc.en.md) / [中文](toc.zh.md)
 
 1. Report spec:
@@ -22,3 +24,8 @@ Recommended reading order:
 `taf-taffish-report-render --help`. It should stay concise, plain-text, and
 English-facing. Longer explanations belong in the language-specific manuals
 above.
+
+[interface.cwl](interface.cwl) is the self-contained English help-v1 form
+description for compatible tools. Use [the wrapper guide](../README.md#machine-readable-help)
+to distinguish host requests from renderer commands and locate the files
+not collected through stdout.

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 100" width="150" height="100">
+<title>Open book</title>
+<path d="M16 29V72Q40 65 75 81Q110 65 134 72V29" stroke="#5caa9d" stroke-width="2" fill="none"/>
+<path fill="#8dc9ba" d="M24 17Q50 14 75 29V72Q50 59 24 62Z"/>
+<path fill="#f6c276" d="M126 17Q100 14 75 29V72Q100 59 126 62Z"/>
+<path d="M33 31Q49 28 66 38M33 42Q49 39 66 49M84 38Q101 28 117 31M84 49Q101 39 117 42" stroke="#386b60" stroke-width="1.5" fill="none"/>
+</svg>

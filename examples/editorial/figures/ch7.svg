@@ -1,0 +1,50 @@
+<svg width="1040" height="720" viewBox="0 0 1040 720" xmlns="http://www.w3.org/2000/svg" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>广场路线的补阴情景 · Additional shade on the plaza route</title>
+
+<rect x="0" y="0" width="1040" height="720" rx="0" fill="#fff"/>
+<text x="26" y="50" text-anchor="start" font-size="33" font-weight="700" fill="#112e35">广场路线的补阴情景</text>
+<text x="1014" y="48" text-anchor="end" font-size="22" font-weight="600" fill="#4b6570">Additional shade on the plaza route</text>
+<path d="M26 76h988" stroke="#d6e5e3" stroke-width="1.6" fill="none"/>
+<rect x="32" y="105" width="30" height="23" rx="4" fill="#b8680e"/>
+<text x="75" y="124" text-anchor="start" font-size="23" font-weight="570" fill="#112e35">现状 / Baseline</text>
+<rect x="292" y="105" width="30" height="23" rx="4" fill="#007c70"/>
+<text x="338" y="124" text-anchor="start" font-size="23" font-weight="570" fill="#112e35">增加 / Added</text>
+<text x="1003" y="126" text-anchor="end" font-size="24" font-weight="610" fill="#4b6570">每段   /   200 m</text>
+<path d="M26 160h988" stroke="#d6e5e3" stroke-width="1.6" fill="none"/>
+<rect x="56" y="239.99999999999997" width="160" height="220.00000000000003" rx="6" fill="#f0f4f3"/>
+<rect x="56" y="306" width="160" height="154" rx="3" fill="#b8680e"/>
+<text x="136" y="294" text-anchor="middle" font-size="28" font-weight="690" fill="#112e35">35%</text>
+<text x="136" y="498" text-anchor="middle" font-size="25" font-weight="680" fill="#112e35">C1</text>
+<rect x="247" y="239.99999999999997" width="160" height="220.00000000000003" rx="6" fill="#f0f4f3"/>
+<rect x="247" y="394" width="160" height="66" rx="3" fill="#b8680e"/>
+<text x="327" y="250" text-anchor="middle" font-size="28" font-weight="690" fill="#112e35">45%</text>
+<text x="327" y="498" text-anchor="middle" font-size="25" font-weight="680" fill="#112e35">C2</text>
+<rect x="247" y="262" width="160" height="132" rx="3" fill="#007c70"/>
+<text x="327" y="325" text-anchor="middle" font-size="26" font-weight="620" fill="white">+60 m</text>
+<text x="327" y="359" text-anchor="middle" font-size="22" font-weight="520" fill="white">+30 pp</text>
+<rect x="438" y="239.99999999999997" width="160" height="220.00000000000003" rx="6" fill="#f0f4f3"/>
+<rect x="438" y="438" width="160" height="22" rx="3" fill="#b8680e"/>
+<text x="518" y="294" text-anchor="middle" font-size="28" font-weight="690" fill="#112e35">35%</text>
+<text x="518" y="498" text-anchor="middle" font-size="25" font-weight="680" fill="#112e35">C3</text>
+<rect x="438" y="306" width="160" height="132" rx="3" fill="#007c70"/>
+<text x="518" y="369" text-anchor="middle" font-size="26" font-weight="620" fill="white">+60 m</text>
+<text x="518" y="403" text-anchor="middle" font-size="22" font-weight="520" fill="white">+30 pp</text>
+<rect x="629" y="239.99999999999997" width="160" height="220.00000000000003" rx="6" fill="#f0f4f3"/>
+<rect x="629" y="416" width="160" height="44" rx="3" fill="#b8680e"/>
+<text x="709" y="272" text-anchor="middle" font-size="28" font-weight="690" fill="#112e35">40%</text>
+<text x="709" y="498" text-anchor="middle" font-size="25" font-weight="680" fill="#112e35">C4</text>
+<rect x="629" y="284" width="160" height="132" rx="3" fill="#007c70"/>
+<text x="709" y="347" text-anchor="middle" font-size="26" font-weight="620" fill="white">+60 m</text>
+<text x="709" y="381" text-anchor="middle" font-size="22" font-weight="520" fill="white">+30 pp</text>
+<rect x="820" y="239.99999999999997" width="160" height="220.00000000000003" rx="6" fill="#f0f4f3"/>
+<rect x="820" y="306" width="160" height="154" rx="3" fill="#b8680e"/>
+<text x="900" y="294" text-anchor="middle" font-size="28" font-weight="690" fill="#112e35">35%</text>
+<text x="900" y="498" text-anchor="middle" font-size="25" font-weight="680" fill="#112e35">C5</text>
+<path d="M26 530h988" stroke="#d6e5e3" stroke-width="1.6" fill="none"/>
+<text x="44" y="598" text-anchor="start" font-size="26" font-weight="620" fill="#112e35">路线均值   /   Mean</text>
+<text x="366" y="602" text-anchor="start" font-size="39" font-weight="730" fill="#007c70">20%   →   38%</text>
+<text x="999" y="602" text-anchor="end" font-size="39" font-weight="730" fill="#007c70">+180 m</text>
+<path d="M26 646h988" stroke="#d6e5e3" stroke-width="1.6" fill="none"/>
+<text x="26" y="689" text-anchor="start" font-size="22" font-weight="550" fill="#4b6570">pp = 百分点   /   percentage points</text>
+<text x="1014" y="689" text-anchor="end" font-size="20" font-weight="540" fill="#4b6570">合成示例   /   Synthetic     07</text>
+</svg>

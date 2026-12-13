@@ -1,0 +1,117 @@
+{
+  "version": "0.5.0-r1",
+  "candidate": "O",
+  "date": "2026-12-13",
+  "base_commit": "a5e485ba79932c79420b53f79dae106231fec773",
+  "release_status": "blocked_not_published",
+  "scope": "Unpublished working tree. Rebuilt after fixing compact-note print pagination. Supersedes the earlier UI-only O receipt for build and packaging.",
+  "published": false,
+  "deployed": false,
+  "scientific_acceptance": false,
+  "sha256": {
+    "taffish.toml": "75587eccbe50b1ba399c715b0a83066ee63fe96d2a9866d2c4c8ec874a455d31",
+    "docs/help.md": "db113b93b343a236a04972ca5104bc6fd7608fae733615dc776bdb8d0c75dda0",
+    "docs/interface.cwl": "da0e09a53be9bb9caad0e3e8cb287381d7d9624e31216161e1ffd04d66861f37",
+    "docker/Dockerfile": "9368b0c9cd16daa2e20e66581489e79c3112a686c64ac65ad757cd3b75b1ed56",
+    "action": "c1f2fa9d87561bb49447ce346dcb2d4d246fa0b1196d02eca10df6afbe5f12ca",
+    "css": "8bae39d44c48f983daae9448803496e9902cf30cc903c21b72a6026570532de1",
+    "source_sha256": "5f4dd500644e9d5cce078edaa98e7c8672b1464a096883882eae821924d9c2b2",
+    "wrapper_sha256": "27fd92cf9a505c09b822dec9e3ac2e76b9bf831f8367aaba7d91b822c31d4360"
+  },
+  "tests": {
+    "unit": 82,
+    "source": 6,
+    "offline_smoke": "pass",
+    "real_flow": 6,
+    "real_component": 8,
+    "real_editions": 2,
+    "real_offline_browser_checks": 191,
+    "real_size_notice_bytes": 61043964,
+    "previous_version_body_toc": 8,
+    "print_notes": {
+      "margins_mm": [
+        0,
+        10,
+        12,
+        15
+      ],
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "pages": 151,
+      "control_overlap_pairs": 460,
+      "final_overlap_pairs": 0
+    },
+    "print_long_pages": 510,
+    "performance_shared_host": {"candidate": 24, "legacy": 4, "processes": 67, "size_boundaries": 6},
+    "final_wrapper_browser": {
+      "chromium_pages": 580,
+      "sif_language_checks": 8
+    },
+    "scope": "The wider O screen and performance suites are recorded separately. The only change within the 95 image inputs since the first complete pass is @media print in report.css."
+  },
+  "interface": {
+    "profile": "help-v1",
+    "revision": 3,
+    "status": "ready",
+    "coverage": "complete",
+    "programs": 19,
+    "bindings": 42,
+    "variants": 59,
+    "combinations": 8499,
+    "cwltool_checks": 20,
+    "examples_native": 38,
+    "examples_wrapper_arm64": 38,
+    "help_lines": 90,
+    "canonical_action": "unchanged, byte-identical to both fresh tool scaffolds"
+  },
+  "images": {
+    "arm64": {
+      "native": true,
+      "id": "6f654ae557d72bcebf8bf5fb5530617a4c403fa5ea35318077bd3e6ecf8dc49c",
+      "docker_bytes": 57875454,
+      "archive_sha256": "d399d36bf9c42b879ed26dd6e97990642dee0898a29a50a263e017a3b28fa757",
+      "probes": {
+        "docker": 79,
+        "podman": 79
+      }
+    },
+    "amd64": {
+      "native": true,
+      "id": "7073e615194d6fab46a76fe65fef6baad021aba27c6c05fe3dbb2598bfc8b2b0",
+      "docker_bytes": 51365689,
+      "archive_sha256": "d3d1da2c4a0539eea5dcd73fa05560f8be5e14c4908b6b3d77bc2dc80f9bcd0f",
+      "sif_sha256": "1966407936052deb9e34766bc42300c11029162204c959c10f9b12bf76d4ca24",
+      "probes": {
+        "docker": 79,
+        "podman": 79,
+        "apptainer": 26
+      }
+    }
+  },
+  "launcher_calls_per_route": 54,
+  "verification": {
+    "status": "PASS",
+    "scope": "offline receipt replay; not a new runtime invocation",
+    "probes": 342,
+    "wrapper_calls": 270,
+    "expected_nonzero": 55,
+    "expected_success": 215,
+    "build_indices": 41,
+    "indexed_files": 451,
+    "identical_files": {
+      "primary": 240,
+      "audit": 20
+    },
+    "negative_controls": 13,
+    "archive_checked": true,
+    "live_asset_drift": []
+  },
+  "pending": [
+    "Controlled low-load performance review, physical touch/trackpad, OS fullscreen and assistive technology",
+    "Independent reader, author and printed A4 signoff",
+    "Select a verified help-v1 publish client and repeat preflight against the final Git contents before authorized publication"
+  ],
+  "freeze": "Source archive, final dry-run, target cleanliness and evidence seal are recorded separately to avoid circular digests. No candidate commit, remote CI, registry release or Index update is claimed."
+}

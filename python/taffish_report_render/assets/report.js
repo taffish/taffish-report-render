@@ -1,8 +1,10 @@
 (function () {
   var root = document.documentElement;
   var key = "taffish-flow-report-lang";
+  var languageMenu;
 
   function supportedLanguages() {
+    if (languageMenu) return Array.from(languageMenu.options, option => option.value);
     var buttons = document.querySelectorAll("[data-lang-toggle]");
     var langs = [];
     for (var i = 0; i < buttons.length; i++) {
@@ -27,6 +29,7 @@
     if (!isSupportedLanguage(lang)) lang = defaultLanguage();
     root.setAttribute("data-lang", lang);
     root.setAttribute("lang", lang === "zh" ? "zh-CN" : lang);
+    if (languageMenu) languageMenu.value = lang;
     try {
       localStorage.setItem(key, lang);
     } catch (e) {
@@ -41,16 +44,21 @@
   }
 
   function setupLanguageSwitch() {
+    languageMenu = document.querySelector(".language-switch select[data-trr-language]");
+    if (languageMenu) languageMenu.addEventListener("change", function () {
+      applyLanguage(languageMenu.value);
+    });
     var saved = defaultLanguage();
     try {
       saved = localStorage.getItem(key) || saved;
     } catch (e) {
       saved = defaultLanguage();
     }
-    applyLanguage(saved);
+    applyLanguage((window.trrReaderSession || {}).language || saved);
     var buttons = document.querySelectorAll("[data-lang-toggle]");
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].addEventListener("click", function () {
+        if (root.hasAttribute("data-preset") && this.getAttribute("aria-pressed") === "true") return;
         applyLanguage(this.getAttribute("data-lang-toggle"));
       });
     }
@@ -58,6 +66,8 @@
 
   function setupScrollSpy() {
     if (document.querySelector('.section-nav[data-toc-mode="tree"]')) return;
+    var main = document.querySelector(".report-main");
+    if (!main) return;
     var links = document.querySelectorAll(".section-nav a[href^='#']");
     var sections = [];
     var linkById = {};
@@ -72,11 +82,12 @@
     if (!sections.length) return;
 
 
+    // On narrow screens opening a group above the article shifts every
+    // anchor. Cache only article-relative positions, as in the tree TOC.
     function measure() {
+      var origin = main.getBoundingClientRect().top;
       for (var i = 0; i < sections.length; i++) {
-        sections[i].top =
-          sections[i].element.getBoundingClientRect().top +
-          window.pageYOffset;
+        sections[i].top = sections[i].element.getBoundingClientRect().top - origin;
       }
       sections.sort(function (a, b) {
         return a.top - b.top;
@@ -84,6 +95,7 @@
     }
 
     function activate(id) {
+      var bodyTop = main.getBoundingClientRect().top;
       for (var j = 0; j < links.length; j++) {
         links[j].classList.remove("active");
         links[j].removeAttribute("aria-current");
@@ -104,6 +116,10 @@
           groups[g].removeAttribute("open");
         }
       }
+      if (bodyTop < 0) {
+        var bodyShift = main.getBoundingClientRect().top - bodyTop;
+        if (Math.abs(bodyShift) > 0.5) window.scrollBy({top: bodyShift, behavior: "instant"});
+      }
     }
 
     function chooseActive() {
@@ -115,7 +131,7 @@
         activate(sections[sections.length - 1].id);
         return;
       }
-      var line = window.pageYOffset + Math.min(180, window.innerHeight * 0.28);
+      var line = Math.min(180, window.innerHeight * 0.28) - main.getBoundingClientRect().top;
       var best = sections[0].id;
       for (var i = 0; i < sections.length; i++) {
         if (sections[i].top <= line) {
@@ -163,7 +179,7 @@
     }
     if (!entries.length) return false;
 
-    var byId = {};
+    var byId = Object.create(null);
     for (var i = 0; i < entries.length; i++) {
       byId[entries[i].id] = entries[i];
     }
@@ -184,6 +200,10 @@
       if (!id) return false;
       var entry = byId[id];
       if (!entry) return false;
+      if (entry.parts) {
+        loadDetail(window, entry);
+        return true;
+      }
       try {
         document.open();
         document.write(entry.html || "");
@@ -257,6 +277,23 @@
       }
     }
 
+    function loadDetail(targetWindow, entry) {
+      var session = { language: currentLang(), theme: root.dataset.themeMode };
+      window.TrrReader.detail(entry).then(function (html) {
+        if (targetWindow.closed) return;
+        if (targetWindow === window) {
+          try { history.replaceState(null, "", location.href.split("#")[0]); } catch (_) {}
+        }
+        targetWindow.trrReaderSession = session;
+        writeSubreportWindow(targetWindow, {html: html});
+      }).catch(function () {
+        if (targetWindow.closed) return;
+        targetWindow.document.body.textContent = currentLang() === "zh"
+          ? "内嵌报告校验失败，未打开。"
+          : "Could not verify the embedded report. The document was not opened.";
+      });
+    }
+
     function openEmbeddedSubreportWindow(entry) {
       var targetWindow = null;
       try {
@@ -272,7 +309,8 @@
       }
       writeLoadingPage(targetWindow, entry);
       window.setTimeout(function () {
-        writeSubreportWindow(targetWindow, entry);
+        if (entry.parts) loadDetail(targetWindow, entry);
+        else writeSubreportWindow(targetWindow, entry);
       }, 0);
       return true;
     }
@@ -381,6 +419,10 @@
       zoomStatus.textContent = text;
     }
 
+    function updateTitleFocus() {
+      title.tabIndex = title.scrollHeight > title.clientHeight ? 0 : -1;
+    }
+
     function canvasAvailableSize() {
       if (!canvas) return { width: window.innerWidth, height: window.innerHeight };
       var styles = window.getComputedStyle(canvas);
@@ -436,7 +478,9 @@
       if (zoomOutButton) zoomOutButton.disabled = false;
     }
 
-    function openFromTrigger(trigger) {
+    var selectedTrigger;
+    function openFromTrigger(trigger, update) {
+      selectedTrigger = trigger;
       var id = trigger.getAttribute("data-open-image");
       var card = document.getElementById(id);
       if (!card) return;
@@ -454,12 +498,18 @@
       img.setAttribute("alt", cardImg.getAttribute("alt") || "");
       title.textContent = localizedFromElement(card.querySelector("figcaption strong"));
       openModal(modal);
+      title.scrollTop = 0;
+      updateTitleFocus();
       if (img.complete && img.naturalWidth) {
         img.onload = null;
         window.requestAnimationFrame(setFitMode);
       }
-      if (resetButton) resetButton.focus();
+      if (!update && resetButton) resetButton.focus();
     }
+
+    window.addEventListener("taffish-language-changed", function () {
+      if (selectedTrigger && !modal.hidden) openFromTrigger(selectedTrigger, true);
+    });
 
     var triggers = document.querySelectorAll("[data-open-image]");
     for (var i = 0; i < triggers.length; i++) {
@@ -481,12 +531,13 @@
       });
     }
     window.addEventListener("resize", function () {
-      if (!modal || modal.hasAttribute("hidden") || zoom > 1.01) return;
-      setFitMode();
+      if (modal.hasAttribute("hidden")) return;
+      updateTitleFocus();
+      if (zoom <= 1.01) setFitMode();
     });
     modal.addEventListener("wheel", function (event) {
       if (modal.hasAttribute("hidden")) return;
-      var scroller = event.target.closest ? event.target.closest(".image-modal-canvas") : null;
+      var scroller = event.target.closest ? event.target.closest(".image-modal-canvas, #image-modal-title") : null;
       if (!scroller) {
         event.preventDefault();
         return;
@@ -1455,7 +1506,152 @@
 
   function setupStructureViewers() {
     var cards = document.querySelectorAll("[data-structure-viewer]");
-    if (!cards.length) return;
+    if (!cards.length && !window.TrrReader) return;
+    var activeStages = new Set();
+    // Bound high-churn allocation to four contexts. WebKit can charge already-lost
+    // contexts against its quota until an unrelated garbage collection occurs.
+    // Idle slots own neither models nor active listeners/frames.
+    var idleStages = [];
+    function destroyStage(stage) {
+      var renderer = stage.viewer && stage.viewer.renderer;
+      try { stage.dispose(); } catch (_) {}
+      try { if (renderer && !renderer.getContext().isContextLost()) renderer.forceContextLoss(); } catch (_) {}
+    }
+    function collectStages() {
+      while(idleStages.length) destroyStage(idleStages.pop());
+    }
+    window.addEventListener("pagehide", collectStages);
+    var idleTimer;
+    function restStage(stage) {
+      stage.setSpin(false);
+      stage.setRock(false);
+      stage.removeAllComponents();
+      stage.viewer.signals.rendered.removeAll();
+      stage.pickingBehavior.dispose();
+      stage.mouseBehavior.dispose();
+      Object.values(stage.mouseObserver.signals).forEach(function (signal) { signal.removeAll(); });
+      stage.mouseObserver.dispose();
+      cancelAnimationFrame(stage.viewer.frameRequest);
+      stage.viewer.rotationGroup.quaternion.identity();
+      stage.viewer.translationGroup.position.set(0,0,0);
+      stage.tooltip.style.display="none";
+      stage.tooltip.textContent="";
+      stage.transformComponent = stage.transformAtom = undefined;
+      stage.animationControls.animationList = [stage.spinAnimation,stage.rockAnimation];
+      stage.animationControls.finishedList.length = 0;
+      stage.viewer.container.remove();
+      idleStages.push(stage);
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(collectStages, 5000);
+    }
+    function takeStage(stageEl,payload) {
+      var wrapper = document.createElement("div");
+      wrapper.style.cssText="width:100%;height:100%";
+      stageEl.append(wrapper);
+      while (idleStages.length && idleStages[idleStages.length-1].viewer.renderer.getContext().isContextLost()) {
+        destroyStage(idleStages.pop());
+      }
+      if (!idleStages.length) return new window.NGL.Stage(wrapper,{backgroundColor:payload.background || "white"});
+      var stage=idleStages.pop();
+      var holder=stage.viewer.container;
+      wrapper.replaceWith(holder);
+      stage.mouseObserver=new stage.mouseObserver.constructor(stage.viewer.renderer.domElement);
+      stage.pickingBehavior=new stage.pickingBehavior.constructor(stage);
+      stage.mouseBehavior=new stage.mouseBehavior.constructor(stage);
+      stage.trackballControls.mouse=stage.mouseObserver;
+      stage.setParameters({backgroundColor:payload.background || "white"});
+      stage.handleResize();
+      // The detached viewer kept its own key bindings. Only document-bound
+      // observers and their signal handlers have to be created afresh.
+      cancelAnimationFrame(stage.viewer.frameRequest);
+      stage.viewer.animate();
+      return stage;
+    }
+    var narrow = window.matchMedia("(max-width: 760px)");
+    var webglAvailable;
+    function canRenderWebGL() {
+      if (webglAvailable !== undefined) return webglAvailable;
+      try {
+        var canvas = document.createElement("canvas");
+        var gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
+        webglAvailable = !!gl;
+        var release = gl && gl.getExtension("WEBGL_lose_context");
+        if (release) release.loseContext();
+      } catch (_) { webglAvailable = false; }
+      return webglAvailable;
+    }
+
+    // A stage belongs to one mount only. Completion of stale reads must not
+    // paint a page after its owner has been disposed or switched to fallback.
+    function mount(card, payload) {
+      var resolve;
+      var ready = new Promise(function (done) { resolve = done; });
+      var owned = {
+        ready: ready, done: resolve, disposed: false, stage: null,
+        controller: new AbortController(), finishTimer: null,
+        reset: function () {}, rotate: function () {}, handleResize: function () {}, chain: function () {},
+        listen: function (target, name, callback, options) {
+          if (target) target.addEventListener(name, callback, Object.assign({}, options, {signal: owned.controller.signal}));
+        },
+        release: function () {
+          owned.controller.abort();
+          clearTimeout(owned.finishTimer);
+          var stage = owned.stage;
+          if (!stage) return;
+          owned.stage = null;
+          activeStages.delete(stage);
+          owned.reset = owned.rotate = owned.handleResize = owned.chain = function () {};
+          if (window.TrrReader && owned.operable && idleStages.length < 4) {
+            try { restStage(stage); return; } catch (_) {}
+          }
+          var renderer = stage.viewer && stage.viewer.renderer;
+          ["pickingBehavior", "mouseBehavior", "animationBehavior", "keyBehavior"].forEach(function (key) {
+            try { if (stage[key]) stage[key].dispose(); } catch (_) {}
+          });
+          if (stage.viewer && stage.viewer.signals) {
+            Object.keys(stage.viewer.signals).forEach(function (key) {
+              var signal = stage.viewer.signals[key];
+              if (signal && signal.removeAll) signal.removeAll();
+            });
+          }
+          // A partially constructed Stage (e.g. context creation denied)
+          // may have absent controls. Try every cleanup independently.
+          try { if (stage.setSpin) stage.setSpin(false); } catch (_) {}
+          try { if (stage.removeAllComponents) stage.removeAllComponents(); } catch (_) {}
+          try { if (stage.dispose) stage.dispose(); } catch (_) {}
+          try { if (renderer && renderer.forceContextLoss) renderer.forceContextLoss(); } catch (_) {}
+          if (renderer && renderer.domElement) renderer.domElement.width = renderer.domElement.height = 0;
+        },
+        dispose: function () {
+          if (owned.disposed) return;
+          owned.disposed = true;
+          owned.release();
+          var stageEl = card.querySelector("[data-structure-ngl-stage]");
+          if (stageEl) stageEl.replaceChildren();
+          resolve("disposed");
+        }
+      };
+      var stageEl = card.querySelector("[data-structure-ngl-stage]");
+      if (stageEl) {
+        stageEl.classList.remove("is-runtime-fallback");
+        stageEl.removeAttribute("data-structure-fallback-active");
+      }
+      if (payload.runtime === "ngl" && stageEl) {
+        if (window.TrrReader && activeStages.size >= (narrow.matches ? 1 : 4)) {
+          fallbackToBuiltinStructureViewer(card, payload, "WebGL budget", owned);
+        } else initNglViewer(card, payload, owned);
+      } else {
+        var canvas = card.querySelector("[data-structure-canvas]");
+        if (!canvas && stageEl) {
+          canvas = document.createElement("canvas");
+          canvas.className = "structure-canvas";
+          canvas.dataset.structureCanvas = "";
+          stageEl.replaceChildren(canvas);
+        }
+        initBuiltinStructureViewer(card, payload, canvas, card.querySelector("[data-structure-status]"), owned);
+      }
+      return owned;
+    }
 
     function readPayload(card) {
       var script = card.querySelector("[data-structure-payload]");
@@ -1652,9 +1848,11 @@
       if (stage.viewer && stage.viewer.requestRender) stage.viewer.requestRender();
     }
 
-    function initBuiltinStructureViewer(card, payload, canvas, status) {
-      if (!canvas || !canvas.getContext) return;
+    function initBuiltinStructureViewer(card, payload, canvas, status, owned) {
+      if (!canvas || !canvas.getContext) { owned.done("unavailable"); return; }
       var ctx = canvas.getContext("2d");
+      if (!ctx) { owned.done("unavailable"); return; }
+      var chain = "";
       var allAtoms = collectAtoms(payload);
       var bounds = boundsForAtoms(allAtoms);
       var state = { rotX: -0.55, rotY: 0.72, zoom: 1 };
@@ -1665,8 +1863,8 @@
       function resizeCanvas() {
         var dpr = window.devicePixelRatio || 1;
         var rect = canvas.getBoundingClientRect();
-        var width = Math.max(320, Math.floor(rect.width || canvas.clientWidth || 640));
-        var height = Math.max(260, Math.floor(rect.height || canvas.clientHeight || Number(payload.height || 420)));
+        var width = Math.max(1, Math.floor(rect.width || canvas.clientWidth || 640));
+        var height = Math.max(1, Math.floor(rect.height || canvas.clientHeight || Number(payload.height || 420)));
         var pxWidth = Math.floor(width * dpr);
         var pxHeight = Math.floor(height * dpr);
         if (canvas.width !== pxWidth || canvas.height !== pxHeight) {
@@ -1741,6 +1939,7 @@
       }
 
       function draw() {
+        if (owned.disposed) return;
         var size = resizeCanvas();
         var controlState = readStructureControlState(card);
         updateStructureControlOutputs(card);
@@ -1773,6 +1972,7 @@
           var atoms = models[m].atoms || [];
           var projected = [];
           for (var a = 0; a < atoms.length; a++) {
+            if (chain && atoms[a].chain !== chain) continue;
             var p = project(atoms[a], size);
             p.atom = atoms[a];
             p.color = models[m].color || "#087f74";
@@ -1810,6 +2010,7 @@
         if (status) {
           var total = points.length;
           status.textContent = currentLang() === "zh" ? "内置结构查看器 · 拖拽旋转 · " + total + " 个显示点" : "Built-in structure viewer · drag to rotate · " + total + " displayed points";
+          if (owned.fallback) status.textContent = (currentLang() === "zh" ? "降级 · " : "Fallback · ") + status.textContent;
         }
       }
 
@@ -1818,13 +2019,13 @@
         draw();
       }
 
-      canvas.addEventListener("pointerdown", function (event) {
+      owned.listen(canvas, "pointerdown", function (event) {
         dragging = true;
         lastX = event.clientX;
         lastY = event.clientY;
         canvas.setPointerCapture(event.pointerId);
       });
-      canvas.addEventListener("pointermove", function (event) {
+      owned.listen(canvas, "pointermove", function (event) {
         if (!dragging) return;
         var dx = event.clientX - lastX;
         var dy = event.clientY - lastY;
@@ -1834,7 +2035,8 @@
         state.rotX += dy * 0.01;
         draw();
       });
-      canvas.addEventListener("pointerup", function (event) {
+      owned.listen(canvas, "pointercancel", function () { dragging = false; });
+      owned.listen(canvas, "pointerup", function (event) {
         dragging = false;
         try {
           canvas.releasePointerCapture(event.pointerId);
@@ -1842,7 +2044,7 @@
           /* ignore stale pointer capture */
         }
       });
-      canvas.addEventListener("wheel", function (event) {
+      owned.listen(canvas, "wheel", function (event) {
         event.preventDefault();
         setZoom(state.zoom * (event.deltaY > 0 ? 0.9 : 1.1));
       }, { passive: false });
@@ -1850,27 +2052,34 @@
       var reset = card.querySelector("[data-structure-reset]");
       var zoomIn = card.querySelector("[data-structure-zoom-in]");
       var zoomOut = card.querySelector("[data-structure-zoom-out]");
-      if (reset) {
-        reset.addEventListener("click", function () {
-          state.rotX = -0.55;
-          state.rotY = 0.72;
-          state.zoom = 1;
-          draw();
-        });
-      }
-      if (zoomIn) zoomIn.addEventListener("click", function () { setZoom(state.zoom * 1.2); });
-      if (zoomOut) zoomOut.addEventListener("click", function () { setZoom(state.zoom / 1.2); });
+      owned.reset = function () {
+        state.rotX = -0.55;
+        state.rotY = 0.72;
+        state.zoom = 1;
+        draw();
+      };
+      owned.rotate = function (dx, dy) { state.rotX += dy * 0.01; state.rotY += dx * 0.01; draw(); };
+      owned.chain = function (id) { chain = id || ""; draw(); };
+      owned.handleResize = draw;
+      owned.listen(reset, "click", owned.reset);
+      owned.listen(zoomIn, "click", function () { setZoom(state.zoom * 1.2); });
+      owned.listen(zoomOut, "click", function () { setZoom(state.zoom / 1.2); });
       var controlInputs = card.querySelectorAll("[data-structure-model-toggle], [data-structure-site-toggle], [data-structure-site-radius], [data-structure-site-opacity]");
       for (var c = 0; c < controlInputs.length; c++) {
-        controlInputs[c].addEventListener("input", draw);
-        controlInputs[c].addEventListener("change", draw);
+        owned.listen(controlInputs[c], "input", draw);
+        owned.listen(controlInputs[c], "change", draw);
       }
-      window.addEventListener("resize", draw);
-      window.addEventListener("taffish-language-changed", draw);
+      owned.listen(window, "resize", draw);
+      owned.listen(window, "taffish-language-changed", draw);
       draw();
+      requestAnimationFrame(function () { owned.done(owned.fallback ? "fallback" : "builtin"); });
     }
 
-    function fallbackToBuiltinStructureViewer(card, payload, message) {
+    function fallbackToBuiltinStructureViewer(card, payload, message, owned) {
+      if (owned.disposed || owned.fallback) return;
+      owned.fallback = true;
+      owned.release();
+      owned.controller = new AbortController();
       var stageEl = card.querySelector("[data-structure-ngl-stage]");
       var status = card.querySelector("[data-structure-status]");
       if (!stageEl) return;
@@ -1891,23 +2100,36 @@
         styleLabel.textContent = currentLang() === "zh" ? "Fallback 样式" : "Fallback style";
       }
       var canvas = stageEl.querySelector("[data-structure-canvas]");
-      initBuiltinStructureViewer(card, payload, canvas, status);
+      initBuiltinStructureViewer(card, payload, canvas, status, owned);
     }
 
-    function initNglViewer(card, payload) {
+    function initNglViewer(card, payload, owned) {
       var stageEl = card.querySelector("[data-structure-ngl-stage]");
       var status = card.querySelector("[data-structure-status]");
       if (!stageEl) return;
-      if (payload.runtimeShim || !window.NGL || !window.NGL.Stage || !window.Blob || window.NGL.__taffishTestShim) {
-        fallbackToBuiltinStructureViewer(card, payload, currentLang() === "zh" ? "NGL runtime 不可用；已切换到内置结构查看器。" : "NGL runtime is unavailable; switched to the built-in structure viewer.");
+      if (payload.runtimeShim || !window.NGL || !window.NGL.Stage || !window.Blob || window.NGL.__taffishTestShim || !canRenderWebGL()) {
+        fallbackToBuiltinStructureViewer(card, payload, currentLang() === "zh" ? "NGL runtime 不可用；已切换到内置结构查看器。" : "NGL runtime is unavailable; switched to the built-in structure viewer.", owned);
         return;
       }
       var loadedComponents = [];
       var spinning = false;
       try {
-        var stage = new window.NGL.Stage(stageEl, {
-          backgroundColor: payload.background || "white"
-        });
+        var stage = takeStage(stageEl,payload);
+        owned.stage = stage;
+        activeStages.add(stage);
+        if (!stage.viewer || !stage.viewer.renderer) throw new Error("WebGL unavailable");
+        owned.handleResize = function () { if (owned.stage) resizeNglStage(stage); };
+        owned.reset = function () { if (owned.stage) stage.autoView(0); };
+        owned.rotate = function (dx, dy) { if (owned.stage) stage.trackballControls.rotate(dx, dy); };
+        owned.chain = function (id) {
+          if (!owned.stage || (id && !/^[a-zA-Z0-9_]+$/.test(id))) return;
+          loadedComponents.forEach(function (item) {
+            item.component.setSelection(id ? ":" + id : "");
+          });
+        };
+        owned.finishTimer = setTimeout(function () {
+          fallbackToBuiltinStructureViewer(card, payload, "NGL timeout", owned);
+        }, 15000);
         updateStructureControlOutputs(card);
         var promises = [];
         var models = payload.models || [];
@@ -1931,6 +2153,10 @@
               // File.name is read-only in some browsers; NGL also receives the name option below.
             }
             promises.push(stage.loadFile(fileLike, { ext: "pdb", name: name, defaultRepresentation: false }).then(function (component) {
+              if (owned.stage !== stage) {
+                if (component && component.dispose) component.dispose();
+                return;
+              }
               component.setName(model.label || model.id || name);
               addNglRepresentations(component, model, payload, model.representation || payload.representation || "cartoon", readStructureControlState(card));
               loadedComponents.push({ component: component, model: model });
@@ -1939,20 +2165,23 @@
           })(models[m], m);
         }
         if (!promises.length) {
-          fallbackToBuiltinStructureViewer(card, payload, currentLang() === "zh" ? "没有可加载的 NGL PDB 内容；已切换到内置结构查看器。" : "No loadable NGL PDB content; switched to the built-in viewer.");
+          fallbackToBuiltinStructureViewer(card, payload, currentLang() === "zh" ? "没有可加载的 NGL PDB 内容；已切换到内置结构查看器。" : "No loadable NGL PDB content; switched to the built-in viewer.", owned);
           return;
         }
         resizeNglStage(stage);
         Promise.all(promises).then(function () {
-          resizeNglStage(stage);
-          stage.autoView(650);
-          window.setTimeout(function () {
+          if (owned.stage !== stage) return;
+          stage.tasks.onZeroOnce(function () {
+            if (owned.stage !== stage) return;
+            stage.autoView(0);
+            stage.viewer.signals.rendered.addOnce(function () {
+              if (owned.stage !== stage) return;
+              clearTimeout(owned.finishTimer);
+              owned.operable = true;
+              owned.done("ngl");
+            });
             resizeNglStage(stage);
-            stage.autoView(350);
-          }, 80);
-          window.setTimeout(function () {
-            resizeNglStage(stage);
-          }, 260);
+          });
           if (payload.spin) {
             spinning = true;
             if (stage.setSpin) stage.setSpin(true);
@@ -1961,7 +2190,7 @@
             status.textContent = currentLang() === "zh" ? "NGL 已加载 · 鼠标拖拽旋转，滚轮缩放" : "NGL loaded · drag to rotate, wheel to zoom";
           }
         }).catch(function () {
-          fallbackToBuiltinStructureViewer(card, payload, currentLang() === "zh" ? "NGL 加载 PDB 失败；已切换到内置结构查看器。" : "NGL failed to load the PDB payload; switched to the built-in viewer.");
+          fallbackToBuiltinStructureViewer(card, payload, currentLang() === "zh" ? "NGL 加载 PDB 失败；已切换到内置结构查看器。" : "NGL failed to load the PDB payload; switched to the built-in viewer.", owned);
         });
         var reset = card.querySelector("[data-structure-reset]");
         var spin = card.querySelector("[data-structure-spin]");
@@ -1976,60 +2205,59 @@
           if (autoView) stage.autoView(350);
         }
         if (reset) {
-          reset.addEventListener("click", function () {
+          owned.listen(reset, "click", function () {
             resizeNglStage(stage);
             stage.autoView(650);
           });
         }
         if (spin) {
-          spin.addEventListener("click", function () {
+          owned.listen(spin, "click", function () {
             spinning = !spinning;
             if (stage.setSpin) stage.setSpin(spinning);
           });
         }
         if (select) {
-          select.addEventListener("change", function () {
+          owned.listen(select, "change", function () {
             refreshRepresentations(true);
           });
         }
         var controlInputs = card.querySelectorAll("[data-structure-model-toggle], [data-structure-site-toggle], [data-structure-site-radius], [data-structure-site-opacity]");
         for (var c = 0; c < controlInputs.length; c++) {
-          controlInputs[c].addEventListener("input", function () {
+          owned.listen(controlInputs[c], "input", function () {
             refreshRepresentations(false);
           });
-          controlInputs[c].addEventListener("change", function () {
+          owned.listen(controlInputs[c], "change", function () {
             refreshRepresentations(false);
           });
         }
-        window.addEventListener("resize", function () {
-          resizeNglStage(stage);
-        });
-        window.addEventListener("taffish-language-changed", function () {
-          window.setTimeout(function () {
-            resizeNglStage(stage);
-          }, 50);
-        });
+        owned.listen(window, "resize", owned.handleResize);
+        owned.listen(window, "taffish-language-changed", owned.handleResize);
       } catch (e) {
-        fallbackToBuiltinStructureViewer(card, payload, currentLang() === "zh" ? "NGL 初始化失败；已切换到内置结构查看器。" : "NGL initialization failed; switched to the built-in viewer.");
+        fallbackToBuiltinStructureViewer(card, payload, currentLang() === "zh" ? "NGL 初始化失败；已切换到内置结构查看器。" : "NGL initialization failed; switched to the built-in viewer.", owned);
       }
     }
 
-    function initViewer(card) {
-      var payload = readPayload(card);
-      if (!payload) return;
-      if (payload.runtime === "ngl") {
-        initNglViewer(card, payload);
-        return;
+    var readerModels = new Map();
+    function toggleReader(paused) {
+      if (paused) {
+        readerModels.forEach(function (owner) { owner.dispose(); });
+        readerModels.clear();
+      } else {
+        cards.forEach(function (card) {
+          if (readerModels.has(card)) return;
+          var payload = readPayload(card);
+          if (payload) readerModels.set(card, mount(card, payload));
+        });
       }
-      var canvas = card.querySelector("[data-structure-canvas]");
-      if (!canvas || !canvas.getContext) return;
-      var status = card.querySelector("[data-structure-status]");
-      initBuiltinStructureViewer(card, payload, canvas, status);
     }
-
-    for (var i = 0; i < cards.length; i++) {
-      initViewer(cards[i]);
+    if (window.TrrReader) {
+      window.TrrStructure = {mount: mount, activeCount: function () { return activeStages.size; }};
+      window.addEventListener("trr-presenting", function (event) { toggleReader(event.detail); });
+      narrow.addEventListener("change", function () {
+        if (root.dataset.presenting !== "true") { toggleReader(true); toggleReader(false); }
+      });
     }
+    toggleReader(root.dataset.presenting === "true");
   }
 
   function setupGenomeBrowsers() {
@@ -2046,170 +2274,157 @@
       }
     }
 
-    function renderGenomeBrowserFallback(stage, status, payload, reason) {
-      if (stage) stage.classList.remove("is-live");
-      var card = stage ? stage.closest("[data-genome-browser]") : null;
-      if (card) card.classList.remove("is-live");
-      var options = payload.options || {};
-      var tracks = options.tracks || [];
-      var trackCards = [];
-      for (var i = 0; i < tracks.length; i++) {
-        var track = tracks[i] || {};
-        var url = track.url || track.URL || track.source || "";
-        var indexUrl = track.indexURL || track.index_url || "";
-        trackCards.push(
-          '<article class="genome-browser-fallback-track">' +
-          '<strong>' + escapeHtmlText(track.name || ("track-" + (i + 1))) + '</strong>' +
-          '<span>' + escapeHtmlText((track.type || "track") + " / " + (track.format || "unknown")) + '</span>' +
-          (url ? '<a href="' + escapeHtmlText(url) + '" target="_blank" rel="noopener">' + (currentLang() === "zh" ? "打开轨道" : "Open track") + '</a>' : "") +
-          (indexUrl ? '<a href="' + escapeHtmlText(indexUrl) + '" target="_blank" rel="noopener">' + (currentLang() === "zh" ? "打开索引" : "Open index") + '</a>' : "") +
-          '</article>'
-        );
+    // IGV 3.8 caches its genome catalogue at first use. Keep named-genome
+    // lookups isolated from reports that supply their own reference.
+    var localUsed = false;
+    var namedRuntime;
+    function runtimeFor(named) {
+      if (!named) {
+        localUsed = true;
+        return window.igv;
       }
-      var reference = options.reference || {};
-      var referenceHtml = "";
-      if (reference.fastaURL || reference.indexURL) {
-        referenceHtml =
-          '<div class="genome-browser-reference">' +
-          '<strong>' + (currentLang() === "zh" ? "参考序列" : "Reference") + '</strong>' +
-          '<p>' + escapeHtmlText(reference.id || options.genome || "custom") + '</p>' +
-          (reference.fastaURL ? '<a href="' + escapeHtmlText(reference.fastaURL) + '" target="_blank" rel="noopener">FASTA</a>' : "") +
-          (reference.indexURL ? '<a href="' + escapeHtmlText(reference.indexURL) + '" target="_blank" rel="noopener">FAI</a>' : "") +
-          '</div>';
-      }
-      var configText = JSON.stringify(options, null, 2);
-      stage.innerHTML =
-        '<div class="genome-browser-fallback-panel">' +
-        '<div class="genome-browser-fallback-summary">' +
-        '<strong>' + (currentLang() === "zh" ? "IGV 审阅配置" : "IGV review configuration") + '</strong>' +
-        '<p>' + escapeHtmlText(reason) + '</p>' +
-        '<dl>' +
-        '<div><dt>mode</dt><dd>' + escapeHtmlText(payload.viewerMode || "embedded") + '</dd></div>' +
-        '<div><dt>data</dt><dd>' + escapeHtmlText(payload.dataMode || "external") + '</dd></div>' +
-        '<div><dt>genome</dt><dd>' + escapeHtmlText(options.genome || (reference.id || "custom")) + '</dd></div>' +
-        '<div><dt>locus</dt><dd>' + escapeHtmlText(options.locus || "") + '</dd></div>' +
-        '</dl>' +
-        '</div>' +
-        referenceHtml +
-        '<div class="genome-browser-fallback-tracks">' +
-        (trackCards.length ? trackCards.join("") : '<p>' + (currentLang() === "zh" ? "未声明轨道。" : "No tracks declared.") + '</p>') +
-        '</div>' +
-        '<details class="genome-browser-config"><summary>' + (currentLang() === "zh" ? "查看内嵌 IGV 配置" : "Show embedded IGV config") + '</summary><pre><code>' + escapeHtmlText(configText) + '</code></pre></details>' +
-        '</div>';
-      if (status) status.textContent = reason;
-    }
-
-    function availableGenomeBrowserModes(payload) {
-      var raw = payload.viewerModes || payload.viewer_modes || [payload.viewerMode || payload.viewer_mode || "embedded"];
-      if (!Array.isArray(raw)) raw = [raw];
-      var modes = [];
-      for (var i = 0; i < raw.length; i++) {
-        var mode = String(raw[i] || "").toLowerCase();
-        if ((mode === "embedded" || mode === "linked") && modes.indexOf(mode) < 0) modes.push(mode);
-      }
-      if (!modes.length) modes.push("embedded");
-      return modes;
-    }
-
-    function setGenomeBrowserModeButtons(card, mode) {
-      var buttons = card.querySelectorAll("[data-genome-browser-mode]");
-      for (var i = 0; i < buttons.length; i++) {
-        var active = buttons[i].getAttribute("data-genome-browser-mode") === mode;
-        buttons[i].classList.toggle("is-active", active);
-        buttons[i].setAttribute("aria-pressed", active ? "true" : "false");
-      }
-    }
-
-    function effectiveGenomeBrowserPayload(payload, mode) {
-      var copy = {};
-      for (var key in payload) {
-        if (Object.prototype.hasOwnProperty.call(payload, key)) copy[key] = payload[key];
-      }
-      copy.viewerMode = mode;
-      return copy;
-    }
-
-    function renderGenomeBrowserMode(card, payload, mode) {
-      var stage = card.querySelector("[data-genome-browser-stage]");
-      var status = card.querySelector("[data-genome-browser-status]");
-      if (!payload || !stage) return;
-      stage.classList.remove("is-live");
-      card.classList.remove("is-live");
-      var currentPayload = effectiveGenomeBrowserPayload(payload, mode);
-      stage.style.minHeight = String(currentPayload.height || 520) + "px";
-      setGenomeBrowserModeButtons(card, mode);
-      if (mode === "linked") {
-        renderGenomeBrowserFallback(stage, status, currentPayload, currentLang() === "zh" ? "链接审阅模式：轨道数据和 IGV 配置保存在报告中，可在外部 genome browser 中复用。" : "Linked review mode: track URLs and IGV configuration are preserved for reuse in an external genome browser.");
-        return;
-      }
-      if (!window.igv || typeof window.igv.createBrowser !== "function" || window.igv.__taffishTestShim) {
-        renderGenomeBrowserFallback(stage, status, currentPayload, currentLang() === "zh" ? "IGV runtime 不可用或为测试 shim；轨道配置仍完整内嵌在本报告中。" : "IGV runtime is unavailable or is a test shim; track configuration is still embedded in this report.");
-        return;
-      }
-      var options = currentPayload.options || {};
-      try {
-        var host = document.createElement("div");
-        host.className = "genome-browser-live-host";
-        host.style.minHeight = String(currentPayload.height || 520) + "px";
-        var loading = document.createElement("div");
-        loading.className = "genome-browser-live-loading";
-        loading.textContent = currentLang() === "zh" ? "正在初始化 IGV 浏览器" : "Initializing IGV browser";
-        stage.innerHTML = "";
-        card.classList.add("is-live");
-        stage.classList.add("is-live");
-        stage.appendChild(host);
-        stage.appendChild(loading);
-        var settled = false;
-        var timeout = window.setTimeout(function () {
-          if (settled) return;
-          settled = true;
-          renderGenomeBrowserFallback(stage, status, currentPayload, currentLang() === "zh" ? "IGV 初始化超时；保留可审计配置面板。" : "IGV initialization timed out; keeping the auditable configuration panel.");
-        }, 8000);
-        var created = window.igv.createBrowser(host, options);
-        function markLoaded(messageZh, messageEn) {
-          if (settled) return;
-          settled = true;
-          window.clearTimeout(timeout);
-          if (loading && loading.parentNode) loading.parentNode.removeChild(loading);
-          if (status) status.textContent = currentLang() === "zh" ? messageZh : messageEn;
+      if (!namedRuntime) {
+        namedRuntime = window.igv;
+        if (localUsed) {
+          // This path only runs on an explicit load in a mixed report.
+          var source = document.head.querySelector('script[data-taffish-runtime="igv"]');
+          var script = document.createElement("script");
+          script.textContent = source.textContent;
+          var original = window.igv;
+          try {
+            document.head.appendChild(script);
+            namedRuntime = window.igv;
+          } finally {
+            script.remove();
+            window.igv = original;
+          }
         }
-        if (created && typeof created.then === "function") {
-          created.then(function () {
-            markLoaded(
-              "IGV 已加载。拖拽浏览基因组坐标；大型轨道可能依赖外部 URL 或本地服务。",
-              "IGV loaded. Drag to browse genomic coordinates; large tracks may depend on external URLs or local services."
-            );
-          }).catch(function (err) {
-            window.clearTimeout(timeout);
-            settled = true;
-            renderGenomeBrowserFallback(stage, status, currentPayload, "IGV error: " + (err && err.message ? err.message : String(err)));
-          });
-        } else {
-          window.setTimeout(function () {
-            markLoaded("IGV 已加载。", "IGV loaded.");
-          }, 0);
-        }
-      } catch (e) {
-        renderGenomeBrowserFallback(stage, status, currentPayload, "IGV error: " + (e && e.message ? e.message : String(e)));
       }
+      return namedRuntime;
     }
 
     function initBrowser(card) {
       var payload = readPayload(card);
-      if (!payload) return;
-      var modes = availableGenomeBrowserModes(payload);
-      var requestedMode = String(payload.viewerMode || payload.viewer_mode || modes[0]).toLowerCase();
-      var initialMode = modes.indexOf(requestedMode) >= 0 ? requestedMode : modes[0];
+      var stage = card.querySelector("[data-genome-browser-stage]");
+      var status = card.querySelector("[data-genome-browser-status]");
+      if (!payload || !stage) return;
+      var panel = stage.querySelector(".genome-browser-fallback-panel");
       var buttons = card.querySelectorAll("[data-genome-browser-mode]");
-      for (var b = 0; b < buttons.length; b++) {
-        buttons[b].addEventListener("click", function () {
-          var nextMode = this.getAttribute("data-genome-browser-mode") || initialMode;
-          renderGenomeBrowserMode(card, payload, nextMode);
-        });
-      }
-      renderGenomeBrowserMode(card, payload, initialMode);
-    }
+      var original = payload.options;
+      var reference = original.reference || {};
+      var named = !reference.fastaURL && !!original.genome;
+      var urls = [reference.fastaURL, reference.indexURL];
+      original.tracks.forEach(function (track) { urls.push(track.url, track.indexURL); });
+      var external = named || urls.some(function (url) { return url && !/^data:/i.test(url); });
+      var mode, cancel, message;
+      var load = document.createElement("button");
+      load.type = "button";
+      load.className = "genome-mode-button";
+      load.setAttribute("data-genome-load", "");
+      load.addEventListener("click", function () { select("embedded", true); });
 
+      function localize() {
+        var zh = currentLang() === "zh";
+        load.textContent = zh ? "加载外部数据" : "Load external data";
+        if (message) {
+          status.textContent = message[zh ? 0 : 1];
+          panel.querySelector(".genome-browser-fallback-summary p").textContent = status.textContent;
+        }
+      }
+      function describe(zh, en) {
+        message = [zh, en];
+        localize();
+      }
+      function renderGenomeBrowserFallback(zh, en) {
+        stage.classList.remove("is-live");
+        card.classList.remove("is-live");
+        panel.querySelector("[data-genome-review-mode]").textContent = mode;
+        stage.replaceChildren(panel);
+        describe(zh, en);
+      }
+
+      function select(next, approved) {
+        if (cancel) cancel();
+        mode = next;
+        buttons.forEach(function (button) {
+          var active = button.getAttribute("data-genome-browser-mode") === mode;
+          button.classList.toggle("is-active", active);
+          button.setAttribute("aria-pressed", String(active));
+        });
+        load.remove();
+        if (mode === "linked") {
+          renderGenomeBrowserFallback("链接审阅模式：可查看和复用轨道、参考序列和 IGV 配置。",
+            "Linked review mode: inspect and reuse tracks, references and IGV configuration.");
+          return;
+        }
+        if (!window.igv || !window.igv.createBrowser || window.igv.__taffishTestShim) {
+          renderGenomeBrowserFallback("IGV 不可用；请查看内嵌配置。", "IGV unavailable; review the embedded configuration.");
+          return;
+        }
+        if (external && !approved) {
+          renderGenomeBrowserFallback("此视图需要外部资源；加载时可能会连接网络。",
+            "This view requires external resources. Loading it may connect to the network.");
+          panel.querySelector(".genome-browser-fallback-summary p").after(load);
+          return;
+        }
+        var host = document.createElement("div");
+        host.className = "genome-browser-live-host";
+        host.style.minHeight = String(payload.height || 520) + "px";
+        var loading = document.createElement("div");
+        loading.className = "genome-browser-live-loading";
+        describe("正在初始化 IGV 浏览器", "Initializing IGV browser");
+        loading.textContent = status.textContent;
+        stage.replaceChildren(host, loading);
+        card.classList.add("is-live");
+        stage.classList.add("is-live");
+        var runtime, browser, cancelled = false;
+        function dispose(instance) {
+          if (instance && runtime.removeBrowser) runtime.removeBrowser(instance);
+        }
+        var timer = window.setTimeout(function () {
+          cancel();
+          renderGenomeBrowserFallback("IGV 初始化超时；请查看内嵌配置。", "IGV initialization timed out; review the embedded configuration.");
+        }, 8000);
+        cancel = function () {
+          cancelled = true;
+          window.clearTimeout(timer);
+          dispose(browser);
+          cancel = null;
+        };
+        function failed(error) {
+          if (cancelled) return;
+          cancel();
+          var detail = String(error.message || error);
+          renderGenomeBrowserFallback("IGV 错误：" + detail, "IGV error: " + detail);
+        }
+        try {
+          runtime = runtimeFor(named);
+          // IGV normalizes its options in place. Never mutate the auditable payload.
+          var options = JSON.parse(JSON.stringify(original));
+          if (!named) {
+            options.loadDefaultGenomes = false;
+            options.search = false;
+          }
+          Promise.resolve(runtime.createBrowser(host, options)).then(function (instance) {
+            if (cancelled) return dispose(instance);
+            browser = instance;
+            window.clearTimeout(timer);
+            loading.remove();
+            describe("IGV 已加载。", "IGV loaded.");
+          }).catch(failed);
+        } catch (error) {
+          failed(error);
+        }
+      }
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          var next = button.getAttribute("data-genome-browser-mode");
+          if (next !== mode) select(next);
+        });
+      });
+      window.addEventListener("taffish-language-changed", localize);
+      select(payload.viewerMode);
+    }
     for (var i = 0; i < cards.length; i++) {
       initBrowser(cards[i]);
     }

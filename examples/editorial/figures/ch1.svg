@@ -1,0 +1,264 @@
+<svg width="1040" height="720" viewBox="0 0 1040 720" xmlns="http://www.w3.org/2000/svg" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>滨水绿道与采样路段 · Riverside paths and sampling segments</title>
+<defs>
+<clipPath id="plot">
+<rect x="26" y="160" width="988" height="458" rx="9" fill="white"/>
+</clipPath>
+<pattern width="22" height="22" patternUnits="userSpaceOnUse" id="tiles">
+<rect width="22" height="22" fill="#f5eee3"/>
+<path d="M22 0H0V22" stroke="#d9cbaa" stroke-width="1.2" fill="none"/>
+</pattern>
+<g id="oak">
+<circle cx="3" cy="4" r="10" fill="#a5b79d" stroke="none" stroke-width="0"/>
+<circle cx="0" cy="0" r="10" fill="#8dc2a7" stroke="#5b9d84" stroke-width="1"/>
+<path d="M-7 1Q-6 -7 3 -7" stroke="#d9f3d6" stroke-width="2.4" fill="none"/>
+<circle cx="0" cy="0" r="1.5" fill="#3e7f70" stroke="none" stroke-width="0"/>
+</g>
+<g id="ash">
+<circle cx="3" cy="3" r="8" fill="#a8b598" stroke="none" stroke-width="0"/>
+<circle cx="0" cy="0" r="8" fill="#bbd497" stroke="#93b578" stroke-width="1"/>
+<circle cx="-2" cy="-2" r="3" fill="#d3ecb3" stroke="none" stroke-width="0"/>
+</g>
+</defs>
+<rect x="0" y="0" width="1040" height="720" rx="0" fill="#fff"/>
+<text x="26" y="50" text-anchor="start" font-size="33" font-weight="700" fill="#112e35">滨水绿道与采样路段</text>
+<text x="1014" y="48" text-anchor="end" font-size="22" font-weight="600" fill="#4b6570">Riverside paths and sampling segments</text>
+<path d="M26 76h988" stroke="#d6e5e3" stroke-width="1.6" fill="none"/>
+<circle cx="44" cy="118" r="17" fill="#007c70" stroke="none" stroke-width="0"/>
+<text x="44" y="126" text-anchor="middle" font-size="22" font-weight="740" fill="white">A</text>
+<text x="75" y="127" text-anchor="start" font-size="25" font-weight="640" fill="#112e35">林下  Grove</text>
+<circle cx="271" cy="118" r="17" fill="#495aa4" stroke="none" stroke-width="0"/>
+<text x="271" y="126" text-anchor="middle" font-size="22" font-weight="740" fill="white">B</text>
+<text x="302" y="127" text-anchor="start" font-size="25" font-weight="640" fill="#112e35">水岸  Bank</text>
+<circle cx="498" cy="118" r="17" fill="#b8680e" stroke="none" stroke-width="0"/>
+<text x="498" y="126" text-anchor="middle" font-size="22" font-weight="740" fill="white">C</text>
+<text x="529" y="127" text-anchor="start" font-size="25" font-weight="640" fill="#112e35">广场  Plaza</text>
+<text x="1014" y="127" text-anchor="end" font-size="24" font-weight="650" fill="#112e35">3 × 1 km    /    5 × 200 m</text>
+<g clip-path="url(#plot)">
+<rect x="25" y="160" width="990" height="460" rx="0" fill="#eff3e5"/>
+<path d="M0 314Q132 326 262 289T529 298T780 312T1053 302L1060 710H0Z" stroke="none" stroke-width="0" fill="#e3efdc"/>
+<path d="M0 164C117 111 244 259 456 159S831 226 1060 170" stroke="#c3d6bf" stroke-width="1.25" fill="none"/>
+<path d="M0 177C117 125 244 269 456 173S831 239 1060 183" stroke="#c3d6bf" stroke-width="1.25" fill="none"/>
+<path d="M0 190C117 139 244 279 456 187S831 252 1060 196" stroke="#c3d6bf" stroke-width="1.25" fill="none"/>
+<path d="M0 203C117 153 244 289 456 201S831 265 1060 209" stroke="#c3d6bf" stroke-width="1.25" fill="none"/>
+<path d="M0 216C117 167 244 299 456 215S831 278 1060 222" stroke="#c3d6bf" stroke-width="1.25" fill="none"/>
+<path d="M0 229C117 181 244 309 456 229S831 291 1060 235" stroke="#c3d6bf" stroke-width="1.25" fill="none"/>
+<path d="M0 242C117 195 244 319 456 243S831 304 1060 248" stroke="#c3d6bf" stroke-width="1.25" fill="none"/>
+<path d="M0 255C117 209 244 329 456 257S831 317 1060 261" stroke="#c3d6bf" stroke-width="1.25" fill="none"/>
+<path d="M0 268C117 223 244 339 456 271S831 330 1060 274" stroke="#c3d6bf" stroke-width="1.25" fill="none"/>
+<path d="M0 281C117 237 244 349 456 285S831 343 1060 287" stroke="#c3d6bf" stroke-width="1.25" fill="none"/>
+<path d="M0 294C117 251 244 359 456 299S831 356 1060 300" stroke="#c3d6bf" stroke-width="1.25" fill="none"/>
+<path d="M0 307C117 265 244 369 456 313S831 369 1060 313" stroke="#c3d6bf" stroke-width="1.25" fill="none"/>
+<path d="M0 320C117 279 244 379 456 327S831 382 1060 326" stroke="#c3d6bf" stroke-width="1.25" fill="none"/>
+<path d="M0 333C117 293 244 389 456 341S831 395 1060 339" stroke="#c3d6bf" stroke-width="1.25" fill="none"/>
+<path d="M0 346C117 307 244 399 456 355S831 408 1060 352" stroke="#c3d6bf" stroke-width="1.25" fill="none"/>
+<path d="M-15 343C171 302 192 344 319 363S594 345 725 327S914 322 1060 371" stroke="#87c8c7" stroke-width="112" fill="none"/>
+<path d="M-15 343C171 302 192 344 319 363S594 345 725 327S914 322 1060 371" stroke="white" stroke-width="107" fill="none"/>
+<path d="M-15 343C171 302 192 344 319 363S594 345 725 327S914 322 1060 371" stroke="#b5e3e5" stroke-width="102" fill="none"/>
+<path d="M-15 343C171 302 192 344 319 363S594 345 725 327S914 322 1060 371" stroke="#8cced4" stroke-width="1.8" fill="none" transform="translate(0 -26)" stroke-dasharray="65 32 80 40 16 12"/>
+<path d="M-15 343C171 302 192 344 319 363S594 345 725 327S914 322 1060 371" stroke="#8cced4" stroke-width="1.8" fill="none" transform="translate(0 -7)" stroke-dasharray="65 32 80 40 16 12"/>
+<path d="M-15 343C171 302 192 344 319 363S594 345 725 327S914 322 1060 371" stroke="#8cced4" stroke-width="1.8" fill="none" transform="translate(0 12)" stroke-dasharray="65 32 80 40 16 12"/>
+<path d="M-15 343C171 302 192 344 319 363S594 345 725 327S914 322 1060 371" stroke="#8cced4" stroke-width="1.8" fill="none" transform="translate(0 31)" stroke-dasharray="65 32 80 40 16 12"/>
+<path d="M0 512L241 512 358 478 782 455 1050 509V680H0Z" stroke="#d2c9b6" stroke-width="1" fill="url(#tiles)"/>
+<rect x="62" y="584" width="80" height="71" rx="4" fill="#fffef8" stroke="#dfd6c8" stroke-width="2"/>
+<rect x="169" y="573" width="80" height="71" rx="4" fill="#fffef8" stroke="#dfd6c8" stroke-width="2"/>
+<rect x="276" y="590" width="80" height="71" rx="4" fill="#fffef8" stroke="#dfd6c8" stroke-width="2"/>
+<rect x="383" y="594" width="80" height="71" rx="4" fill="#fffef8" stroke="#dfd6c8" stroke-width="2"/>
+<rect x="490" y="584" width="80" height="71" rx="4" fill="#fffef8" stroke="#dfd6c8" stroke-width="2"/>
+<rect x="597" y="592" width="80" height="71" rx="4" fill="#fffef8" stroke="#dfd6c8" stroke-width="2"/>
+<rect x="704" y="553" width="80" height="71" rx="4" fill="#fffef8" stroke="#dfd6c8" stroke-width="2"/>
+<rect x="811" y="591" width="80" height="71" rx="4" fill="#fffef8" stroke="#dfd6c8" stroke-width="2"/>
+<rect x="918" y="584" width="80" height="71" rx="4" fill="#fffef8" stroke="#dfd6c8" stroke-width="2"/>
+<path d="M193 248v210" stroke="#a5aea4" stroke-width="22" fill="none"/>
+<path d="M193 248v210" stroke="white" stroke-width="17" fill="none"/>
+<path d="M193 248v210" stroke="#b5c6b6" stroke-width="12" fill="none" stroke-dasharray="2 5"/>
+<path d="M873 248v210" stroke="#a5aea4" stroke-width="22" fill="none"/>
+<path d="M873 248v210" stroke="white" stroke-width="17" fill="none"/>
+<path d="M873 248v210" stroke="#b5c6b6" stroke-width="12" fill="none" stroke-dasharray="2 5"/>
+<path d="M-40 278 L190 268 260 258 432 298 728 254 865 224 1075 275M-20 427Q100 413 248 475T695 455T1070 448M74 258V313M679 215V289M728 430L632 635M313 474L392 638M839 453L970 580" stroke="#fffef7" stroke-width="8" fill="none"/>
+<use href="#ash" transform="translate(19 191) scale(1.09)"/>
+<use href="#oak" transform="translate(38 177) scale(1.03)"/>
+<use href="#oak" transform="translate(47 215) scale(0.94)"/>
+<use href="#ash" transform="translate(57 213) scale(1.09)"/>
+<use href="#oak" transform="translate(57 218) scale(1.12)"/>
+<use href="#oak" transform="translate(65 204) scale(0.74)"/>
+<use href="#ash" transform="translate(80 183) scale(0.72)"/>
+<use href="#oak" transform="translate(92 173) scale(1.08)"/>
+<use href="#oak" transform="translate(97 248) scale(0.95)"/>
+<use href="#ash" transform="translate(103 178) scale(1.13)"/>
+<use href="#oak" transform="translate(117 248) scale(0.90)"/>
+<use href="#oak" transform="translate(130 213) scale(0.96)"/>
+<use href="#ash" transform="translate(138 240) scale(1.09)"/>
+<use href="#oak" transform="translate(141 188) scale(1.02)"/>
+<use href="#oak" transform="translate(151 236) scale(0.71)"/>
+<use href="#ash" transform="translate(160 230) scale(0.69)"/>
+<use href="#oak" transform="translate(174 205) scale(0.69)"/>
+<use href="#oak" transform="translate(177 175) scale(1.01)"/>
+<use href="#ash" transform="translate(186 238) scale(0.81)"/>
+<use href="#oak" transform="translate(197 208) scale(0.68)"/>
+<use href="#oak" transform="translate(208 218) scale(1.06)"/>
+<use href="#ash" transform="translate(217 233) scale(0.87)"/>
+<use href="#oak" transform="translate(228 215) scale(0.73)"/>
+<use href="#oak" transform="translate(234 212) scale(0.94)"/>
+<use href="#ash" transform="translate(248 214) scale(0.67)"/>
+<use href="#oak" transform="translate(260 277) scale(1.10)"/>
+<use href="#oak" transform="translate(270 205) scale(0.71)"/>
+<use href="#ash" transform="translate(269 219) scale(1.02)"/>
+<use href="#oak" transform="translate(286 253) scale(0.93)"/>
+<use href="#oak" transform="translate(290 276) scale(0.72)"/>
+<use href="#ash" transform="translate(307 214) scale(1.15)"/>
+<use href="#oak" transform="translate(313 202) scale(0.86)"/>
+<use href="#oak" transform="translate(313 222) scale(0.96)"/>
+<use href="#ash" transform="translate(323 209) scale(1.15)"/>
+<use href="#oak" transform="translate(342 200) scale(0.98)"/>
+<use href="#oak" transform="translate(350 249) scale(0.95)"/>
+<use href="#ash" transform="translate(351 235) scale(0.79)"/>
+<use href="#oak" transform="translate(368 232) scale(0.74)"/>
+<use href="#oak" transform="translate(376 223) scale(1.03)"/>
+<use href="#ash" transform="translate(385 210) scale(0.78)"/>
+<use href="#oak" transform="translate(394 251) scale(0.70)"/>
+<use href="#oak" transform="translate(397 234) scale(0.70)"/>
+<use href="#ash" transform="translate(417 204) scale(0.71)"/>
+<use href="#oak" transform="translate(419 204) scale(0.71)"/>
+<use href="#oak" transform="translate(430 244) scale(0.95)"/>
+<use href="#ash" transform="translate(440 237) scale(0.92)"/>
+<use href="#oak" transform="translate(454 228) scale(0.69)"/>
+<use href="#oak" transform="translate(454 234) scale(0.93)"/>
+<use href="#ash" transform="translate(469 273) scale(0.88)"/>
+<use href="#oak" transform="translate(477 221) scale(0.82)"/>
+<use href="#oak" transform="translate(490 225) scale(0.74)"/>
+<use href="#ash" transform="translate(493 232) scale(1.02)"/>
+<use href="#oak" transform="translate(499 204) scale(0.95)"/>
+<use href="#oak" transform="translate(514 215) scale(0.72)"/>
+<use href="#ash" transform="translate(523 234) scale(0.91)"/>
+<use href="#oak" transform="translate(529 218) scale(0.88)"/>
+<use href="#oak" transform="translate(535 275) scale(0.79)"/>
+<use href="#ash" transform="translate(544 243) scale(1.05)"/>
+<use href="#oak" transform="translate(555 215) scale(0.82)"/>
+<use href="#oak" transform="translate(565 223) scale(1.04)"/>
+<use href="#ash" transform="translate(582 252) scale(1.05)"/>
+<use href="#oak" transform="translate(590 204) scale(1.00)"/>
+<use href="#oak" transform="translate(596 234) scale(0.80)"/>
+<use href="#ash" transform="translate(606 173) scale(0.97)"/>
+<use href="#oak" transform="translate(610 243) scale(1.09)"/>
+<use href="#oak" transform="translate(627 186) scale(1.05)"/>
+<use href="#ash" transform="translate(632 174) scale(1.03)"/>
+<use href="#oak" transform="translate(647 234) scale(0.78)"/>
+<use href="#oak" transform="translate(650 245) scale(0.74)"/>
+<use href="#ash" transform="translate(663 232) scale(0.69)"/>
+<use href="#oak" transform="translate(673 243) scale(0.91)"/>
+<use href="#oak" transform="translate(677 233) scale(0.75)"/>
+<use href="#ash" transform="translate(689 173) scale(0.97)"/>
+<use href="#oak" transform="translate(694 177) scale(1.13)"/>
+<use href="#oak" transform="translate(710 181) scale(0.73)"/>
+<use href="#ash" transform="translate(713 200) scale(0.97)"/>
+<use href="#oak" transform="translate(723 218) scale(1.03)"/>
+<use href="#oak" transform="translate(729 192) scale(0.85)"/>
+<use href="#ash" transform="translate(744 237) scale(1.00)"/>
+<use href="#oak" transform="translate(753 201) scale(1.04)"/>
+<use href="#oak" transform="translate(767 210) scale(1.14)"/>
+<use href="#ash" transform="translate(773 188) scale(0.97)"/>
+<use href="#oak" transform="translate(785 220) scale(1.03)"/>
+<use href="#oak" transform="translate(788 173) scale(0.68)"/>
+<use href="#ash" transform="translate(794 201) scale(0.88)"/>
+<use href="#oak" transform="translate(802 220) scale(0.95)"/>
+<use href="#oak" transform="translate(816 189) scale(0.70)"/>
+<use href="#ash" transform="translate(820 220) scale(0.86)"/>
+<use href="#oak" transform="translate(840 228) scale(0.99)"/>
+<use href="#oak" transform="translate(845 202) scale(0.97)"/>
+<use href="#ash" transform="translate(849 181) scale(0.98)"/>
+<use href="#oak" transform="translate(863 233) scale(1.08)"/>
+<use href="#oak" transform="translate(868 198) scale(0.76)"/>
+<use href="#ash" transform="translate(884 195) scale(0.77)"/>
+<use href="#oak" transform="translate(887 228) scale(0.74)"/>
+<use href="#oak" transform="translate(904 197) scale(1.05)"/>
+<use href="#ash" transform="translate(905 173) scale(0.71)"/>
+<use href="#oak" transform="translate(920 235) scale(0.86)"/>
+<use href="#oak" transform="translate(932 229) scale(1.03)"/>
+<use href="#ash" transform="translate(939 238) scale(0.93)"/>
+<use href="#oak" transform="translate(949 235) scale(0.86)"/>
+<use href="#oak" transform="translate(957 248) scale(0.75)"/>
+<use href="#ash" transform="translate(40 425) scale(0.88)"/>
+<use href="#oak" transform="translate(55 428) scale(1.17)"/>
+<use href="#oak" transform="translate(70 432) scale(1.14)"/>
+<use href="#ash" transform="translate(85 420) scale(1.17)"/>
+<use href="#oak" transform="translate(100 427) scale(1.15)"/>
+<use href="#oak" transform="translate(115 425) scale(1.04)"/>
+<use href="#ash" transform="translate(130 422) scale(0.98)"/>
+<use href="#oak" transform="translate(145 439) scale(0.90)"/>
+<use href="#oak" transform="translate(160 434) scale(0.86)"/>
+<use href="#ash" transform="translate(175 430) scale(1.16)"/>
+<use href="#oak" transform="translate(190 431) scale(1.17)"/>
+<use href="#oak" transform="translate(205 446) scale(0.83)"/>
+<use href="#ash" transform="translate(220 438) scale(0.82)"/>
+<use href="#oak" transform="translate(235 447) scale(0.97)"/>
+<use href="#oak" transform="translate(250 434) scale(0.97)"/>
+<use href="#ash" transform="translate(265 453) scale(0.84)"/>
+<use href="#oak" transform="translate(280 443) scale(0.83)"/>
+<use href="#ash" transform="translate(697 398) scale(0.92)"/>
+<use href="#oak" transform="translate(714 401) scale(0.86)"/>
+<use href="#oak" transform="translate(731 397) scale(0.70)"/>
+<use href="#ash" transform="translate(748 402) scale(1.16)"/>
+<use href="#oak" transform="translate(765 399) scale(1.08)"/>
+<use href="#oak" transform="translate(782 402) scale(0.79)"/>
+<use href="#ash" transform="translate(799 402) scale(0.82)"/>
+<use href="#oak" transform="translate(816 402) scale(0.95)"/>
+<use href="#oak" transform="translate(833 398) scale(1.09)"/>
+<use href="#ash" transform="translate(850 396) scale(1.11)"/>
+<use href="#oak" transform="translate(867 395) scale(0.80)"/>
+<use href="#ash" transform="translate(36 496) scale(1.14)"/>
+<use href="#oak" transform="translate(54 490) scale(0.97)"/>
+<use href="#oak" transform="translate(72 494) scale(0.92)"/>
+<use href="#ash" transform="translate(90 488) scale(0.84)"/>
+<use href="#oak" transform="translate(108 498) scale(1.04)"/>
+<use href="#ash" transform="translate(907 503) scale(0.86)"/>
+<use href="#oak" transform="translate(926 501) scale(0.68)"/>
+<use href="#oak" transform="translate(945 490) scale(0.88)"/>
+<use href="#ash" transform="translate(964 503) scale(1.06)"/>
+<use href="#oak" transform="translate(983 503) scale(1.08)"/>
+<path d="M46 239C157 209 192 207 275 230S478 261 560 232S764 183 880 228L982 252" stroke="#fff" stroke-width="16" fill="none"/>
+<path d="M46 239C157 209 192 207 275 230S478 261 560 232S764 183 880 228L982 252" stroke="#007c70" stroke-width="8" fill="none"/>
+<circle cx="139" cy="221" r="23" fill="white" stroke="#007c70" stroke-width="3.5"/>
+<text x="139" y="229" text-anchor="middle" font-size="22" font-weight="700" fill="#007c70">A1</text>
+<circle cx="328" cy="235" r="23" fill="white" stroke="#007c70" stroke-width="3.5"/>
+<text x="328" y="243" text-anchor="middle" font-size="22" font-weight="700" fill="#007c70">A2</text>
+<circle cx="514" cy="243" r="23" fill="white" stroke="#007c70" stroke-width="3.5"/>
+<text x="514" y="251" text-anchor="middle" font-size="22" font-weight="700" fill="#007c70">A3</text>
+<circle cx="702" cy="209" r="23" fill="white" stroke="#007c70" stroke-width="3.5"/>
+<text x="702" y="217" text-anchor="middle" font-size="22" font-weight="700" fill="#007c70">A4</text>
+<circle cx="889" cy="235" r="23" fill="white" stroke="#007c70" stroke-width="3.5"/>
+<text x="889" y="243" text-anchor="middle" font-size="22" font-weight="700" fill="#007c70">A5</text>
+<path d="M46 423C173 399 216 437 320 450S558 446 700 418S892 420 982 445" stroke="#fff" stroke-width="16" fill="none"/>
+<path d="M46 423C173 399 216 437 320 450S558 446 700 418S892 420 982 445" stroke="#495aa4" stroke-width="8" fill="none"/>
+<circle cx="139" cy="417" r="23" fill="white" stroke="#495aa4" stroke-width="3.5"/>
+<text x="139" y="425" text-anchor="middle" font-size="22" font-weight="700" fill="#495aa4">B1</text>
+<circle cx="328" cy="450" r="23" fill="white" stroke="#495aa4" stroke-width="3.5"/>
+<text x="328" y="458" text-anchor="middle" font-size="22" font-weight="700" fill="#495aa4">B2</text>
+<circle cx="514" cy="445" r="23" fill="white" stroke="#495aa4" stroke-width="3.5"/>
+<text x="514" y="453" text-anchor="middle" font-size="22" font-weight="700" fill="#495aa4">B3</text>
+<circle cx="702" cy="417" r="23" fill="white" stroke="#495aa4" stroke-width="3.5"/>
+<text x="702" y="425" text-anchor="middle" font-size="22" font-weight="700" fill="#495aa4">B4</text>
+<circle cx="889" cy="422" r="23" fill="white" stroke="#495aa4" stroke-width="3.5"/>
+<text x="889" y="430" text-anchor="middle" font-size="22" font-weight="700" fill="#495aa4">B5</text>
+<path d="M46 558H260L353 527H680L800 546H982" stroke="#fff" stroke-width="16" fill="none"/>
+<path d="M46 558H260L353 527H680L800 546H982" stroke="#b8680e" stroke-width="8" fill="none"/>
+<circle cx="139" cy="558" r="23" fill="white" stroke="#b8680e" stroke-width="3.5"/>
+<text x="139" y="566" text-anchor="middle" font-size="22" font-weight="700" fill="#b8680e">C1</text>
+<circle cx="328" cy="531" r="23" fill="white" stroke="#b8680e" stroke-width="3.5"/>
+<text x="328" y="539" text-anchor="middle" font-size="22" font-weight="700" fill="#b8680e">C2</text>
+<circle cx="514" cy="527" r="23" fill="white" stroke="#b8680e" stroke-width="3.5"/>
+<text x="514" y="535" text-anchor="middle" font-size="22" font-weight="700" fill="#b8680e">C3</text>
+<circle cx="702" cy="530" r="23" fill="white" stroke="#b8680e" stroke-width="3.5"/>
+<text x="702" y="538" text-anchor="middle" font-size="22" font-weight="700" fill="#b8680e">C4</text>
+<circle cx="889" cy="546" r="23" fill="white" stroke="#b8680e" stroke-width="3.5"/>
+<text x="889" y="554" text-anchor="middle" font-size="22" font-weight="700" fill="#b8680e">C5</text>
+<text x="466" y="377" text-anchor="middle" font-size="21" font-weight="650" fill="#337887" letter-spacing="3">河流    RIVER</text>
+<rect x="945" y="163" width="61" height="66" rx="6" fill="white" opacity=".92"/>
+<text x="975" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#112e35">N</text>
+<path d="M975 193L961 224 975 218 989 224Z" stroke="none" stroke-width="0" fill="#112e35"/>
+</g>
+<rect x="26" y="160" width="988" height="458" rx="9" fill="none" stroke="#b3ceca" stroke-width="1.5"/>
+<path d="M26 646h988" stroke="#d6e5e3" stroke-width="1.6" fill="none"/>
+<text x="26" y="689" text-anchor="start" font-size="22" font-weight="550" fill="#4b6570">路线示意，不按比例   /   Schematic, not to scale</text>
+<text x="1014" y="689" text-anchor="end" font-size="20" font-weight="540" fill="#4b6570">合成示例   /   Synthetic     01</text>
+</svg>

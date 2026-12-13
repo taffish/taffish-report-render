@@ -1,0 +1,144 @@
+schema_version = "0.2"
+template = "taffish-flow-report"
+languages = ["zh", "en"]
+language_default = "zh"
+
+[project]
+title.zh = "合成数据 · 证据追溯"
+title.en = "Synthetic data · Evidence trail"
+
+[editions]
+build = ["main", "full"]
+
+[[sections]]
+id = "comparison"
+title.zh = "1. 两组比较"
+title.en = "1. Group comparison"
+
+[[sections.components]]
+id = "scores"
+type = "plot_card"
+layout = "wide"
+title.zh = "1.1 示例图"
+title.en = "1.1 Illustrative figure"
+image = "figures/means.svg"
+alt.zh = "两组柱形示意图"
+alt.en = "Illustrative bars for two groups"
+toc.visible = false
+
+[[sections.components]]
+id = "series"
+type = "table_preview"
+source = "support/observations/paired_group_comparison_with_a_long_stable_identifier_for_narrow_screen_layout_checks/observations.tsv"
+title.zh = "1.2 记录"
+title.en = "1.2 Records"
+columns = [
+  { key = "group", label = {zh = "组别", en = "Group"} },
+  { key = "value", label = {zh = "时长", en = "Duration"}, unit = {zh = "秒", en = "seconds"} }
+]
+citations = ["table_source"]
+
+[[sections.components]]
+id = "check_link"
+type = "native_subreport"
+title.zh = "查阅详细记录"
+title.en = "Review the detailed records"
+path = "details/check.html"
+embed_policy = "always"
+detail_id = "check"
+detail_languages = ["zh"]
+editions = ["full"]
+toc.visible = false
+
+[[references]]
+id = "table_source"
+number = 9
+text.zh = "原始记录说明（合成题录）"
+text.en = "Record provenance (synthetic citation)"
+
+[[references]]
+id = "page_source"
+number = 42
+text.zh = "放映页另用的摘要来源（合成题录）"
+text.en = "Slide-only summary source (synthetic citation)"
+
+[delivery]
+mode = "package_paths"
+
+[[delivery.sources]]
+component = "scores"
+role = "exact"
+package_id = "current"
+asset = "image"
+path = "figures/means.svg"
+
+[[delivery.sources]]
+component = "series"
+role = "data"
+package_id = "current"
+path = "support/observations/paired_group_comparison_with_a_long_stable_identifier_for_narrow_screen_layout_checks/observations.tsv"
+source = "support/observations/paired_group_comparison_with_a_long_stable_identifier_for_narrow_screen_layout_checks/observations.tsv"
+embed_download = true
+
+[presentation]
+default_deck = "brief"
+
+[[presentation.slides]]
+id = "contents"
+kind = "agenda"
+title.zh = "目录"
+title.en = "Contents"
+artwork = "figures/spread.svg"
+artwork_alt.zh = "目录插图"
+artwork_alt.en = "Contents illustration"
+
+[[presentation.slides]]
+id = "compare"
+reader_section = "comparison"
+components = ["scores", "series"]
+layout = "figure_table"
+columns = ["group", "value"]
+row_key = "observation"
+row_ids = ["B2", "A2"]
+title.zh = "比较记录"
+title.en = "Compare records"
+summary.zh = "按来源顺序展示两条记录。"
+summary.en = "Two records in source order."
+citations = ["page_source"]
+
+[[presentation.slides]]
+id = "noted"
+reader_section = "comparison"
+components = ["scores", "series"]
+layout = "figure_table"
+columns = ["group", "value"]
+row_key = "observation"
+row_ids = ["B2", "A2"]
+rows_layout = "strip"
+title.zh = "附说明的记录"
+title.en = "Annotated records"
+summary.zh = "作者另写表格单位。"
+summary.en = "Units repeated by the author."
+table_note.zh = "单位：秒"
+table_note.en = "Unit: seconds"
+
+[[presentation.slides]]
+id = "intro"
+kind = "cover"
+title.zh = "第二方案"
+title.en = "Another deck"
+artwork = "figures/spread.svg"
+artwork_alt.zh = "封面插图"
+artwork_alt.en = "Cover illustration"
+
+[[presentation.decks]]
+id = "brief"
+title.zh = "简报"
+title.en = "Brief"
+slides = ["contents", "compare", "noted"]
+
+[[presentation.decks]]
+id = "other"
+title.zh = "另一方案"
+title.en = "Another deck"
+slides = ["intro", "compare"]

@@ -69,8 +69,20 @@ const { pathToFileURL } = require('node:url');
     await page.setViewportSize(viewport);
     for (const lang of ['zh', 'en']) {
       await page.goto(url + '#candidate_01_window_01');
+      // A real mobile user first returns to the stacked language controls.
+      // Force the intermediate scroll to settle instead of relying on a race
+      // between the click and the scroll observer in a particular browser.
+      if (viewport.width === 390) {
+        await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+        await page.waitForFunction(() => scrollY === 0 &&
+          document.querySelector('.section-nav a.active')?.hash === '#report-guide');
+      }
       await page.locator(`[data-lang-toggle="${lang}"]`).click();
-      await page.waitForTimeout(150);
+      await page.waitForFunction(() => {
+        const r = document.querySelector('#candidate_01_window_01').getBoundingClientRect();
+        return r.top >= 0 && r.top < 110 &&
+          document.querySelector('[data-toc-link="candidate_01"]').getAttribute('aria-current') === 'location';
+      }, null, {timeout: 5000});
       await check(`${viewport.width} ${lang} layout and active owner`, async () => {
         const geometry = await page.evaluate(() => ({ width: innerWidth, scroll: document.documentElement.scrollWidth,
           body: document.querySelector('#candidate_01_window_01').getBoundingClientRect().width }));

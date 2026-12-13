@@ -1,5 +1,7 @@
 # Component Reference
 
+See also [0.5.0 reading, presentation and editions](presentation.en.md).
+
 `taffish-report-render` uses fixed components. A report spec chooses components
 and points them at result assets; it does not provide custom HTML, JavaScript,
 or CSS.
@@ -335,9 +337,9 @@ Render an IGV-based genome browser component.
 Common fields:
 
 - `runtime`: `igv` for embedded IGV runtime.
-- `viewer_mode`: `embedded`, `linked`, or a mode selector when both are
-  available.
-- `reference`: FASTA/FAI or reference configuration.
+- `viewer_mode`: `embedded` or `linked`.
+- `reference_name`, `reference_fasta`, `reference_index` or a `genome` catalogue ID.
+- `embed_reference`, `embed_tracks`: embed small local inputs. Tracks may override `embed`.
 - `tracks`: BED, bedGraph, BAM/BAI, VCF/TBI, BigWig, or other IGV-supported
   tracks.
 - `locus`: initial locus.
@@ -347,7 +349,9 @@ Boundary:
 Small reference and track files can be embedded. Large genome tracks may remain
 external URLs or user-served files, but this must be explicit and auditable in
 the report. TOML controls report-level configuration; IGV's own menus and
-session behavior remain inside the IGV viewer.
+session behavior remain inside the IGV viewer. Self-contained views can start
+offline. External resources and named genome lookups require an explicit action.
+Linked mode does not need the runtime.
 
 ## Phylogeny and Alignment
 

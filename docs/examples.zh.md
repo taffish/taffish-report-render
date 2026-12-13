@@ -1,5 +1,7 @@
 # 示例与集成方式
 
+另见 [0.5.0 阅读、放映与分版交付](presentation.zh.md)。
+
 本文件展示 `taffish-report-render` 的常见使用路线：最小入门示例、flow 集成、真实 fixture 测试
 以及不同类型 flow 的推荐写法。
 
@@ -124,7 +126,7 @@ taf-taffish-report-render render \
 高级参数槽。例如：
 
 ```taf
-[[taf: taf-taffish-report-render-v0.4.1-r1 render \
+[[taf: taf-taffish-report-render-v0.5.0-r1 render \
   --spec '"$report_spec"' \
   --root '"$outdir"' \
   --out '"$report_html"' \

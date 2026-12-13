@@ -1,0 +1,232 @@
+{
+  "package": "taffish-report-render",
+  "version": "0.5.0-r1",
+  "candidate": "I",
+  "date": "2026-12-13",
+  "published": false,
+  "release_status": "blocked_not_published",
+  "scope": "Tapered arrow, continuous laser trail and stable cross-slide controls; unpublished source and synthetic files only",
+  "parent_git_head": "a5e485ba79932c79420b53f79dae106231fec773",
+  "source_toml_sha256": "6bf4dbfb29bb9e0c89680e0da1ef86c7ae279265a8a0de05cf370bec69cf33e6",
+  "assets_and_tests_sha256": {
+    "python/taffish_report_render/assets/presentation-editorial.css": "37db7fad0646c44607c8d00f555483abfbb7b5628fb623e7b718271fef81f058",
+    "python/taffish_report_render/assets/presentation.css": "98cadf8bea236c6a6784bc4feb4ccd370e2ccbb463e24dfcf6b7ddb70b602b63",
+    "python/taffish_report_render/assets/presentation.js": "13dc859852c99480c3435b540bb65e118226e75454adb8bcf1dbd40b9d03cd69",
+    "docs/interface.cwl": "da0e09a53be9bb9caad0e3e8cb287381d7d9624e31216161e1ffd04d66861f37",
+    "docker/Dockerfile": "a65b50ae5e98728667638d1228779439c333f4d0a9922644142941a5dc6876d8",
+    ".github/workflows/build-image.yml": "c1f2fa9d87561bb49447ce346dcb2d4d246fa0b1196d02eca10df6afbe5f12ca",
+    "taffish.toml": "b5ea60b04c3e6c79344d31905b0913b99bd4ab8f28d8def90ae095a9cb8f697a",
+    "tests/browser-editorial.cjs": "bbfdb7ff14a59754d63ca55a8c289453ab2af1bc49c75976877f9cea1b87b679",
+    "tests/browser-ink.cjs": "9af0b8b4bd9f1af99526fb457f62563958864e78e7a642d4e8cdd4ebf33da1bc",
+    "tests/browser-input.cjs": "8d41c55de00c86f139a8e61abd26cf60e2412d649ce7ad2ba6fcea86756cf94d",
+    "tests/browser-interaction.cjs": "38bd74dcefdbeea7dc14be28ce90f27732b8f3f749beae72ac752ba806e95755",
+    "tests/browser-presentation.cjs": "28adb780d1408476501575fb334908a0a9fd7b050056d8a118815ed33318682c",
+    "tests/browser-zoom.cjs": "d49370c8c2d34433bc1dea28709f77f6c842f4ce6e3506c9053354fdafe9a595"
+  },
+  "source": {
+    "unit": 75,
+    "interface_tests": 4,
+    "interface_revision": 3,
+    "smoke": true,
+    "validate_spec": true,
+    "lint_strict": "0 errors, 0 warnings",
+    "migration": "Deep equality JSON to TOML to JSON, including array order. Not byte-identical: object key order.",
+    "taf_check": true,
+    "app_docs": true,
+    "target": [
+      ".gitkeep"
+    ]
+  },
+  "editorial": {
+    "main": {
+      "sha256": "a39358f1285b5944abaa730760e01de92880a97117c688441e257d8afcbbae54",
+      "bytes": 741440,
+      "validated": "ok",
+      "integrity": "verified",
+      "index_entries": 19,
+      "all_files_ok": true,
+      "data_images": 20,
+      "embedded_subreports": 0
+    },
+    "full": {
+      "sha256": "d2851f67562752886241b304f8c8f13c823d061644385de158ed443360fd1ded",
+      "bytes": 1194677,
+      "validated": "ok",
+      "integrity": "verified",
+      "index_entries": 20,
+      "all_files_ok": true,
+      "data_images": 20,
+      "embedded_subreports": 1
+    }
+  },
+  "browser": {
+    "result": "PASS",
+    "offline": true,
+    "layout": [
+      {
+        "engine": "chromium",
+        "delta": 0,
+        "browser": "159.0.8154.58",
+        "contrast": 9.140628977782141,
+        "geometry": [
+          {
+            "key": "main-zh-1440x900",
+            "count": 23,
+            "delta": 0
+          },
+          {
+            "key": "full-zh-1440x900",
+            "count": 23,
+            "delta": 0
+          }
+        ],
+        "visits": 580,
+        "images": 33,
+        "layouts": 20,
+        "journeys": 20,
+        "fullscreen": 20,
+        "network": 0
+      },
+      {
+        "engine": "webkit",
+        "delta": 0,
+        "browser": "26.5",
+        "contrast": 9.140628977782141,
+        "geometry": [],
+        "visits": 580,
+        "images": 33,
+        "layouts": 20,
+        "journeys": 20,
+        "fullscreen": 20,
+        "network": 0
+      },
+      {
+        "engine": "firefox",
+        "delta": 0,
+        "browser": "153.0",
+        "contrast": 9.140628977782141,
+        "geometry": [],
+        "visits": 580,
+        "images": 33,
+        "layouts": 20,
+        "journeys": 20,
+        "fullscreen": 0,
+        "network": 0
+      }
+    ],
+    "checks": 168,
+    "checks_by_suite": {
+      "ink": 20,
+      "zoom": 91,
+      "interaction": 14,
+      "input": 4,
+      "presentation": 39
+    },
+    "focus": {
+      "assertions": 2716,
+      "progress_steps": 204,
+      "resize_states": 39,
+      "header_sizes": 28,
+      "canvas_combinations": 132
+    },
+    "warnings": [
+      "THREE legacy lighting deprecation",
+      "Firefox intentional windowed fallback and scroll-linked positioning"
+    ],
+    "limitations": [
+      "Headless browser fullscreen and simulated touch are not physical device tests.",
+      "Desktop geometry is not pixel or scientific equivalence."
+    ],
+    "geometry_basis": "21 retained reference boxes, 2 revised cross-slide positions. Delta in CSS px, 26 common boxes across all slides per configuration.",
+    "cross_slide": {
+      "chrome_configs": 16,
+      "visits": 464,
+      "states": 1392,
+      "max_delta_px": 0,
+      "long_scroll_draws": 7
+    },
+    "arrow": {
+      "fill": "rgb(255, 38, 0)",
+      "length_px": 688,
+      "mask_iou": 0.9827453142227123,
+      "method": "Chrome sRGB, reference-fitted subpixel endpoints; not pixel identity."
+    },
+    "laser": [
+      {
+        "suite": "ink-main-chromium",
+        "release_samples": [
+          {
+            "input": "paused mouse",
+            "count": 62,
+            "ms": 1020.2999999523163
+          },
+          {
+            "input": "touch",
+            "count": 62,
+            "ms": 1031.5
+          }
+        ]
+      },
+      {
+        "suite": "ink-full-chromium",
+        "release_samples": [
+          {
+            "input": "paused mouse",
+            "count": 62,
+            "ms": 1015
+          },
+          {
+            "input": "touch",
+            "count": 62,
+            "ms": 1032.2999999523163
+          }
+        ]
+      },
+      {
+        "suite": "ink-main-webkit",
+        "release_samples": [
+          {
+            "input": "paused mouse",
+            "count": 74,
+            "ms": 1006
+          }
+        ]
+      },
+      {
+        "suite": "ink-full-webkit",
+        "release_samples": [
+          {
+            "input": "paused mouse",
+            "count": 72,
+            "ms": 1014
+          }
+        ]
+      },
+      {
+        "suite": "ink-main-firefox",
+        "release_samples": [
+          {
+            "input": "paused mouse",
+            "count": 142,
+            "ms": 1003
+          }
+        ]
+      },
+      {
+        "suite": "ink-full-firefox",
+        "release_samples": [
+          {
+            "input": "paused mouse",
+            "count": 150,
+            "ms": 1005
+          }
+        ]
+      }
+    ]
+  },
+  "pending": [
+    "I-specific image build, native platforms, real launchers and three backends",
+    "Independent review, system fullscreen, physical input, assistive technology and print",
+    "Final tree, publishing client and release authorization"
+  ]
+}

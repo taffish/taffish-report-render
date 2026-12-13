@@ -1,0 +1,705 @@
+schema_version = "0.2"
+template = "taffish-flow-report"
+languages = ["zh", "en"]
+language_default = "zh"
+
+[project]
+title.zh = "滨水绿道夏季遮阴与步行热环境研究报告"
+title.en = "Summer shade and thermal comfort on riverside walks"
+subtitle.zh = "正午走完同样的一公里，林下步道有 800 米处在阴影中，水岸有 500 米，广场只有 200 米。三条路线中，广场中段的遮阴最少，体感温度也最高。若把广场第二至第四段的遮阴率各提高 30 个百分点，步行途中就能多出 180 米阴影。第 5 章可对照十五个路段的读数，第 7 章给出距离换算。从研究路线可直接跳到对应章节，文末的表格可以按路线排序，逐段核对所有正午读数。路线和读数均为合成示例，不代表实地观测，也不能用来预测降温效果。"
+subtitle.en = "At noon the same kilometre includes 800 m of shade in the grove, 500 m along the bank and 200 m across the plaza. The middle of the plaza has the least shade. Adding 30 percentage points of coverage to sectors C2–C4 adds 180 m of shaded walking. Chapter 5 compares all fifteen sectors and Chapter 7 shows the arithmetic. The routes and readings are synthetic, not observations or a cooling forecast."
+flow_name = "riverside-walk-report"
+flow_version = "1.0.0-r1"
+analysis_mode = "八章研究报告 · Research report"
+
+[toc]
+interaction = "follow"
+
+[body]
+section_style = "hierarchical"
+reading_mode = "normal"
+
+[theme]
+preset = "editorial"
+mode = "light"
+
+[assets]
+sharing = "document"
+
+[editions]
+build = ["main", "full"]
+title_suffix.main = {zh = "（主报告）", en = "(Main report)"}
+title_suffix.full = {zh = "（完整版）", en = "(Full report)"}
+
+[project.research_map]
+title = {zh = "研究路线", en = "Research roadmap"}
+
+[[project.research_map.groups]]
+id = "walks"
+title = {zh = "沿河三条步道的遮阴分布", en = "Shade along three riverside routes"}
+question = {zh = "同样走一公里，沿途能遇到多少阴影？", en = "How much shade does each kilometre offer?"}
+agenda_label = {zh = "比较步行路线", en = "Compare routes"}
+sections = ["routes", "shade", "time"]
+chapters.routes = {number = "1", label = {zh = "路线分区", en = "Routes"}}
+chapters.shade = {number = "2", label = {zh = "分段遮阴", en = "Shade"}}
+chapters.time = {number = "3", label = {zh = "时段变化", en = "Timing"}}
+
+[[project.research_map.groups]]
+id = "heat"
+title = {zh = "路线之间与路段之间的体感差异", en = "Differences across routes and sectors"}
+question = {zh = "什么时候走最热？哪些地方比沿途其他路段更热？", en = "When and where is it warmest?"}
+agenda_label = {zh = "定位局部热点", en = "Locate hot spots"}
+sections = ["feel", "sectors"]
+chapters.feel = {number = "4", label = {zh = "体感温度", en = "Comfort"}}
+chapters.sectors = {number = "5", label = {zh = "热点定位", en = "Hot spots"}}
+
+[[project.research_map.groups]]
+id = "check"
+title = {zh = "分段记录的核查与补阴方案测算", en = "Checking records and comparing scenarios"}
+question = {zh = "怎样读懂图中的数字？补阴后能多走多少米阴凉路？", en = "How much walking distance would extra shade cover?"}
+agenda_label = {zh = "核对计算依据", en = "Check estimates"}
+sections = ["pairing", "change"]
+chapters.pairing = {number = "6", label = {zh = "配对核查", en = "Pairs"}}
+chapters.change = {number = "7", label = {zh = "补阴测算", en = "Scenario"}}
+
+[[project.research_map.groups]]
+id = "decision"
+title = {zh = "广场与水岸的现场复核次序", en = "Site review for plaza and riverbank"}
+question = {zh = "先查看哪些路段，才能判断是否存在连续的遮阴缺口？", en = "Which stretches should be checked together?"}
+agenda_label = {zh = "安排现场复核", en = "Plan a visit"}
+sections = ["review"]
+chapters.review = {number = "8", label = {zh = "复核次序", en = "Review"}}
+
+[[sections]]
+id = "context"
+title = {zh = "研究背景", en = "Background"}
+note = {zh = "同样的一公里，有的路可以一路沿树荫走，有的路要穿过开敞广场。下面把路程和时点对齐，看看差异集中在哪里。", en = "A kilometre may follow a line of trees or cross an open plaza. We compare walks at matching distances and times."}
+
+[[sections.components]]
+id = "setting"
+type = "plot_card"
+title = {zh = "步行距离、观察时点和遮阴率", en = "Distance, time and shade"}
+layout = "wide"
+image_by_language = {zh = "figures/start-zh.svg", en = "figures/start-en.svg"}
+alt = {zh = "每公里分为五段，在早八点、正午和下午四点比较阴影覆盖的路程。", en = "Each route has five equal sectors. Shade is compared at 08:00, noon and 16:00."}
+toc.visible = false
+
+[[sections]]
+id = "routes"
+title = {zh = "1. 研究范围：从林下到水岸与广场", en = "1. Routes: grove, riverside and plaza"}
+
+[[sections.note_items]]
+kind = "method"
+label = {zh = "比较单位", en = "Unit"}
+body = {zh = "三条路线都从起点走到一公里处。只比较相同路程内的阴影长度，避免较长的路线因为累计了更多阴影而占优。", en = "Each walk spans a kilometre. Equal distances prevent a longer route from gaining an advantage simply by including more shaded ground."}
+
+[[sections.note_items]]
+kind = "input"
+label = {zh = "路线与路段", en = "Sectors"}
+body = {zh = "A 线沿林下步道，B 线沿水岸，C 线穿过广场。每条路线顺着行进方向划为五个连续的路段，每段 200 米。比较 A3、B3 和 C3 时，三处都距离各自的起点 400 至 600 米，但不在同一个地点。", en = "A follows the grove, B the bank and C the plaza. Each is divided into five consecutive 200 m sectors. A3, B3 and C3 are 400 to 600 m from their respective starts, not the same place."}
+
+[[sections.note_items]]
+kind = "method"
+label = {zh = "读图顺序", en = "Map key"}
+body = {zh = "先沿色线从左向右找编号，再在后面的图和表中查同一编号。路线颜色始终一致，青绿表示林下，蓝色表示水岸，琥珀色表示广场。", en = "Follow each coloured line from left to right. Match the same codes in the charts: teal for grove, blue for bank and amber for plaza."}
+
+[[sections.note_items]]
+kind = "summary"
+label = {zh = "图示范围", en = "Scope"}
+body = {zh = "地图只说明三条步道与河岸的相对位置。图上线段的长短和弯曲程度不代表真实距离，也不对应任何现有城市的绿道。", en = "The map is schematic. Line lengths and bends are illustrative and do not describe any real greenway."}
+
+[[sections]]
+id = "routes_detail"
+title = {zh = "1.1 沿河三条路，怎样比较才公平？", en = "1.1 What makes the routes comparable?"}
+toc.parent = "routes"
+toc.title = {zh = "1.1 路线分区", en = "1.1 Routes"}
+note = {zh = "林下步道记作 A，临水步道记作 B，开敞广场记作 C。每条路线都从起点开始依次编号，第三段都是走过 400 至 600 米的地方。编号相同只表示离起点一样远，不是同一处地点。", en = "A follows the trees, B follows the water and C crosses the plaza. Sector 3 always spans metres 400–600 from the start. Matching numbers denote distance along a route, not a shared location."}
+
+[[sections.components]]
+id = "chart1"
+type = "plot_card"
+layout = "wide"
+title = {zh = "图 1　研究范围：从林下到水岸与广场", en = "Figure 1 · Routes: grove, riverside and plaza"}
+image = "figures/ch1.svg"
+alt = {zh = "从起点到终点都走一公里，用相同的步行距离比较三种环境。", en = "Each walk covers the same kilometre in a different setting."}
+toc.visible = false
+
+[[sections]]
+id = "shade"
+title = {zh = "2. 分段遮阴：正午在哪里能走到树荫下", en = "2. Shade at noon along each route"}
+note = {zh = "林下步道每段至少有 70% 的遮阴，广场中段则降到 5%。", en = "Grove shade is at least 70% in every sector. In the middle of the plaza it falls to 5%."}
+
+[[sections]]
+id = "shade_detail"
+title = {zh = "2.1 正午哪条路的树荫最连贯？", en = "2.1 Which route stays shaded at noon?"}
+toc.parent = "shade"
+toc.title = {zh = "2.1 分段遮阴", en = "2.1 Shade"}
+note = {zh = "三条路线的平均遮阴率依次为 80%、50% 和 20%。把百分比换成距离，沿林下路线走一公里，有约 800 米在阴影中；同样长度的广场路线只有 200 米。", en = "The means are 80%, 50% and 20%. Over a kilometre, this represents 800 m of shade in the grove but only 200 m on the plaza."}
+
+[[sections.components]]
+id = "chart2"
+type = "plot_card"
+layout = "wide"
+title = {zh = "图 2　分段遮阴：正午在哪里能走到树荫下", en = "Figure 2 · Shade at noon along each route"}
+image = "figures/ch2.svg"
+alt = {zh = "林下步道每段至少有 70% 的遮阴，广场中段则降到 5%。", en = "Woodland shade stays above 69% in every sector. In the middle of the plaza it falls to 5%."}
+toc.visible = false
+
+[[sections]]
+id = "time"
+title = {zh = "3. 时段变化：早间、正午与午后对照", en = "3. Shade across three times of day"}
+
+[[sections.note_items]]
+kind = "method"
+label = {zh = "观察时点", en = "Times"}
+body = {zh = "固定三条路线，分别比较早上八点、正午和下午四点。三个时点之间没有额外观测。", en = "Compare the same three walks at 08:00, noon and 16:00. No intermediate readings are available."}
+
+[[sections.note_items]]
+kind = "result"
+label = {zh = "主要发现", en = "Finding"}
+body = {zh = "从早上八点到正午，广场的遮阴率下降了 35 个百分点。", en = "Plaza shade falls by 35 percentage points between 08:00 and noon."}
+
+[[sections]]
+id = "time_detail"
+title = {zh = "3.1 同一条路，早晚和正午差多少？", en = "3.1 How much does shade vary by hour?"}
+toc.parent = "time"
+toc.title = {zh = "3.1 时段变化", en = "3.1 Timing"}
+note = {zh = "早上八点，广场路线仍有 55% 的遮阴。正午降到 20%，下午四点回到 45%。林下路线的三次读数分别是 90%、80% 和 85%，变化幅度小得多。", en = "The plaza goes from 55% at 08:00 to 20% at noon and 45% at 16:00. The grove varies less: 90%, 80% and 85%."}
+
+[[sections.components]]
+id = "chart3"
+type = "plot_card"
+layout = "wide"
+title = {zh = "图 3　时段变化：早间、正午与午后对照", en = "Figure 3 · Shade across three times of day"}
+image = "figures/ch3.svg"
+alt = {zh = "从早上八点到正午，广场的遮阴率下降了 35 个百分点。", en = "Plaza shade falls by 35 percentage points between 08:00 and noon."}
+toc.visible = false
+
+[[sections]]
+id = "feel"
+title = {zh = "4. 体感温度：三条路线的日内差异", en = "4. Perceived temperature across routes"}
+note = {zh = "广场正午的体感温度为 36 °C，林下为 30 °C，两者相差 6 °C。", en = "At noon the plaza reads 36 °C and the grove 30 °C, a difference of 6 °C."}
+
+[[sections]]
+id = "feel_detail"
+title = {zh = "4.1 正午走在广场和林下有什么不同？", en = "4.1 How do the plaza and grove compare?"}
+toc.parent = "feel"
+toc.title = {zh = "4.1 体感温度", en = "4.1 Comfort"}
+note = {zh = "逐时点比较，广场与林下的差距在早间为 3 °C，正午为 6 °C，午后为 4 °C。这组数字是为了说明如何阅读同一时刻的路线差异而设计的，不是人体舒适度阈值。", en = "The plaza–grove gap is 3 °C in the morning, 6 °C at noon and 4 °C in the afternoon. These invented readings illustrate a comparison, not a human comfort threshold."}
+
+[[sections.components]]
+id = "chart4"
+type = "plot_card"
+layout = "wide"
+title = {zh = "图 4　体感温度：三条路线的日内差异", en = "Figure 4 · Perceived temperature across routes"}
+image = "figures/ch4.svg"
+alt = {zh = "广场正午的体感温度为 36 °C，林下为 30 °C，两者相差 6 °C。", en = "At noon the plaza reads 36 °C and the grove 30 °C, a difference of 6 °C."}
+toc.visible = false
+
+[[sections]]
+id = "sectors"
+title = {zh = "5. 局部热点：路线均值掩盖了哪几段", en = "5. Local hot spots hidden by averages"}
+
+[[sections.note_items]]
+kind = "method"
+label = {zh = "读数位置", en = "Sectors"}
+body = {zh = "全程平均值可以帮助选择路线，沿途哪里最热则要回到分段记录。下图用相同色标比较十五个路段。", en = "A mean helps choose a route. Compare all fifteen sectors to find local hot spots."}
+
+[[sections.note_items]]
+kind = "result"
+label = {zh = "主要发现", en = "Finding"}
+body = {zh = "广场第三段为 37.5 °C，水岸第三段为 35 °C，都高于各自的路线均值。", en = "The plaza peaks at 37.5 °C in C3; the riverside reaches 35 °C in B3."}
+
+[[sections]]
+id = "sectors_detail"
+title = {zh = "5.1 走到哪一段，体感温度最高？", en = "5.1 Where does perceived temperature peak?"}
+toc.parent = "sectors"
+toc.title = {zh = "5.1 热点定位", en = "5.1 Hot spots"}
+note = {zh = "C3 比广场全程均值高出 1.5 °C。B3 虽然没有 C3 高，却比水岸全程均值高出 2 °C。若只看绝对温度，容易忽略这段与相邻路段反差很大的水岸。", en = "C3 is 1.5 °C above the plaza mean. B3 is cooler, yet 2 °C above the bank mean. Ranking by absolute temperature alone obscures the local contrast on the riverside."}
+
+[[sections.components]]
+id = "chart5"
+type = "plot_card"
+layout = "wide"
+title = {zh = "图 5　局部热点：路线均值掩盖了哪几段", en = "Figure 5 · Local hot spots hidden by averages"}
+image = "figures/ch5.svg"
+alt = {zh = "广场第三段为 37.5 °C，水岸第三段为 35 °C，都高于各自的路线均值。", en = "The plaza peaks at 37.5 °C in C3; the riverside reaches 35 °C in B3."}
+toc.visible = false
+
+[[sections.components]]
+id = "record_link"
+type = "native_subreport"
+title = {zh = "查阅正午十五个路段的完整记录", en = "Inspect all fifteen noon records"}
+path = "details/records.html"
+embed_policy = "always"
+detail_id = "record_table"
+detail_languages = ["zh", "en"]
+editions = ["full"]
+toc.visible = false
+
+[[sections]]
+id = "pairing"
+title = {zh = "6. 数值核查：遮阴与体感如何对应", en = "6. Checking shade against perceived temperature"}
+
+[[sections.note_items]]
+kind = "input"
+label = {zh = "配对方式", en = "Pairing"}
+body = {zh = "横坐标和纵坐标必须来自同一路段的同一时点。有些路段的读数相同，在图中会落在同一个位置。", en = "Each pair describes one sector at one time. Identical readings share a mark."}
+
+[[sections.note_items]]
+kind = "result"
+label = {zh = "主要发现", en = "Finding"}
+body = {zh = "示例温度由遮阴率直接换算，不能据此推断增加遮阴能降温多少。", en = "A formula links these synthetic values. It cannot predict a cooling effect."}
+
+[[sections]]
+id = "pairing_detail"
+title = {zh = "6.1 为什么这些点落在一条直线上？", en = "6.1 Why do the points lie on a line?"}
+toc.parent = "pairing"
+toc.title = {zh = "6.1 配对核查", en = "6.1 Pairs"}
+note = {zh = "正午的示例公式为 38 − 遮阴率（百分数）÷ 10。以 C3 为例，5% 代入后是 37.5 °C。图中整齐的线性关系来自构造数据的规则，不是一条独立发现的规律。", en = "At noon, subtract the shade percentage divided by ten from 38. For C3, 5% gives 37.5 °C. The line comes from the construction of the data and is not an independent result."}
+
+[[sections.components]]
+id = "chart6"
+type = "plot_card"
+layout = "wide"
+title = {zh = "图 6　数值核查：遮阴与体感如何对应", en = "Figure 6 · Checking shade against perceived temperature"}
+image = "figures/ch6.svg"
+alt = {zh = "示例温度由遮阴率直接换算，不能据此推断增加遮阴能降温多少。", en = "A formula links these synthetic values. It cannot predict a cooling effect."}
+toc.visible = false
+
+[[sections]]
+id = "change"
+title = {zh = "7. 方案测算：广场中段补阴能多走多远", en = "7. Adding shade to the middle of the plaza"}
+
+[[sections.note_items]]
+kind = "input"
+label = {zh = "方案设定", en = "Scenario"}
+body = {zh = "广场第二至第四段采用相同的遮阴增量，首尾两段保持不变。", en = "Add the same amount of shade to the middle three plaza sectors. Leave both ends unchanged."}
+
+[[sections.note_items]]
+kind = "result"
+label = {zh = "主要发现", en = "Finding"}
+body = {zh = "C2 至 C4 各增加 30 个百分点，全程可多出 180 米遮阴路段。", en = "An extra 30 percentage points in C2–C4 adds 180 m of shaded walking."}
+
+[[sections]]
+id = "change_detail"
+title = {zh = "7.1 补足三个路段能多出多少阴影？", en = "7.1 What would three shaded sectors add?"}
+toc.parent = "change"
+toc.title = {zh = "7.1 补阴测算", en = "7.1 Scenario"}
+note = {zh = "每段长 200 米，新增遮阴长度为 200 × 30% = 60 米。三段合计增加 180 米，广场全程遮阴率从 20% 升至 38%。这只是长度换算，不能再用示例温度公式外推降温幅度。", en = "Each 200 m sector gains 60 m of shade. Across the kilometre this raises coverage from 20% to 38%. This is a distance calculation, not a temperature forecast."}
+
+[[sections.components]]
+id = "chart7"
+type = "plot_card"
+layout = "wide"
+title = {zh = "图 7　方案测算：广场中段补阴能多走多远", en = "Figure 7 · Adding shade to the middle of the plaza"}
+image = "figures/ch7.svg"
+alt = {zh = "C2 至 C4 各增加 30 个百分点，全程可多出 180 米遮阴路段。", en = "An extra 30 percentage points in C2–C4 adds 180 m of shaded walking."}
+toc.visible = false
+
+[[sections]]
+id = "review"
+title = {zh = "8. 复核安排：先看热点，再看相邻路段", en = "8. Where to check the route first"}
+note = {zh = "先核查广场 C3，再连看两侧路段，最后把水岸 B3 和林下 A3 放在一起比较。", en = "Start at C3, inspect its neighbours, then compare riverside B3 with grove A3."}
+
+[[sections]]
+id = "review_detail"
+title = {zh = "8.1 回到现场，先看哪几段路？", en = "8.1 Where would a site review start?"}
+toc.parent = "review"
+toc.title = {zh = "8.1 复核次序", en = "8.1 Review"}
+note = {zh = "先确认 C3 的遮阴缺口是否延伸到 C2 和 C4，再看 B3 的局部差异。用 A3 作为同里程的参照。所有位置和数值均为虚构，仅用于演示如何从图表返回原始记录。", en = "Check whether the gap at C3 extends into C2 and C4. Review B3 against A3 at the same walking distance. Locations and values are fictional and illustrate tracing a chart to its records."}
+
+[[sections.components]]
+id = "chart8"
+type = "plot_card"
+layout = "wide"
+title = {zh = "图 8　复核安排：先看热点，再看相邻路段", en = "Figure 8 · Where to check the route first"}
+image = "figures/ch8.svg"
+alt = {zh = "先核查广场 C3，再连看两侧路段，最后把水岸 B3 和林下 A3 放在一起比较。", en = "Start at C3, inspect its neighbours, then compare riverside B3 with grove A3."}
+toc.visible = false
+
+[[sections]]
+id = "notes"
+title = {zh = "数据与方法说明", en = "Data and methods"}
+note = {zh = "所有数值均为演示而设。每段长度相同，因此各路段遮阴率的算术平均就是整条路线的遮阴率。只有正午体感数据按第 6 章的公式构造。", en = "All values are illustrative. Because sectors have equal lengths, mean sector shade equals route shade. Only the noon temperatures follow the formula in Chapter 6."}
+
+[[sections.components]]
+id = "raw"
+type = "table_preview"
+title = {zh = "表 1　正午分段记录", en = "Table 1 · Noon observations"}
+source = "observations.tsv"
+preview_rows = 5
+toc.visible = false
+columns = [
+  {key = "route", label = {zh = "路线", en = "Route"}},
+  {key = "sector", label = {zh = "路段", en = "Sector"}},
+  {key = "length_m", label = {zh = "长度", en = "Distance"}, unit = "m"},
+  {key = "shade_pct", label = {zh = "遮阴率", en = "Shade"}, unit = "%"},
+  {key = "felt_c", label = {zh = "体感温度", en = "Feels like"}, unit = "°C"}
+]
+
+[delivery]
+mode = "package_paths"
+
+[[delivery.sources]]
+component = "chart1"
+role = "exact"
+package_id = "current"
+asset = "image"
+source = "figures/ch1.svg"
+path = "figures/ch1.svg"
+
+[[delivery.sources]]
+component = "chart2"
+role = "exact"
+package_id = "current"
+asset = "image"
+source = "figures/ch2.svg"
+path = "figures/ch2.svg"
+
+[[delivery.sources]]
+component = "chart3"
+role = "exact"
+package_id = "current"
+asset = "image"
+source = "figures/ch3.svg"
+path = "figures/ch3.svg"
+
+[[delivery.sources]]
+component = "chart4"
+role = "exact"
+package_id = "current"
+asset = "image"
+source = "figures/ch4.svg"
+path = "figures/ch4.svg"
+
+[[delivery.sources]]
+component = "chart5"
+role = "exact"
+package_id = "current"
+asset = "image"
+source = "figures/ch5.svg"
+path = "figures/ch5.svg"
+
+[[delivery.sources]]
+component = "chart6"
+role = "exact"
+package_id = "current"
+asset = "image"
+source = "figures/ch6.svg"
+path = "figures/ch6.svg"
+
+[[delivery.sources]]
+component = "chart7"
+role = "exact"
+package_id = "current"
+asset = "image"
+source = "figures/ch7.svg"
+path = "figures/ch7.svg"
+
+[[delivery.sources]]
+component = "chart8"
+role = "exact"
+package_id = "current"
+asset = "image"
+source = "figures/ch8.svg"
+path = "figures/ch8.svg"
+
+[[delivery.sources]]
+component = "chart5"
+role = "data"
+package_id = "current"
+path = "observations.tsv"
+source = "observations.tsv"
+embed_download = true
+
+[[presentation.slides]]
+id = "opening"
+kind = "cover"
+title = {zh = "滨水绿道热环境研究", en = "Shade on riverside walks"}
+summary = {zh = "夏天沿河走一公里，能遇到多少树荫？", en = "One kilometre on each of three summer routes"}
+artwork = "figures/cover.svg"
+artwork_alt = {zh = "河湾绿地与两组正午遮阴率曲线", en = "Riverside park and two noon shade profiles"}
+
+[[presentation.slides]]
+id = "contents"
+kind = "agenda"
+title = {zh = "阅读目录", en = "Contents"}
+summary = {zh = "八章研究内容，点击章名即可跳转。", en = "Select a chapter to begin."}
+
+[[presentation.slides]]
+id = "background"
+front_matter = true
+title = {zh = "步行、遮阴与体感温度", en = "Walking, shade and perceived temperature"}
+summary = {zh = "三条步道等长，沿途的树荫却不同。下面用一组模拟数据比较夏季步行体验。", en = "Three routes of equal length offer different amounts of shade. All values are synthetic."}
+reader_section = "context"
+components = ["setting"]
+
+[[presentation.slides]]
+id = "walk1"
+title = {zh = "沿河三条路，怎样比较才公平？", en = "What makes the routes comparable?"}
+chapter_label = {zh = "路线分区", en = "Routes"}
+agenda_title = {zh = "研究范围：从林下到水岸与广场", en = "Routes: grove, riverside and plaza"}
+summary = {zh = "从起点到终点都走一公里，用相同的步行距离比较三种环境。", en = "Each walk covers the same kilometre in a different setting."}
+reader_section = "routes_detail"
+components = ["chart1"]
+
+[[presentation.slides]]
+id = "walk2"
+title = {zh = "正午哪条路的树荫最连贯？", en = "Which route stays shaded at noon?"}
+chapter_label = {zh = "分段遮阴", en = "Shade"}
+agenda_title = {zh = "分段遮阴：正午在哪里能走到树荫下", en = "Shade at noon along each route"}
+summary = {zh = "林下步道每段至少有 70% 的遮阴，广场中段则降到 5%。", en = "Woodland shade stays above 69% in every sector. In the middle of the plaza it falls to 5%."}
+reader_section = "shade_detail"
+components = ["chart2"]
+
+[[presentation.slides]]
+id = "walk3"
+title = {zh = "同一条路，早晚和正午差多少？", en = "How much does shade vary by hour?"}
+chapter_label = {zh = "时段变化", en = "Timing"}
+agenda_title = {zh = "时段变化：早间、正午与午后对照", en = "Shade across three times of day"}
+summary = {zh = "从早上八点到正午，广场的遮阴率下降了 35 个百分点。", en = "Plaza shade falls by 35 percentage points between 08:00 and noon."}
+reader_section = "time_detail"
+components = ["chart3"]
+
+[[presentation.slides]]
+id = "walk4"
+chapter_intro = true
+title = {zh = "正午走在广场和林下有什么不同？", en = "How do the plaza and grove compare?"}
+chapter_label = {zh = "体感温度", en = "Comfort"}
+agenda_title = {zh = "体感温度：三条路线的日内差异", en = "Perceived temperature across routes"}
+summary = {zh = "广场正午的体感温度为 36 °C，林下为 30 °C，两者相差 6 °C。", en = "At noon the plaza reads 36 °C and the grove 30 °C, a difference of 6 °C."}
+reader_section = "feel_detail"
+components = ["chart4"]
+
+[[presentation.slides]]
+id = "grove"
+title = {zh = "林下步道：午后还剩多少热感？", en = "Grove: how warm is the afternoon?"}
+summary = {zh = "午后比正午低 2 °C，但仍高于早间 3 °C。", en = "At 16:00 the grove is 2 °C below noon but still 3 °C above the morning."}
+reader_section = "feel_detail"
+components = ["chart4"]
+layout = "figure_table"
+columns = [{zh = "时刻", en = "Time"}, {zh = "体感温度（°C）", en = "Feels like (°C)"}]
+rows = [["08:00", 25], ["12:00", 30], ["16:00", 28]]
+table_note = {zh = "三时点的合成示例数据。", en = "Synthetic values at three times."}
+
+[[presentation.slides]]
+id = "bank"
+title = {zh = "水岸：从早到晚的变化有多大？", en = "Bank: how much does the reading change?"}
+summary = {zh = "正午比早上八点高 7 °C，下午四点回落到 30 °C。", en = "Noon is 7 °C warmer than 08:00. By 16:00 the value is back at 30 °C."}
+reader_section = "feel_detail"
+components = ["chart4"]
+layout = "figure_table"
+columns = [{zh = "时刻", en = "Time"}, {zh = "体感温度（°C）", en = "Feels like (°C)"}]
+rows = [["08:00", 26], ["12:00", 33], ["16:00", 30]]
+table_note = {zh = "三时点的合成示例数据。", en = "Synthetic values at three times."}
+
+[[presentation.slides]]
+id = "plaza"
+title = {zh = "广场：哪个时段升幅最大？", en = "Plaza: when does the largest rise occur?"}
+summary = {zh = "正午比早间高 8 °C，是三条路线中升幅最大的一条。", en = "The rise of 8 °C between morning and noon is the largest of the three routes."}
+reader_section = "feel_detail"
+components = ["chart4"]
+layout = "figure_table"
+columns = [{zh = "时刻", en = "Time"}, {zh = "体感温度（°C）", en = "Feels like (°C)"}]
+rows = [["08:00", 28], ["12:00", 36], ["16:00", 32]]
+table_note = {zh = "三时点的合成示例数据。", en = "Synthetic values at three times."}
+
+[[presentation.slides]]
+id = "gap"
+title = {zh = "广场与林下的差距有多大？", en = "How far apart are the plaza and grove?"}
+summary = {zh = "两者在正午相差 6 °C，正好是早间差距的两倍。", en = "The noon gap of 6 °C is twice the morning difference."}
+reader_section = "feel_detail"
+components = ["chart4"]
+layout = "figure_table"
+columns = [{zh = "时刻", en = "Time"}, {zh = "差值（°C）", en = "Gap (°C)"}]
+rows = [["08:00", 3], ["12:00", 6], ["16:00", 4]]
+table_note = {zh = "三时点的合成示例数据。", en = "Synthetic values at three times."}
+
+[[presentation.slides]]
+id = "daily"
+title = {zh = "一天之中，阴影和体感怎样变化？", en = "How do shade and temperature change together?"}
+summary = {zh = "三条路线都在正午遮阴最少。比较相同颜色的线，注意左右两幅图的单位不同。", en = "All routes have the least shade at noon. Match the colours, but note the different units."}
+reader_section = "feel_detail"
+components = ["chart4", "chart3"]
+layout = "pair"
+figures = [{label = {zh = "体感温度", en = "Comfort"}}, {label = {zh = "时段变化", en = "Timing"}}]
+
+[[presentation.slides]]
+id = "walk5"
+title = {zh = "走到哪一段，体感温度最高？", en = "Where does perceived temperature peak?"}
+chapter_label = {zh = "热点定位", en = "Hot spots"}
+agenda_title = {zh = "局部热点：路线均值掩盖了哪几段", en = "Local hot spots hidden by averages"}
+summary = {zh = "广场第三段为 37.5 °C，水岸第三段为 35 °C，都高于各自的路线均值。", en = "The plaza peaks at 37.5 °C in C3; the riverside reaches 35 °C in B3."}
+reader_section = "sectors_detail"
+components = ["chart5"]
+
+[[presentation.slides]]
+id = "hot"
+title = {zh = "第三段比整条路线高多少？", en = "How does sector 3 compare with the route mean?"}
+summary = {zh = "水岸 B3 的读数比全程平均高 2 °C，差距大于广场 C3 的 1.5 °C。", en = "B3 is 2 °C above its mean, a larger difference than the 1.5 °C in C3."}
+reader_section = "sectors_detail"
+components = ["chart5", "raw"]
+layout = "figure_table"
+columns = ["sector", "shade_pct", "felt_c"]
+row_key = "sector"
+row_ids = ["A3","B3","C3"]
+table_note = {zh = "按路段编号从文末表 1 取值。", en = "Rows selected from Table 1 by sector."}
+
+[[presentation.slides]]
+id = "walk6"
+layout = "figure_table"
+rows_layout = "strip"
+columns = [{zh = "正午路段", en = "Noon sectors"}, {zh = "不同读数组合", en = "Distinct pairs"}, {zh = "重合点", en = "Overlaps"}]
+rows = [[15, 13, 2]]
+title = {zh = "为什么这些点落在一条直线上？", en = "Why do the points lie on a line?"}
+chapter_label = {zh = "配对核查", en = "Pairs"}
+agenda_title = {zh = "数值核查：遮阴与体感如何对应", en = "Checking shade against perceived temperature"}
+summary = {zh = "示例温度由遮阴率直接换算，不能据此推断增加遮阴能降温多少。", en = "A formula links these synthetic values. It cannot predict a cooling effect."}
+reader_section = "pairing_detail"
+components = ["chart6"]
+
+[[presentation.slides]]
+id = "overlap"
+title = {zh = "两处不同的路段，为什么只看到一个点？", en = "Why can two sectors share a dot?"}
+summary = {zh = "B2 和 B5 的遮阴率均为 55%，示例体感温度同为 32.5 °C。", en = "B2 and B5 both have 55% shade and a reading of 32.5 °C."}
+reader_section = "pairing_detail"
+components = ["chart6", "raw"]
+layout = "figure_table"
+columns = ["sector", "shade_pct", "felt_c"]
+row_key = "sector"
+row_ids = ["B2","B5"]
+table_note = {zh = "按路段编号从文末表 1 取值。", en = "Rows selected from Table 1 by sector."}
+
+[[presentation.slides]]
+id = "same"
+title = {zh = "广场的起点和终点也重合吗？", en = "Do the ends of the plaza overlap too?"}
+summary = {zh = "C1 和 C5 都有 35% 遮阴，两处读数都为 34.5 °C。", en = "C1 and C5 both have 35% shade and a reading of 34.5 °C."}
+reader_section = "pairing_detail"
+components = ["chart6", "raw"]
+layout = "figure_table"
+columns = ["sector", "shade_pct", "felt_c"]
+row_key = "sector"
+row_ids = ["C1","C5"]
+table_note = {zh = "按路段编号从文末表 1 取值。", en = "Rows selected from Table 1 by sector."}
+
+[[presentation.slides]]
+id = "low"
+title = {zh = "最低遮阴率的读数怎么算？", en = "How is the lowest-shade point calculated?"}
+summary = {zh = "把广场 C3 的 5 代入公式，38 减去 0.5 得到 37.5 °C。", en = "For C3 the value is 38 minus 0.5, or 37.5 °C."}
+reader_section = "pairing_detail"
+components = ["chart6", "raw"]
+layout = "figure_table"
+columns = ["sector", "shade_pct", "felt_c"]
+row_key = "sector"
+row_ids = ["C3"]
+table_note = {zh = "按路段编号从文末表 1 取值。", en = "Rows selected from Table 1 by sector."}
+
+[[presentation.slides]]
+id = "high"
+title = {zh = "最高遮阴率对应哪个路段？", en = "Which sector has the most shade?"}
+summary = {zh = "林下 A2 有 90% 的遮阴，构造读数为 29 °C。两个极端都来自同一公式。", en = "A2 has 90% shade and a reading of 29 °C. Both extremes follow the same formula."}
+reader_section = "pairing_detail"
+components = ["chart6", "raw"]
+layout = "figure_table"
+columns = ["sector", "shade_pct", "felt_c"]
+row_key = "sector"
+row_ids = ["A2"]
+table_note = {zh = "按路段编号从文末表 1 取值。", en = "Rows selected from Table 1 by sector."}
+
+[[presentation.slides]]
+id = "walk7"
+title = {zh = "补足三个路段能多出多少阴影？", en = "What would three shaded sectors add?"}
+chapter_label = {zh = "补阴测算", en = "Scenario"}
+agenda_title = {zh = "方案测算：广场中段补阴能多走多远", en = "Adding shade to the middle of the plaza"}
+summary = {zh = "C2 至 C4 各增加 30 个百分点，全程可多出 180 米遮阴路段。", en = "An extra 30 percentage points in C2–C4 adds 180 m of shaded walking."}
+reader_section = "change_detail"
+components = ["chart7"]
+
+[[presentation.slides]]
+id = "baseline"
+title = {zh = "哪些路段会发生变化？", en = "Which sectors change?"}
+summary = {zh = "对照两幅图，首尾不变，三个中间路段各多出 60 米阴影。", en = "The ends stay the same. Each middle sector gains 60 m of shade."}
+reader_section = "change_detail"
+components = ["chart7", "chart2"]
+layout = "pair"
+figures = [{label = {zh = "补阴测算", en = "Scenario"}}, {label = {zh = "分段遮阴", en = "Shade"}}]
+
+[[presentation.slides]]
+id = "length"
+title = {zh = "从 200 米到 380 米", en = "From 200 m to 380 m"}
+summary = {zh = "增加 180 米阴影对应全程增加 18 个百分点，不是每段的 30 个百分点。", en = "The extra 180 m gives a route-wide gain of 18 percentage points, not 30."}
+reader_section = "change_detail"
+components = ["chart7"]
+layout = "figure_table"
+rows_layout = "strip"
+columns = [{zh = "现有阴影", en = "Before"}, {zh = "增加", en = "Added"}, {zh = "补阴后", en = "After"}]
+rows = [["200 m", "180 m", "380 m"]]
+
+[[presentation.slides]]
+id = "walk8"
+chapter_intro = true
+title = {zh = "回到现场，先看哪几段路？", en = "Where would a site review start?"}
+chapter_label = {zh = "复核次序", en = "Review"}
+agenda_title = {zh = "复核安排：先看热点，再看相邻路段", en = "Where to check the route first"}
+summary = {zh = "先核查广场 C3，再连看两侧路段，最后把水岸 B3 和林下 A3 放在一起比较。", en = "Start at C3, inspect its neighbours, then compare riverside B3 with grove A3."}
+reader_section = "review_detail"
+components = ["chart8"]
+
+[[presentation.slides]]
+id = "review_c"
+title = {zh = "第一站：广场第三段", en = "First stop: plaza C3"}
+summary = {zh = "遮阴率最低的 200 米中，只有 10 米处在阴影下。", en = "Only 10 m of this 200 m sector are shaded."}
+reader_section = "review_detail"
+components = ["chart8"]
+figures = [{viewbox = [0, 88, 1040, 186]}]
+figure_legend = {zh = "从左至右：路段位置、正午遮阴率、体感温度（°C）及复核次序。", en = "Left to right: position, noon shade, perceived temperature (°C) and review order."}
+target_slide = "low"
+
+[[presentation.slides]]
+id = "review_area"
+title = {zh = "第二站：沿广场向两边走", en = "Second stop: the neighbours of C3"}
+summary = {zh = "C2 和 C4 都比两端少了至少 20 个百分点的遮阴。", en = "Both C2 and C4 have at least 20 percentage points less shade than the ends."}
+reader_section = "review_detail"
+components = ["chart8"]
+figures = [{viewbox = [0, 270, 1040, 123]}]
+figure_legend = {zh = "从左至右：路段位置、正午遮阴率、体感温度（°C）及复核次序。", en = "Left to right: position, noon shade, perceived temperature (°C) and review order."}
+target_slide = "baseline"
+
+[[presentation.slides]]
+id = "review_b"
+title = {zh = "第三站：复核水岸的局部热点", en = "Third stop: the riverside hot spot"}
+summary = {zh = "B3 比其他四段更缺少阴影，核对时将它与两侧路段一起看。", en = "B3 is less shaded than any other sector on this route. Check both neighbours."}
+reader_section = "review_detail"
+components = ["chart8"]
+figures = [{viewbox = [0, 390, 1040, 119]}]
+figure_legend = {zh = "从左至右：路段位置、正午遮阴率、体感温度（°C）及复核次序。", en = "Left to right: position, noon shade, perceived temperature (°C) and review order."}
+target_slide = "hot"
+
+[[presentation.slides]]
+id = "review_a"
+title = {zh = "同里程参照：林下第三段", en = "Comparison at the same distance: A3"}
+summary = {zh = "A3 有 140 米阴影。它是同里程参照，不是改变广场遮阴后的预测值。", en = "A3 has 140 m of shade. It is a comparison, not a prediction for the plaza."}
+reader_section = "review_detail"
+components = ["chart8", "raw"]
+layout = "figure_table"
+columns = ["sector", "shade_pct", "felt_c"]
+row_key = "sector"
+row_ids = ["A3","B3","C3"]
+table_note = {zh = "按路段编号从文末表 1 取值。", en = "Rows selected from Table 1 by sector."}
+
+[[presentation.slides]]
+id = "conclude"
+title = {zh = "走完一公里后，能回答什么？", en = "What have we learned after one kilometre?"}
+summary = {zh = "可以比较遮阴长度和位置。要判断补阴后的实际体感变化，还需要独立观测。", en = "We can compare shade and location. Actual changes in comfort require independent observations."}
+reader_section = "review_detail"
+components = ["chart8", "chart7"]
+layout = "pair"
+figures = [{label = {zh = "复核次序", en = "Review"}}, {label = {zh = "补阴测算", en = "Scenario"}}]
+
+[[presentation.slides]]
+id = "closing"
+kind = "end"
+title = {zh = "放映结束", en = "End of presentation"}
+artwork = "figures/close.svg"
+artwork_alt = {zh = "展开的书", en = "An open book"}

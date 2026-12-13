@@ -22,7 +22,10 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
-from . import __version__
+from . import __version__, spec as spec_mod, views, reader, details
+from .codec import dump_toml_spec
+from contextvars import ContextVar, copy_context
+from functools import wraps
 from .anchors import child_anchor
 from .toc import build_toc_index, inspect_toc_html, render_toc, validate_toc
 from .components import (
@@ -35,7 +38,7 @@ from .components import (
 )
 
 
-TEMPLATE_VERSION = "taffish-flow-report-render-0.4"
+TEMPLATE_VERSION = "taffish-flow-report-render-0.5"
 RENDER_COMPONENTS = [
     "dashboard_cards",
     "status_grid",
@@ -81,8 +84,7 @@ LANGUAGE_NAMES = {
     "pt": "Português",
     "it": "Italiano",
 }
-ACTIVE_LANGUAGES = DEFAULT_LANGUAGES[:]
-ACTIVE_LANGUAGE_DEFAULT = DEFAULT_LANGUAGE
+_locale = ContextVar("report_locale", default=(DEFAULT_LANGUAGES, DEFAULT_LANGUAGE))
 
 NOTE_ITEM_KINDS = (
     "summary",
@@ -109,6 +111,18 @@ IMAGE_MIME_TYPES = {
     ".jpeg": "image/jpeg",
     ".webp": "image/webp",
     ".svg": "image/svg+xml",
+}
+# Core report inputs have the same labels even without a system MIME database.
+# Keep IMAGE_MIME_TYPES restricted to files the presentation can display.
+ASSET_MIME_TYPES = {
+    **IMAGE_MIME_TYPES,
+    ".pdb": "chemical/x-pdb",
+    ".tsv": "text/tab-separated-values",
+    ".csv": "text/csv",
+    ".json": "application/json",
+    ".html": "text/html",
+    ".txt": "text/plain",
+    ".pdf": "application/pdf",
 }
 
 DEFAULT_SITE_GROUP_STYLES: dict[str, dict[str, Any]] = {
@@ -587,14 +601,19 @@ def normalize_languages(value: Any = None, default: Any = None) -> tuple[list[st
     return languages, default_code
 
 
+def isolated_locale(func):
+    @wraps(func)
+    def isolated(*args, **kwargs):
+        return copy_context().run(func, *args, **kwargs)
+    return isolated
+
+
 def set_active_languages(languages: list[str], default: str) -> None:
-    global ACTIVE_LANGUAGES, ACTIVE_LANGUAGE_DEFAULT
-    ACTIVE_LANGUAGES = languages[:]
-    ACTIVE_LANGUAGE_DEFAULT = default
+    _locale.set((languages[:], default))
 
 
 def translated_value(value: dict[str, Any], lang: str) -> str:
-    fallback_order = [lang, ACTIVE_LANGUAGE_DEFAULT, "en", "zh"]
+    fallback_order = [lang, _locale.get()[1], "en", "zh"]
     for key in fallback_order:
         candidate = value.get(key)
         if candidate is not None and str(candidate) != "":
@@ -624,7 +643,7 @@ def i18n(value: Any, key: str | None = None) -> str:
         value = value.get(key, {}) if isinstance(value, dict) else {}
     if isinstance(value, dict):
         pieces = []
-        for lang in ACTIVE_LANGUAGES:
+        for lang in _locale.get()[0]:
             text = escape(translated_value(value, lang))
             pieces.append(
                 f'<span class="report-i18n lang-{escape(lang)}" data-i18n-lang="{escape(lang, quote=True)}">{text}</span>'
@@ -634,7 +653,7 @@ def i18n(value: Any, key: str | None = None) -> str:
         text = escape("" if value is None else str(value))
         return "".join(
             f'<span class="report-i18n lang-{escape(lang)}" data-i18n-lang="{escape(lang, quote=True)}">{text}</span>'
-            for lang in ACTIVE_LANGUAGES
+            for lang in _locale.get()[0]
         )
 
 
@@ -843,7 +862,7 @@ def split_language_column(name: str) -> tuple[str, str] | None:
         if separator not in name:
             continue
         base, suffix = name.rsplit(separator, 1)
-        if base and suffix in set(ACTIVE_LANGUAGES + DEFAULT_LANGUAGES):
+        if base and suffix in set(_locale.get()[0] + DEFAULT_LANGUAGES):
             return base, suffix
     return None
 
@@ -867,7 +886,7 @@ def display_table_columns(headers: list[str]) -> list[TableColumn]:
             base, _ = split
             variants = by_base.get(base, {})
             consumed.update(variants.values())
-            fallback_sources = [variants[lang] for lang in ACTIVE_LANGUAGES if lang in variants]
+            fallback_sources = [variants[lang] for lang in _locale.get()[0] if lang in variants]
             fallback_sources.extend(source for source in variants.values() if source not in fallback_sources)
             columns.append(TableColumn(label=base, variants=variants, fallback_sources=fallback_sources))
             continue
@@ -876,7 +895,7 @@ def display_table_columns(headers: list[str]) -> list[TableColumn]:
             consumed.add(header)
             consumed.update(variants.values())
             fallback_sources = [header]
-            fallback_sources.extend(variants[lang] for lang in ACTIVE_LANGUAGES if lang in variants)
+            fallback_sources.extend(variants[lang] for lang in _locale.get()[0] if lang in variants)
             fallback_sources.extend(source for source in variants.values() if source not in fallback_sources)
             columns.append(TableColumn(label=header, source=header, variants=variants, fallback_sources=fallback_sources))
         else:
@@ -897,7 +916,7 @@ def render_table_cell(column: TableColumn, row: dict[str, str]) -> str:
     if column.variants:
         values: dict[str, str] = {}
         fallback = first_nonempty(row, column.fallback_sources)
-        for lang in ACTIVE_LANGUAGES:
+        for lang in _locale.get()[0]:
             source = column.variants.get(lang)
             values[lang] = row.get(source, "") if source else fallback
         return i18n(values)
@@ -948,7 +967,7 @@ def sha256_bytes(data: bytes) -> str:
 
 
 def mime_type_for_path(path: Path) -> str:
-    mime = IMAGE_MIME_TYPES.get(path.suffix.lower())
+    mime = ASSET_MIME_TYPES.get(path.suffix.lower())
     if mime is not None:
         return mime
     return mimetypes.guess_type(path.name)[0] or "application/octet-stream"
@@ -1120,7 +1139,7 @@ def inline_subreport_html(path: Path, page_id_map: dict[str, str] | None = None)
     base_dir = path.parent.resolve()
     unresolved: list[str] = []
     inlined_runtimes: set[str] = set()
-    html_text = path.read_text(encoding="utf-8", errors="replace")
+    html_text = path.read_bytes().decode("utf-8", errors="replace")
 
     def stylesheet_repl(match: re.Match[str]) -> str:
         attrs = match.group(1)
@@ -1266,7 +1285,8 @@ def resolve_path(root: Path, rel: str, required: bool = True) -> Path:
 def report_relative_href(ctx: RenderContext, path: Path, fallback_rel: str) -> str:
     if ctx.report_dir is not None:
         try:
-            rel = os.path.relpath(path.resolve(), ctx.report_dir.resolve())
+            logical = getattr(ctx, "logical_dir", ctx.report_dir)
+            rel = os.path.relpath(path.resolve(), logical.resolve())
         except ValueError:
             rel = fallback_rel
     else:
@@ -1306,7 +1326,7 @@ def row_first(row: dict[str, str], names: list[str], default: str = "") -> str:
 def row_i18n(row: dict[str, str], base: str, fallback: str = "") -> dict[str, str]:
     values: dict[str, str] = {}
     fallback_value = row_first(row, [base, f"{base}_en", f"{base}.en", f"{base}_zh", f"{base}.zh"], fallback)
-    for lang in ACTIVE_LANGUAGES:
+    for lang in _locale.get()[0]:
         values[lang] = row_first(row, [f"{base}_{lang}", f"{base}.{lang}", base], fallback_value)
     if "en" not in values:
         values["en"] = row_first(row, [f"{base}_en", f"{base}.en", base], fallback_value)
@@ -1498,7 +1518,14 @@ def parse_spec(path: Path) -> dict[str, Any]:
         with path.open("rb") as handle:
             return tomllib.load(handle)
     if suffix == ".json":
-        return json.loads(path.read_text(encoding="utf-8"))
+        def unique(pairs):
+            obj = {}
+            for key, value in pairs:
+                if key in obj:
+                    raise RenderError(f"duplicate JSON key: {key}")
+                obj[key] = value
+            return obj
+        return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
     raise RenderError("spec must be TOML or JSON")
 
 
@@ -1559,6 +1586,8 @@ def validate_component_required_fields(component: dict[str, Any], location: str)
     info = COMPONENT_REGISTRY.get(ctype, {})
     for field_name in info.get("required", []):
         value = component.get(field_name)
+        if ctype == "plot_card" and field_name == "image" and "image_by_language" in component:
+            continue
         if value is None or value == "":
             raise RenderError(f"{location}.{field_name} is required for {ctype}")
     if ctype == "plot_card":
@@ -1613,8 +1642,13 @@ def validate_spec(spec: dict[str, Any], allow_collections: bool = True) -> None:
     project = spec.get("project")
     if not isinstance(project, dict):
         raise RenderError("project table is required")
-    validate_i18n(project.get("title"), "project.title")
     languages, _ = normalize_languages(spec.get("languages"), spec.get("language_default", DEFAULT_LANGUAGE))
+    def title(value, location):
+        if spec.get("schema_version") == "0.2":
+            validate_note_item_languages(value, location, languages)
+        else:
+            validate_i18n(value, location)
+    title(project.get("title"), "project.title")
     sections = spec.get("sections")
     if not isinstance(sections, list) or not sections:
         raise RenderError("at least one section is required")
@@ -1629,7 +1663,7 @@ def validate_spec(spec: dict[str, Any], allow_collections: bool = True) -> None:
         if section_id in AUTOMATIC_SECTIONS:
             raise RenderError(f"section id is reserved by the renderer: {section_id}")
         seen_sections.add(section_id)
-        validate_i18n(section.get("title"), f"section {section_id}.title")
+        title(section.get("title"), f"section {section_id}.title")
         validate_note_items(section.get("note_items"), f"section {section_id}.note_items", languages)
         for cidx, component in enumerate(section.get("components", []), start=1):
             if not isinstance(component, dict):
@@ -1651,10 +1685,12 @@ def validate_spec(spec: dict[str, Any], allow_collections: bool = True) -> None:
             validate_component_required_fields(component, f"component {section_id}.{component_id}")
     try:
         validate_toc(spec, slug, languages)
+        spec_mod.validate_extensions(spec, resolved=not allow_collections)
     except ValueError as exc:
         raise RenderError(str(exc)) from exc
 
 
+@isolated_locale
 def normalize_spec(spec: dict[str, Any], root: Path | None = None) -> dict[str, Any]:
     normalized = json.loads(json.dumps(spec, ensure_ascii=False))
     normalized.setdefault("schema_version", "0.1")
@@ -1674,6 +1710,14 @@ def normalize_spec(spec: dict[str, Any], root: Path | None = None) -> dict[str, 
             component["id"] = slug(str(component.get("id") or f"{section['id']}-{component.get('type', 'component')}-{cidx}"))
             if component.get("type") in COLLECTION_COMPONENTS and root is not None:
                 expanded = expand_collection_component(component, root)
+                if normalized["schema_version"] == "0.2":
+                    linked = spec_mod.referenced_components(normalized)
+                    prefix = component.get("id_prefix", "")
+                    stable = {slug(f"{prefix}-{key}") for row in read_tsv(resolve_path(root, component["source"]))[1]
+                              if prefix and (key := row_first(row, ["component_id", "id"]))}
+                    for item in expanded:
+                        if item["id"] in linked and item["id"] not in stable:
+                            raise RenderError(f"unstable collection reference {item['id']}; require id_prefix and component_id/id")
                 expanded_components.extend(expanded)
                 if not expanded and "toc" in component:
                     # 空 collection 仍须保留显式启用新目录模式的意图。
@@ -2001,11 +2045,15 @@ def render_workflow(component: dict[str, Any], ctx: RenderContext) -> str:
 
 def render_plot_card(component: dict[str, Any], ctx: RenderContext) -> str:
     rel = component.get("image", "")
+    if "image_by_language" in component:
+        rel = component["image_by_language"][ctx.reader_manifest["language_default"]]
     path = resolve_path(ctx.root, rel)
     record_asset(ctx, "image", component["id"], rel, path)
     title = component.get("title", {"en": path.name, "zh": path.name})
     caption = component.get("caption")
-    note_fallback = caption or {"en": rel, "zh": rel}
+    # Editorial cards keep resource paths in their action row, not as prose.
+    editorial = getattr(ctx, "reader_manifest", {}).get("theme", {}).get("preset") == "editorial"
+    note_fallback = caption or (None if editorial else {"en": rel, "zh": rel})
     zoom = bool_value(component.get("zoom"), True)
     fit = str(component.get("default_fit", "contain")).strip().lower()
     if fit not in {"contain", "original"}:
@@ -2589,7 +2637,23 @@ def genome_browser_mode_switch(viewer_modes: list[str], active_mode: str) -> str
     return '<div class="genome-mode-switch" role="group" aria-label="IGV viewer mode">' + "".join(buttons) + "</div>"
 
 
-def genome_browser_static_panel(payload: dict[str, Any], reason: str) -> str:
+def genome_browser_link(url: str, title: str, source: str) -> str:
+    if not url:
+        return ""
+    if url.lower().startswith("data:"):
+        name = "" if is_external_resource(source) else Path(source).name
+        action = f'download="{escape(name, quote=True)}"'
+    else:
+        action = 'target="_blank" rel="noopener"'
+    return f'<a href="{escape(url, quote=True)}" {action}>{title}</a>'
+
+
+def genome_browser_track_link(url: str, source: str) -> str:
+    title = label("Download track", "下载轨道") if url.lower().startswith("data:") else label("Open track", "打开轨道")
+    return genome_browser_link(url, title, source)
+
+
+def genome_browser_static_panel(payload: dict[str, Any], reason: str, component: dict[str, Any]) -> str:
     options = payload.get("options", {}) if isinstance(payload.get("options"), dict) else {}
     tracks = options.get("tracks", []) if isinstance(options.get("tracks"), list) else []
     reference = options.get("reference", {}) if isinstance(options.get("reference"), dict) else {}
@@ -2599,12 +2663,14 @@ def genome_browser_static_panel(payload: dict[str, Any], reason: str) -> str:
             continue
         url = str(track.get("url") or track.get("URL") or track.get("source") or "")
         index_url = str(track.get("indexURL") or track.get("index_url") or "")
+        original = component["tracks"][idx - 1]
+        source = str(original.get("url") or original.get("source") or "").strip()
         track_cards.append(
             '<article class="genome-browser-fallback-track">'
             f'<strong>{escape(str(track.get("name") or f"track-{idx}"))}</strong>'
             f'<span>{escape(str(track.get("type", "track")))} / {escape(str(track.get("format", "unknown")))}</span>'
-            + (f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener">{label("Open track", "打开轨道")}</a>' if url else "")
-            + (f'<a href="{escape(index_url, quote=True)}" target="_blank" rel="noopener">{label("Open index", "打开索引")}</a>' if index_url else "")
+            + genome_browser_track_link(url, source)
+            + genome_browser_link(index_url, label("Open index", "打开索引"), index_url)
             + "</article>"
         )
     reference_html = ""
@@ -2615,8 +2681,8 @@ def genome_browser_static_panel(payload: dict[str, Any], reason: str) -> str:
             '<div class="genome-browser-reference">'
             f'<strong>{label("Reference", "参考序列")}</strong>'
             f'<p>{escape(str(reference.get("id") or options.get("genome") or "custom"))}</p>'
-            + (f'<a href="{escape(fasta, quote=True)}" target="_blank" rel="noopener">FASTA</a>' if fasta else "")
-            + (f'<a href="{escape(index, quote=True)}" target="_blank" rel="noopener">FAI</a>' if index else "")
+            + genome_browser_link(fasta, "FASTA", str(component.get("reference_fasta", "")))
+            + genome_browser_link(index, "FAI", str(component.get("reference_index", "")))
             + "</div>"
         )
     config_text = escape(json.dumps(options, ensure_ascii=False, indent=2))
@@ -2626,7 +2692,7 @@ def genome_browser_static_panel(payload: dict[str, Any], reason: str) -> str:
         f'<strong>{label("IGV review configuration", "IGV 审阅配置")}</strong>'
         f"<p>{reason}</p>"
         "<dl>"
-        f'<div><dt>mode</dt><dd>{escape(str(payload.get("viewerMode", "embedded")))}</dd></div>'
+        f'<div><dt>mode</dt><dd data-genome-review-mode>{escape(str(payload.get("viewerMode", "embedded")))}</dd></div>'
         f'<div><dt>data</dt><dd>{escape(str(payload.get("dataMode", "external")))}</dd></div>'
         f'<div><dt>genome</dt><dd>{escape(str(options.get("genome") or reference.get("id") or "custom"))}</dd></div>'
         f'<div><dt>locus</dt><dd>{escape(str(options.get("locus", "")))}</dd></div>'
@@ -2706,12 +2772,12 @@ def render_genome_browser(component: dict[str, Any], ctx: RenderContext) -> str:
             if optional_key in track:
                 item[igv_key] = track[optional_key]
         igv_tracks.append(item)
-        href = escape(url, quote=True)
+        track_link = genome_browser_track_link(igv_url, url)
         track_cards.append(
             '<article class="genome-track-card">'
             f"<strong>{escape(name)}</strong>"
             f"<span>{escape(item['type'])} / {escape(item['format'])}</span>"
-            f'<a href="{href}" target="_blank" rel="noopener">{label("Open track", "打开轨道")}</a>'
+            f"{track_link}"
             "</article>"
         )
     options: dict[str, Any] = {"locus": locus, "tracks": igv_tracks}
@@ -2772,7 +2838,7 @@ def render_genome_browser(component: dict[str, Any], ctx: RenderContext) -> str:
             "当前选择链接审阅模式。轨道 URL 和 IGV 配置会保存在报告中，可在外部 genome browser 中复用。",
         )
     )
-    initial_panel = genome_browser_static_panel(payload, static_reason)
+    initial_panel = genome_browser_static_panel(payload, static_reason, component)
     return (
         f'<article class="genome-browser-card" id="{escape(component_id)}" data-genome-browser>'
         '<div class="genome-browser-head">'
@@ -3527,7 +3593,10 @@ def render_native_subreport(component: dict[str, Any], ctx: RenderContext) -> st
             except ValueError:
                 rel_page = page_path.name
             page_id_map[str(page_path.resolve())] = component_id + "--" + slug(rel_page)
-        html_text, unresolved = inline_subreport_html(path, page_id_map)
+        if hasattr(ctx, "reader_manifest") and details.is_native(data):
+            html_text = data.decode("utf-8")
+        else:
+            html_text, unresolved = inline_subreport_html(path, page_id_map)
         embedded_bytes = len(html_text.encode("utf-8"))
         status = "embedded" if not unresolved else "warn"
         if page_paths:
@@ -3665,9 +3734,17 @@ def render_section_shell(section: dict[str, Any], body: str, note: dict[str, str
     )
 
 
-def render_report_guide(manifest: dict[str, Any]) -> str:
+def render_report_guide(manifest: dict[str, Any], *, has_details: bool) -> str:
     project = manifest["project"]
     mode = str(project.get("analysis_mode") or "report")
+    if has_details:
+        tip = {"en": "Use native subreport buttons to open bundled details in their own local tab.", "zh": "使用原生报告按钮，在独立本地标签页中打开已打包的详情。"}
+        step = {"en": "3. Open native reports", "zh": "3. 打开原生报告"}
+        explanation = {"en": "Bundled HTML pages can preserve the original interactive views.", "zh": "已打包的 HTML 页面可保留原有的交互视图。"}
+    else:
+        tip = {"en": "Use the contents to find a section and review its notes.", "zh": "通过目录定位章节，查看对应说明。"}
+        step = {"en": "3. Check the context", "zh": "3. 核对上下文"}
+        explanation = {"en": "Read the notes alongside the results before comparing them.", "zh": "对比结果前，请结合对应章节的说明阅读。"}
     section = {
         "id": "report-guide",
         "kind": "reading_guide",
@@ -3682,14 +3759,14 @@ def render_report_guide(manifest: dict[str, Any]) -> str:
           <p>{i18n({"en": "This report is designed to be opened as one HTML file. Primary figures, summary tables, the TAFFISH logo, template CSS/JS, and supported native HTML subreports are embedded for offline reading.", "zh": "本报告设计为一个 HTML 文件即可打开阅读。主要图片、摘要表、TAFFISH logo、模板 CSS/JS 以及支持的原生 HTML 子报告都会内嵌，便于离线交付。"})}</p>
           <ul>
             <li>{i18n({"en": "Start with the overview and quality/status cards before interpreting detailed plots.", "zh": "先阅读项目总览和质量/状态卡，再解读详细图表。"})}</li>
-            <li>{i18n({"en": "Use native subreport buttons to open bundled upstream QC pages in their own local tab.", "zh": "使用原生报告按钮，在独立本地标签页中打开已打包的上游 QC 页面。"})}</li>
+            <li>{i18n(tip)}</li>
             <li>{i18n({"en": "Use the deliverables section to find machine-readable files and renderer configuration.", "zh": "使用交付文件章节查找机器可读文件和渲染配置。"})}</li>
           </ul>
           </article>
           <div class="insight-grid reading-guide-steps">
             <article class="insight-card"><strong>{i18n({"en": "1. Check status", "zh": "1. 先看状态"})}</strong><p>{i18n({"en": "Warnings and skipped modules define what should be interpreted cautiously.", "zh": "警告和跳过模块决定哪些结果需要谨慎解读。"})}</p></article>
             <article class="insight-card"><strong>{i18n({"en": "2. Read figures by module", "zh": "2. 按模块看图"})}</strong><p>{i18n({"en": "Plots are grouped by biological or technical role instead of being dumped as a gallery.", "zh": "图表按生物学或技术意义分组，而不是简单堆成图库。"})}</p></article>
-            <article class="insight-card"><strong>{i18n({"en": "3. Open native reports", "zh": "3. 打开原生报告"})}</strong><p>{i18n({"en": "Bundled upstream HTML pages preserve detailed interactive QC when the source report supports it.", "zh": "已打包的上游 HTML 页面会尽量保留原本的详细交互式 QC 信息。"})}</p></article>
+            <article class="insight-card"><strong>{i18n(step)}</strong><p>{i18n(explanation)}</p></article>
             <article class="insight-card"><strong>{i18n({"en": "4. Reuse data files", "zh": "4. 复用数据文件"})}</strong><p>{i18n({"en": "Machine-readable TSV/JSON indexes remain available for audit, downstream analysis, and report debugging.", "zh": "机器可读 TSV/JSON 索引可用于审计、下游分析和报告调试。"})}</p></article>
           </div>
         </div>
@@ -3714,23 +3791,24 @@ def render_report_guide(manifest: dict[str, Any]) -> str:
     )
 
 
-def render_deliverables(spec_suffix: str) -> str:
+def render_deliverables(spec_suffix: str, report_name: str = "taffish_report.html") -> str:
     section = {
         "id": "deliverables",
         "kind": "deliverables",
         "title": {"en": "Deliverables and Configuration", "zh": "交付文件与配置"},
     }
-    spec_name = f"report.spec{spec_suffix if spec_suffix in {'.toml', '.json'} else '.input'}"
+    spec_name = "report.effective.json" if spec_suffix == ".effective" else f"report.spec{spec_suffix if spec_suffix in {'.toml', '.json'} else '.input'}"
     categories = [
         (
             {"en": "Main report", "zh": "主报告"},
-            "taffish_report.html",
+            report_name,
             {"en": "Standalone HTML intended for reading and sharing.", "zh": "用于阅读和交付的单文件 HTML 报告。"},
         ),
         (
             {"en": "Renderer configuration", "zh": "渲染配置"},
             f"{spec_name}; report.normalized.json",
-            {"en": "The original input spec and normalized canonical manifest used for rendering.", "zh": "用于渲染的原始输入配置和规范化后的 canonical manifest。"},
+            ({"en": "Replayable configuration for this edition.", "zh": "当前版本可重放的配置。"} if spec_suffix == ".effective" else
+             {"en": "The original input spec and normalized canonical manifest used for rendering.", "zh": "用于渲染的原始输入配置和规范化后的 canonical manifest。"}),
         ),
         (
             {"en": "Report indexes", "zh": "报告索引"},
@@ -3817,6 +3895,8 @@ def render_section_components(section: dict[str, Any], ctx: RenderContext) -> st
     for component in section.get("components", []):
         ctype = component.get("type")
         rendered = render_component(component, ctx)
+        if hasattr(ctx, "reader_manifest"):
+            rendered = reader.component(rendered, component, ctx)
         if ctype in {"plot_card", "native_subreport"}:
             component_layout = str(component.get("layout", "grid")).strip().lower()
             if ctype == "plot_card" and component_layout == "wide":
@@ -3858,11 +3938,18 @@ def render_section_nav(section: dict[str, Any]) -> str:
     )
 
 
-def render_report(spec: dict[str, Any], root: Path, spec_path: Path | None = None, out_path: Path | None = None) -> tuple[str, RenderContext, dict[str, Any]]:
-    validate_spec(spec)
-    manifest = normalize_spec(spec, root=root)
+@isolated_locale
+def render_report(spec: dict[str, Any], root: Path, spec_path: Path | None = None, out_path: Path | None = None, *, edition=None, prepared=False) -> tuple[str, RenderContext, dict[str, Any]]:
+    from . import compiler
+    manifest = spec if prepared else compiler.resolve(spec, root, edition)
+    modern = manifest["schema_version"] == "0.2"
     validate_spec(manifest, allow_collections=False)
     ctx = RenderContext(root=root, report_dir=out_path.parent if out_path is not None else None)
+    ctx.edition = edition
+    if modern:
+        from . import evidence
+        ctx.delivery = evidence.delivery(manifest, root, ctx)
+        reader.setup(manifest, ctx)
     languages = manifest["languages"]
     language_default = manifest["language_default"]
     set_active_languages(languages, language_default)
@@ -3872,19 +3959,20 @@ def render_report(spec: dict[str, Any], root: Path, spec_path: Path | None = Non
     project = manifest["project"]
     sections_html = []
     nav = []
-    guide_html = render_report_guide(manifest)
     nav.append(f'<a href="#report-guide">{i18n({"en": "How to Read", "zh": "如何阅读"})}</a>')
-    sections_html.append(guide_html)
     for section in manifest["sections"]:
         sid = section["id"]
         if sid in AUTOMATIC_SECTIONS:
             raise RenderError(f"section id is reserved by the renderer: {sid}")
         nav.append(render_section_nav(section))
         components = render_section_components(section, ctx)
-        sections_html.append(render_section_shell(section, components, section_note(section)))
+        shell = render_section_shell(section, components, section_note(section))
+        sections_html.append(reader.section(shell, section, ctx) if modern else shell)
+    sections_html.insert(0, render_report_guide(manifest, has_details=bool(ctx.embedded_payloads)))
     spec_suffix = spec_path.suffix.lower() if spec_path is not None else ".input"
     nav.append(f'<a href="#deliverables">{i18n({"en": "Deliverables", "zh": "交付文件"})}</a>')
-    sections_html.append(render_deliverables(spec_suffix))
+    sections_html.append(render_deliverables(".effective" if edition else spec_suffix,
+                                            out_path.name if modern and out_path else "taffish_report.html"))
     nav.append(f'<a href="#provenance">{i18n({"en": "Provenance", "zh": "溯源信息"})}</a>')
     toc_index = build_toc_index(manifest)
     if toc_index["mode"] == "tree":
@@ -3894,12 +3982,51 @@ def render_report(spec: dict[str, Any], root: Path, spec_path: Path | None = Non
                 if "title" not in component.get("toc", {}):
                     toc_titles[component["id"]] = component_nav_title(component)
         nav = [render_toc(toc_index, toc_titles, label)]
-    payload_json = script_safe_json(ctx.embedded_payloads)
+    extra = dict(sidebar="", hero="", footer="", roadmap="")
+    editorial = modern and manifest.get("theme", {}).get("preset") == "editorial"
+    preset_attr = ""
+    inert = ""
+    payloads = ctx.embedded_payloads
+    if modern:
+        from . import resources, presentation, palette
+        theme = palette.effective_theme(manifest)
+        mode = theme["mode"]
+        preset_attr = (f' data-preset="{escape(theme["preset"], quote=True)}"'
+                       f' data-palette="{escape(theme["palette"], quote=True)}"'
+                       f' data-theme-mode="{escape(mode, quote=True)}"'
+                       f' data-theme="{"dark" if mode == "dark" else "light"}"')
+        sharing = manifest.get("assets", {}).get("sharing", "document")
+        payloads, inert = details.payloads(payloads, sharing, manifest, {r.id:r.sha256 for r in ctx.subreports})
+        ctx.reader_details = details.inventory_entries(payloads)
+        extra = reader.extras(manifest, ctx)
+        ctx.views = compiler.view_index(manifest, edition, ctx.reader_details)
+        slides = presentation.project(manifest, ctx.views["presentation"], root, ctx)
+        css += "\n" + load_asset_text("reader.css")
+        if editorial:
+            css += "\n" + load_asset_text("reader-editorial.css")
+        js = load_asset_text("resources.js") + "\n" + load_asset_text("reader.js") + "\n" + js
+        if sharing != "off":
+            sections_html, slides = resources.share(sections_html, slides)
+        if slides:
+            css += "\n" + load_asset_text("presentation.css")
+            if editorial:
+                css += "\n" + load_asset_text("presentation-editorial.css")
+            js += "\n" + load_asset_text("presentation.js")
+            reserved = "".join(render_structure_viewer(item, ctx) for item in manifest["presentation"].get("resources", []))
+            inert += f'<template id="trr-resources">{reserved}</template>'
+            inert += f'<script type="application/json" id="trr-presentation-data">{script_safe_json(slides)}</script>'
+        css += "\n" + load_asset_text("palette.css") + "\n" + palette.custom_palette_css(theme)
+        ctx.relations = evidence.relations(manifest, ctx, payloads, slides)
+        inert += f'<script type="application/json" id="trr-views">{script_safe_json(ctx.views)}</script>'
+        inert += f'<script type="application/json" id="trr-relations">{script_safe_json(ctx.relations)}</script>'
+    payload_json = script_safe_json(payloads)
     meta_items = [
         ("Flow", project.get("flow_name", "")),
         ("Version", project.get("flow_version", "")),
         ("Mode", project.get("analysis_mode", "")),
-        ("Template", manifest.get("template_version", TEMPLATE_VERSION)),
+        ("Template", TEMPLATE_VERSION.removeprefix("taffish-flow-report-render-")
+         if editorial and manifest.get("template_version") == TEMPLATE_VERSION
+         else manifest.get("template_version", TEMPLATE_VERSION)),
     ]
     meta = "\n".join(
         '<div class="meta-item">'
@@ -3917,12 +4044,14 @@ def render_report(spec: dict[str, Any], root: Path, spec_path: Path | None = Non
             '<a href="https://github.com/taffish" target="_blank" rel="noopener">TAFFISH GitHub</a>',
         ]
     )
-    language_buttons = "\n".join(
+    language_buttons = reader.language_controls(languages, language_default) if modern else "\n".join(
         f'<button type="button" data-lang-toggle="{escape(lang, quote=True)}" '
         f'aria-pressed="{"true" if lang == language_default else "false"}">{escape(language_button_label(lang))}</button>'
         for lang in languages
     )
     provenance = render_provenance(manifest, ctx)
+    flow = " ".join(str(project[k]).strip() for k in ("flow_name", "flow_version") if project.get(k)).strip()
+    flow_note = f" Report flow: {escape(flow)}." if flow else ""
     runtime_scripts = "\n".join(
         f'<script data-taffish-runtime="{escape(runtime_id, quote=True)}" '
         f'data-taffish-runtime-version="{escape(ctx.runtime_pack_versions.get(runtime_id, ""), quote=True)}">'
@@ -3930,7 +4059,7 @@ def render_report(spec: dict[str, Any], root: Path, spec_path: Path | None = Non
         for runtime_id, script in sorted(ctx.runtime_packs.items())
     )
     html = f"""<!doctype html>
-<html lang="{escape(language_default)}" data-lang="{escape(language_default)}" data-template="taffish-flow-report" data-template-version="{escape(TEMPLATE_VERSION)}">
+<html lang="{escape(language_default)}" data-lang="{escape(language_default)}" data-template="taffish-flow-report" data-template-version="{escape(TEMPLATE_VERSION)}"{preset_attr}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -3946,10 +4075,10 @@ def render_report(spec: dict[str, Any], root: Path, spec_path: Path | None = Non
         {logo}
         <span><strong>TAFFISH</strong><small>Report renderer</small></span>
       </a>
-      <div class="language-switch" aria-label="Language">
+      <div class="language-switch" aria-label="Language"{' role="group"' if modern else ''}{' hidden' if modern and len(languages) == 1 else ''}>
         {language_buttons}
       </div>
-      <nav class="section-nav" aria-label="Report sections" data-toc-mode="{toc_index['mode']}" data-toc-interaction="{toc_index['interaction']}">
+      {extra["sidebar"]}<nav class="section-nav" aria-label="Report sections" data-toc-mode="{toc_index['mode']}" data-toc-interaction="{toc_index['interaction']}">
         {"".join(nav)}
       </nav>
       <div class="sidebar-external" aria-label="TAFFISH links">
@@ -3961,8 +4090,8 @@ def render_report(spec: dict[str, Any], root: Path, spec_path: Path | None = Non
         <p class="eyebrow">TAFFISH REPORT</p>
         <h1>{i18n(project.get("title"))}</h1>
         <p class="lead">{i18n(project.get("subtitle", {"en": "", "zh": ""}))}</p>
-        <div class="meta-grid">{meta}</div>
-      </header>
+        <div class="meta-grid">{meta}</div>{extra["hero"]}
+      </header>{extra.get("roadmap", "")}
       {"".join(sections_html)}
       <section class="section" id="provenance">
         <div class="section-head">
@@ -3973,17 +4102,20 @@ def render_report(spec: dict[str, Any], root: Path, spec_path: Path | None = Non
         {provenance}
       </section>
       {render_interaction_shells()}
-      <script type="application/json" id="embedded-subreports-data">{payload_json}</script>
+      <script type="application/json" id="embedded-subreports-data">{payload_json}</script>{inert}
       <script type="application/json" id="report-toc-data">{script_safe_json(toc_index)}</script>
-      <footer class="report-footer">
+      {extra["footer"]}<footer class="report-footer">
         <p>{i18n({"en": "Generated by taffish-report-render.", "zh": "由 taffish-report-render 生成。"})}</p>
-        <p>Template: TAFFISH flow-report {escape(TEMPLATE_VERSION)}. Report flow: {escape(str(project.get("flow_name", "")))} {escape(str(project.get("flow_version", "")))}.</p>
+        <p>Template: TAFFISH flow-report {escape(TEMPLATE_VERSION)}.{flow_note}</p>
       </footer>
     </main>
   </div>
 </body>
 </html>
 """
+    if modern:
+        from . import inspection
+        html = inspection.seal(html)
     manifest["embedded_reports"] = [record.__dict__ for record in ctx.subreports]
     return html, ctx, manifest
 
@@ -4023,7 +4155,8 @@ def render_provenance(manifest: dict[str, Any], ctx: RenderContext) -> str:
         (
             {"en": "Config", "zh": "配置"},
             {"en": "kept", "zh": "已保留"},
-            {"en": "Original report spec and normalized JSON are copied next to the final report.", "zh": "原始 report spec 和规范化 JSON 会复制到最终报告旁边。"},
+            ({"en":"Effective edition configuration only.", "zh":"仅含本版有效配置。"} if getattr(ctx, "edition", None) else
+             {"en": "Original report spec and normalized JSON are copied next to the final report.", "zh": "原始 report spec 和规范化 JSON 会复制到最终报告旁边。"}),
         ),
     ]
     body = '<div class="method-grid">' + "".join(
@@ -4138,6 +4271,7 @@ def component_path_values(component: dict[str, Any]) -> list[tuple[str, str]]:
         else:
             values.append((field_name, str(value)))
     values.extend(extended_component_path_values(component))
+    values.extend((f"image_by_language.{lang}", path) for lang,path in component.get("image_by_language", {}).items())
     return values
 
 
@@ -4192,14 +4326,22 @@ def lint_spec(spec: dict[str, Any], root: Path | None = None, strict: bool = Fal
     issues: list[LintIssue] = []
     try:
         validate_spec(spec)
-    except RenderError as exc:
+    except (RenderError, ValueError, TypeError, KeyError, AttributeError) as exc:
         add_issue(issues, "error", "spec", str(exc))
         return issues, None
     try:
         manifest = normalize_spec(spec, root=root)
         if root is not None:
             validate_spec(manifest, allow_collections=False)
-    except RenderError as exc:
+        if manifest["schema_version"] == "0.2":
+            from . import compiler
+            from .palette import contrast_warnings
+            compiler.preflight(manifest, root)
+            for path, message in contrast_warnings(manifest.get("theme", {})):
+                add_issue(issues, "warn", path, message)
+            for uid in views.unused_slides(manifest):
+                add_issue(issues, "warn", "presentation.slides." + uid, "slide not used by any deck")
+    except (RenderError, ValueError, KeyError, OSError, TypeError) as exc:
         add_issue(issues, "error", "normalize", str(exc))
         return issues, None
 
@@ -4232,6 +4374,8 @@ def lint_spec(spec: dict[str, Any], root: Path | None = None, strict: bool = Fal
                 check_text_languages(issues, component.get("note"), f"{location}.note", languages)
             check_long_unstructured_note(issues, component, f"{location}.note", languages)
             known_fields = set(COMPONENT_REGISTRY.get(ctype, {}).get("fields", []))
+            if manifest["schema_version"] == "0.2":
+                known_fields.update(spec_mod.component_fields(ctype))
             if strict:
                 for key in component:
                     if key not in known_fields:
@@ -4278,6 +4422,7 @@ def print_lint_issues(issues: list[LintIssue]) -> None:
 
 
 def explain_manifest(manifest: dict[str, Any], root: Path | None = None) -> dict[str, Any]:
+    from .palette import effective_theme
     sections = []
     total_components = 0
     referenced_assets = []
@@ -4332,6 +4477,7 @@ def explain_manifest(manifest: dict[str, Any], root: Path | None = None) -> dict
         )
     return {
         "schema_version": manifest.get("schema_version"),
+        **({"theme": effective_theme(manifest)} if manifest.get("schema_version") == "0.2" else {}),
         "toc": build_toc_index(manifest),
         "template": manifest.get("template"),
         "template_version": manifest.get("template_version"),
@@ -4606,108 +4752,6 @@ def report_json_schema() -> dict[str, Any]:
     }
 
 
-def toml_quote(value: str) -> str:
-    return json.dumps(value, ensure_ascii=False)
-
-
-def toml_scalar(value: Any) -> str:
-    if isinstance(value, bool):
-        return "true" if value else "false"
-    if isinstance(value, int):
-        return str(value)
-    if isinstance(value, float):
-        if not math.isfinite(value):
-            raise RenderError("cannot migrate a non-finite number to TOML")
-        return repr(value)
-    if isinstance(value, list):
-        return "[" + ", ".join(toml_scalar(item) for item in value) + "]"
-    return toml_quote("" if value is None else str(value))
-
-
-def toml_write_i18n(lines: list[str], prefix: str, value: Any) -> None:
-    if isinstance(value, dict):
-        for lang in sorted(value):
-            lines.append(f"{prefix}.{lang} = {toml_scalar(value[lang])}")
-    elif value is not None:
-        lines.append(f"{prefix} = {toml_scalar(value)}")
-
-
-def toml_write_toc(lines: list[str], toc: dict[str, Any]) -> None:
-    for key, value in toc.items():
-        if key == "title":
-            toml_write_i18n(lines, "toc.title", value)
-        else:
-            lines.append(f"toc.{key} = {toml_scalar(value)}")
-    if not toc:
-        lines.append("toc = {}")
-
-
-def toml_write_note_items(lines: list[str], table_path: str, note_items: Any) -> None:
-    if not isinstance(note_items, list):
-        return
-    for item in note_items:
-        if not isinstance(item, dict):
-            continue
-        lines.append("")
-        lines.append(f"[[{table_path}]]")
-        lines.append(f"kind = {toml_scalar(item.get('kind'))}")
-        toml_write_i18n(lines, "label", item.get("label"))
-        if item.get("body") is not None:
-            toml_write_i18n(lines, "body", item.get("body"))
-        if isinstance(item.get("items"), dict):
-            toml_write_i18n(lines, "items", item.get("items"))
-
-
-def dump_toml_spec(manifest: dict[str, Any]) -> str:
-    lines: list[str] = []
-    for key in ("schema_version", "template", "template_version", "languages", "language_default"):
-        if key in manifest:
-            lines.append(f"{key} = {toml_scalar(manifest[key])}")
-    lines.append("")
-    if "toc" in manifest:
-        lines.append("[toc]")
-        for key, value in manifest["toc"].items():
-            lines.append(f"{key} = {toml_scalar(value)}")
-        lines.append("")
-    lines.append("[project]")
-    project = manifest.get("project", {})
-    for key, value in project.items():
-        if isinstance(value, dict):
-            toml_write_i18n(lines, key, value)
-        else:
-            lines.append(f"{key} = {toml_scalar(value)}")
-    if manifest.get("provenance"):
-        lines.append("")
-        lines.append("[provenance]")
-        for key, value in manifest["provenance"].items():
-            lines.append(f"{key} = {toml_scalar(value)}")
-    for section in manifest.get("sections", []):
-        lines.append("")
-        lines.append("[[sections]]")
-        for key, value in section.items():
-            if key in {"components", "note_items"}:
-                continue
-            if key == "toc":
-                toml_write_toc(lines, value)
-            elif isinstance(value, dict):
-                toml_write_i18n(lines, key, value)
-            else:
-                lines.append(f"{key} = {toml_scalar(value)}")
-        toml_write_note_items(lines, "sections.note_items", section.get("note_items"))
-        for component in section.get("components", []):
-            lines.append("")
-            lines.append("[[sections.components]]")
-            for key, value in component.items():
-                if key == "note_items":
-                    continue
-                if key == "toc":
-                    toml_write_toc(lines, value)
-                elif isinstance(value, dict):
-                    toml_write_i18n(lines, key, value)
-                else:
-                    lines.append(f"{key} = {toml_scalar(value)}")
-            toml_write_note_items(lines, "sections.components.note_items", component.get("note_items"))
-    return "\n".join(lines) + "\n"
 
 
 def html_summary(path: Path) -> dict[str, Any]:
@@ -4727,6 +4771,7 @@ def html_summary(path: Path) -> dict[str, Any]:
     return {
         "path": str(path),
         "toc": toc_index,
+        **inspect_modern(html),
         "bytes": path.stat().st_size,
         "template": "taffish-flow-report" if 'data-template="taffish-flow-report"' in html else "",
         "data_image_count": html.count("data:image/"),
@@ -4739,21 +4784,18 @@ def html_summary(path: Path) -> dict[str, Any]:
 
 
 def command_render(args: argparse.Namespace) -> int:
-    spec = parse_spec(args.spec)
-    root = args.root.resolve()
-    out = args.out.resolve()
-    if out.exists() and not args.force:
-        raise RenderError(f"output already exists: {out}; use --force to overwrite")
-    html, ctx, manifest = render_report(spec, root, args.spec, out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(html, encoding="utf-8")
-    record_generated_file(ctx, "report", "renderer-html", out.name, out)
-    write_config_outputs(args.spec, out.parent, manifest, ctx)
-    write_indexes(out, manifest, ctx)
-    if args.validate:
-        validate_html_file(out)
-    print(f"rendered: {out}")
+    from . import outputs
+    outputs.render(args)
     return 0
+
+
+def capabilities():
+    return dict(renderer_version=__version__, template_version=TEMPLATE_VERSION,
+                schema_versions=["0.1", "0.2"], features=[
+                    "presentation.slides", "presentation.decks", "presentation.models", "editions",
+                    "assets.document", "assets.native", "references", "delivery.sources",
+                    "theme", "brand", "image_by_language", "body.section_style", "project.research_map",
+                    "theme.editorial", "theme.palette", "project.research_map.chapters", "presentation.front_matter"])
 
 
 def command_validate_spec(args: argparse.Namespace) -> int:
@@ -4762,6 +4804,9 @@ def command_validate_spec(args: argparse.Namespace) -> int:
     if getattr(args, "root", None) is not None:
         manifest = normalize_spec(spec, root=args.root.resolve())
         validate_spec(manifest, allow_collections=False)
+        if manifest["schema_version"] == "0.2":
+            from . import compiler
+            compiler.preflight(manifest, args.root.resolve())
     print(f"spec ok: {args.spec}")
     return 0
 
@@ -4779,7 +4824,8 @@ def command_components(_: argparse.Namespace) -> int:
 
 
 def command_schema(args: argparse.Namespace) -> int:
-    schema_text = json.dumps(report_json_schema(), ensure_ascii=False, indent=2) + "\n"
+    schema = spec_mod.extend_schema(report_json_schema(), args.schema_version)
+    schema_text = json.dumps(schema, ensure_ascii=False, indent=2) + "\n"
     if args.out is None or str(args.out) == "-":
         print(schema_text, end="")
     else:
@@ -4806,6 +4852,9 @@ def command_component_doc(args: argparse.Namespace) -> int:
             print("  expands  :", info["expands_to"])
         print("  required :", ", ".join(info.get("required", [])) or "none")
         print("  fields   :", ", ".join(info.get("fields", [])))
+        print("  0.2 adds :", ", ".join(sorted(spec_mod.component_fields(name))))
+        if name == "plot_card":
+            print("  0.2 image: either image or image_by_language + alt")
         print("  summary  :", COMPONENT_DOCS.get(name, info.get("summary", "")))
         print()
     return 0
@@ -4844,6 +4893,9 @@ def command_explain(args: argparse.Namespace) -> int:
     manifest = normalize_spec(spec, root=root)
     validate_spec(manifest, allow_collections=False if root is not None else True)
     explanation = explain_manifest(manifest, root=root)
+    if manifest["schema_version"] == "0.2":
+        from . import compiler
+        explanation["editions"] = compiler.preflight(manifest, root)
     if args.json:
         print(json.dumps(explanation, ensure_ascii=False, indent=2))
         return 0
@@ -4852,6 +4904,9 @@ def command_explain(args: argparse.Namespace) -> int:
     print(f"mode    : {project.get('analysis_mode', '')}")
     print(f"template: {explanation['template']} {explanation['template_version']}")
     print(f"language: {explanation['language_default']} ({', '.join(explanation['languages'])})")
+    if "theme" in explanation:
+        theme = explanation["theme"]
+        print(f"theme   : {theme['preset']} / {theme['palette']} / {theme['mode']}")
     print(f"sections: {explanation['section_count']}")
     print(f"components: {explanation['component_count']}")
     print(f"assets  : {explanation['asset_count']}")
@@ -4883,6 +4938,9 @@ def command_explain(args: argparse.Namespace) -> int:
 
 def command_migrate(args: argparse.Namespace) -> int:
     spec = parse_spec(args.spec)
+    if args.source_format:
+        from .migration import migrate_prototype
+        spec = migrate_prototype(spec)
     validate_spec(spec)
     root = args.root.resolve() if args.root is not None else None
     manifest = normalize_spec(spec, root=root)
@@ -4898,6 +4956,8 @@ def command_migrate(args: argparse.Namespace) -> int:
     if args.out is None or str(args.out) == "-":
         print(text, end="")
         return 0
+    if args.out.resolve() == args.spec.resolve() or args.out.is_symlink():
+        raise RenderError("cannot migrate over input or symlink")
     if args.out.exists() and not args.force:
         raise RenderError(f"output already exists: {args.out}; use --force to overwrite")
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -4911,6 +4971,9 @@ def command_inspect_html(args: argparse.Namespace) -> int:
     if args.validate:
         validate_html_file(args.html)
         summary["validation"] = "ok"
+    if summary["bytes"] >= HTML_WARN_BYTES:
+        summary["size_status"] = "error" if summary["bytes"] >= HTML_ERROR_BYTES else "warning"
+        print(f"{summary['size_status']}: report has {summary['bytes']} bytes", file=sys.stderr)
     if args.json:
         print(json.dumps(summary, ensure_ascii=False, indent=2))
     else:
@@ -4941,6 +5004,8 @@ def command_list_assets(args: argparse.Namespace) -> int:
         payload["layouts"] = read_tsv_records(layout_index)
     if path.is_file() and path.suffix.lower() in {".html", ".htm"}:
         payload["html"] = html_summary(path)
+    from . import inspection
+    payload.update(inspection.read_build(report_dir, path))
     if args.json:
         print(json.dumps(payload, ensure_ascii=False, indent=2))
     else:
@@ -5050,6 +5115,16 @@ def command_init(args: argparse.Namespace) -> int:
 
 def command_new(args: argparse.Namespace) -> int:
     outdir = args.outdir
+    if getattr(args, "example", None) in ("presentation", "editorial"):
+        from . import starter, outputs
+        if args.force or outdir.exists():
+            raise RenderError(f"{args.example} example requires a new directory without --force")
+        if args.example == "editorial":
+            starter.make_editorial(outdir, outputs.detail)
+        else:
+            starter.make_example(outdir, outputs.detail)
+        print(f"created: {outdir}")
+        return 0
     if outdir.exists() and not outdir.is_dir():
         raise RenderError(f"output path exists but is not a directory: {outdir}")
     if outdir.exists() and any(outdir.iterdir()) and not args.force:
@@ -5113,8 +5188,14 @@ def main_document_image_data_uri_mimes(html: str) -> list[str]:
     return mimes
 
 
+def inspect_modern(html):
+    from . import inspection
+    return inspection.inspect(html)
+
+
 def validate_html_file(path: Path) -> None:
     html = path.read_text(encoding="utf-8", errors="replace")
+    inspect_modern(html)
     try:
         inspect_toc_html(html, validate=True)
     except (ValueError, KeyError, TypeError) as exc:
@@ -5167,10 +5248,17 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"taffish-report-render {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p = sub.add_parser("render", help="render a standalone HTML report")
+    p = sub.add_parser("capabilities", help="show supported schemas and offline features")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=lambda _: print(json.dumps(capabilities(), indent=2)) or 0)
+
+    p = sub.add_parser("render", help="render a standalone HTML report or isolated editions")
     p.add_argument("--spec", required=True, type=Path, help="report.toml or report.manifest.json")
     p.add_argument("--root", required=True, type=Path, help="report result root used to resolve relative paths")
-    p.add_argument("--out", required=True, type=Path, help="output standalone HTML")
+    dest = p.add_mutually_exclusive_group(required=True)
+    dest.add_argument("--out", type=Path, help="output standalone HTML")
+    dest.add_argument("--outdir", type=Path, help="new directory for all declared editions")
+    p.add_argument("--edition", choices=["main", "full"], help="single declared edition; use --out in a new directory")
     p.add_argument("--force", action="store_true", help="overwrite existing output")
     p.add_argument("--validate", action="store_true", help="run a lightweight HTML contract check after rendering")
     p.set_defaults(func=command_render)
@@ -5188,6 +5276,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=command_components)
 
     p = sub.add_parser("schema", help="print the JSON schema for report specs")
+    p.add_argument("--schema-version", choices=["0.1", "0.2"], default="0.1")
     p.add_argument("--out", type=Path, help="write schema to file; omit or use - for stdout")
     p.add_argument("--force", action="store_true")
     p.set_defaults(func=command_schema)
@@ -5211,6 +5300,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=command_explain)
 
     p = sub.add_parser("migrate", help="normalize or expand a report spec to JSON/TOML")
+    p.add_argument("--from", choices=["presentation-prototype"], dest="source_format")
     p.add_argument("--spec", required=True, type=Path)
     p.add_argument("--root", type=Path, help="optional result root; expands collection components")
     p.add_argument("--out", type=Path, help="output file; omit or use - for stdout")
@@ -5235,6 +5325,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=command_init)
 
     p = sub.add_parser("new", help="create a runnable starter report workspace")
+    p.add_argument("--example", choices=["presentation", "editorial"],
+                   help="bilingual main/full example: minimal presentation or eight-chapter editorial report")
     p.add_argument("--outdir", required=True, type=Path)
     p.add_argument("--force", action="store_true", help="overwrite starter files in an existing directory")
     p.set_defaults(func=command_new)
@@ -5250,7 +5342,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         return args.func(args)
-    except RenderError as exc:
+    except (RenderError, ValueError, OSError, TypeError, KeyError, AttributeError, IndexError, RecursionError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
 

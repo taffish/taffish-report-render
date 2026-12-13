@@ -40,6 +40,7 @@ no-argument default cleans the previous output directory and renders:
 
   ngs-qc bam-qc phylogeny rnaseq-reference rnaseq-denovo chengdu-yuanda-report12
   component-basic-report component-media-layout-report component-image-mime-report component-structured-notes-report component-echarts-report component-tree-alignment-report component-igv-report component-ngl-native-report
+  presentation-editions
 
 The first group renders from corresponding real flow output trees, not from a
 trimmed "normal" fixture. RNA-seq reference and de novo scenarios use the public
@@ -58,6 +59,10 @@ uses NGL/IGV test shims. Missing real runtime is a hard failure.
 The component-* scenarios are local TOML-only reports that exercise renderer
 component/runtime interfaces with real-style biological inputs independently
 from large real flow outputs.
+
+presentation-editions reuses four read-only files from the RNA-seq reference
+example in a schema 0.2 dual-edition report. It always checks both reports,
+with its own index so the six Flow and eight component counts stay stable.
 
 Options:
   --clean                         Remove the output directory before rendering.
@@ -89,6 +94,8 @@ Outputs:
   <outdir>/rendered_reports.tsv
   <outdir>/flow-reports/rendered_reports.tsv
   <outdir>/component-regression/rendered_reports.tsv
+  <outdir>/presentation-editions/rendered_editions.tsv
+  <outdir>/presentation-editions/reports/{main,full}/report.html
 EOF
 }
 
@@ -189,7 +196,7 @@ done
 if [ "${#fixtures[@]}" -eq 0 ]; then
     default_run=true
     clean=true
-    fixtures=("${flow_fixtures[@]}" "${component_fixtures[@]}")
+    fixtures=("${flow_fixtures[@]}" "${component_fixtures[@]}" presentation-editions)
 fi
 
 flow_out_root="$out_root/flow-reports"
@@ -306,6 +313,11 @@ echo "[REAL] output  : $out_root"
 echo "[REAL] flows   : $flow_out_root"
 echo "[REAL] components: $component_out_root"
 preflight_runtime_packs
+for fixture in "${fixtures[@]}"; do
+    if [ "$fixture" = presentation-editions ]; then
+        python3 "$script_dir/real-presentation.py" --source "$rnaseq_reference_source" --preflight
+    fi
+done
 
 if [ "$clean" = true ]; then
     rm -rf "$out_root"
@@ -2664,6 +2676,10 @@ check_output_layout() {
         done
     fi
     for fixture in "${fixtures[@]}"; do
+        if [ "$fixture" = presentation-editions ]; then
+            test -s "$out_root/presentation-editions/rendered_editions.tsv"
+            continue
+        fi
         local category
         category=$(fixture_category "$fixture")
         local fixture_dir
@@ -2728,9 +2744,13 @@ for fixture in "${fixtures[@]}"; do
         component-ngl-native-report)
             render_component_ngl_native_html
             ;;
+        presentation-editions)
+            python3 "$script_dir/real-presentation.py" --renderer "$renderer" \
+                --source "$rnaseq_reference_source" --out "$out_root/presentation-editions"
+            ;;
         *)
             echo "ERROR: unknown real-run fixture: $fixture" >&2
-            echo "Known fixtures: ${flow_fixtures[*]} ${component_fixtures[*]}" >&2
+            echo "Known fixtures: ${flow_fixtures[*]} ${component_fixtures[*]} presentation-editions" >&2
             exit 2
             ;;
     esac

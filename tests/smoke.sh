@@ -41,7 +41,8 @@ ngs_fixture_root="$smoke_fixture_root/ngs-qc"
 phylogeny_fixture_root="$smoke_fixture_root/phylogeny"
 
 echo "[SMOKE] version and components"
-"$renderer" --version | grep -Fx "taffish-report-render 0.4.1-r1" >/dev/null
+version=$("$renderer" --version 2>&1)
+test "$version" = 'taffish-report-render 0.5.0-r1'
 "$renderer" components | grep -F "native_subreport" >/dev/null
 "$renderer" components | grep -F "code_file" >/dev/null
 "$renderer" components | grep -F "structure_viewer" >/dev/null
@@ -62,10 +63,13 @@ echo "[SMOKE] version and components"
 
 echo "[SMOKE] unit, round-trip, and deterministic MIME contracts"
 python3 -m unittest discover -s "$app_root/tests" -p 'test_*.py'
+echo "[SMOKE] bundled help-v1 against the source parser and native examples"
+python3 -m unittest discover -s "$app_root/tests/source" -p 'test_*.py'
 TAFFISH_REPORT_RENDER_BIN="$renderer" python3 "$app_root/tests/cli-help-smoke.py"
 
 echo "[SMOKE] independent hierarchical navigation CLI contract"
 TAFFISH_REPORT_RENDER_BIN="$renderer" python3 "$app_root/tests/toc-offline-smoke.py"
+TAFFISH_REPORT_RENDER_BIN="$renderer" python3 "$app_root/tests/presentation-offline-smoke.py"
 
 echo "[SMOKE] real PNG, JPEG, WebP, and SVG MIME fixture"
 mime_root="$render_root/image-mime"

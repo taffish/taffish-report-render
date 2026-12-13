@@ -1,4 +1,4 @@
-taffish-report-render 0.4.1-r1
+taffish-report-render 0.5.0-r1
 
 Usage:
   taf-taffish-report-render COMMAND [OPTIONS]
@@ -8,18 +8,19 @@ Purpose:
 
 Fastest test:
   taf-taffish-report-render new --outdir report-example
-  taf-taffish-report-render render --spec report-example/report.toml --root report-example --out report-example/04_reports/taffish_report.html --force --validate
+  taf-taffish-report-render render --spec report-example/report.toml --root report-example --out report-example/04_reports/taffish_report.html --validate
   taf-taffish-report-render inspect-html report-example/04_reports/taffish_report.html --validate
 
 Render your own results:
   Keep result assets under my-run/ and the spec at my-run/04_reports/report.toml.
   Commands:
     taf-taffish-report-render lint --spec my-run/04_reports/report.toml --root my-run
-    taf-taffish-report-render render --spec my-run/04_reports/report.toml --root my-run --out my-run/04_reports/taffish_report.html --force --validate
+    taf-taffish-report-render render --spec my-run/04_reports/report.toml --root my-run --out my-run/04_reports/taffish_report.html --validate
     taf-taffish-report-render inspect-html my-run/04_reports/taffish_report.html --validate
 
 Commands:
-  render          Compile a standalone HTML report.
+  capabilities    List supported features and schemas (--json).
+  render          Compile standalone HTML or project declared editions.
   lint            Check spec paths, assets, i18n fields, and boundaries.
   explain         Preview sections, components, and referenced files.
   validate-spec   Check TOML/JSON structure.
@@ -33,11 +34,14 @@ Commands:
   migrate         Normalize TOML/JSON to canonical output.
   list-assets     List rendered report asset indexes.
 
-Common components:
-  dashboard_cards, table_preview, plot_card, interactive_plot,
-  native_subreport, structure_viewer, genome_browser, tree_viewer,
-  sequence_alignment, plot_collection, table_collection,
-  code_file_collection, native_subreport_collection
+Reading + presentation (schema 0.2; schema 0.1 remains supported):
+  taf-taffish-report-render new --example editorial --outdir demo
+  Use --example presentation instead for a minimal two-plot workspace.
+  taf-taffish-report-render render --spec demo/report.toml --root demo --outdir delivery --validate
+  Open delivery/main/report.html or delivery/full/report.html offline.
+  For one declared edition use --edition full --out NEW/report.html.
+  Editions forbid --force. Keep _audit private. Single-report --force can replace indexes.
+  See schema --schema-version 0.2 and migrate --from presentation-prototype.
 
 Plot layouts:
   plot_card supports grid, wide, and responsive media layouts.
@@ -52,9 +56,9 @@ Structured notes:
   JavaScript are not parsed from report specs.
 
 Path rule:
-  All source/image/path values are relative to --root.
+  Input assets are relative to --root; delivery paths are package-relative.
   Absolute paths and paths escaping --root are rejected.
-  TAFFISH 0.11.0 needs a literal quoting layer for wrapper paths with spaces:
+  Use a literal quoting layer for wrapper paths with spaces:
   taf-taffish-report-render new --outdir '"report with spaces"'
   Follow the escaped command printed by new. Use single-line paths; see README.
   This workaround applies to all three backends; direct report-render uses normal argv.
@@ -68,22 +72,18 @@ Navigation:
 
 Detailed manuals:
   https://github.com/taffish/taffish-report-render/blob/main/docs/report-spec.en.md
-  https://github.com/taffish/taffish-report-render/blob/main/docs/components.en.md
   https://github.com/taffish/taffish-report-render/blob/main/docs/examples.en.md
-  https://github.com/taffish/taffish-report-render/blob/main/docs/runtime-packs.en.md
 
 Wrapper options:
   taf-taffish-report-render --help       Show this TAFFISH help.
   taf-taffish-report-render --version    Show TAFFISH wrapper version.
-  taf-taffish-report-render --compile    Compile the TAFFISH wrapper.
-  taf-taffish-report-render -- --version Pass an option-leading argument to report-render.
+  taf-taffish-report-render --compile [ARGS...]  Preview the shell script without running it.
+  taf-taffish-report-render -- --help    Native help; -- --version shows its version.
 
 Notes:
   Non-option subcommands above go directly to the unified report-render CLI.
   Select Docker, Podman or Apptainer using TAFFISH_CONTAINER_BACKEND, for example:
   TAFFISH_CONTAINER_BACKEND=docker taf-taffish-report-render -- --version
-  TAFFISH_CONTAINER_BACKEND=podman taf-taffish-report-render -- --version
-  TAFFISH_CONTAINER_BACKEND=apptainer taf-taffish-report-render -- --version
   Apptainer needs Linux and a writable personal cache or prepared SIF.
   Reports work offline after image setup; keep output in a host-mounted directory.
   Linux Docker: TAFFISH_DOCKER_RUN_ARGS="--user $(id -u):$(id -g)"

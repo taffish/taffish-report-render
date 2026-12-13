@@ -1,0 +1,36 @@
+schema_version = "0.2"
+template = "taffish-flow-report"
+languages = ["zh", "en"]
+language_default = "zh"
+
+[project]
+title.zh = "正午步行分段记录（合成示例）"
+title.en = "Noon observations by sector (synthetic example)"
+
+[theme]
+preset = "editorial"
+mode = "light"
+
+[assets]
+sharing = "native"
+
+[[sections]]
+id = "samples"
+title.zh = "三条路线的十五个路段"
+title.en = "Fifteen sectors along three routes"
+note.zh = "每段 200 米。A 为林下，B 为水岸，C 为广场。遮阴率为路段内阴影覆盖的长度占比。体感温度由示例公式 38 − 遮阴率（百分数）÷ 10 构造，不是实测结果。"
+note.en = "Five 200 m sectors per route: A woodland, B riverside, C plaza. Shade is a share of route length. Temperatures are synthetic: 38 minus the shade percentage divided by ten. These are not measured data."
+
+[[sections.components]]
+id = "measurements"
+type = "table_preview"
+title.zh = "表 1　正午分段遮阴率与体感温度"
+title.en = "Table 1 · Noon shade and perceived temperature"
+source = "observations.tsv"
+columns = [
+  {key = "route", label = {zh = "路线", en = "Route"}},
+  {key = "sector", label = {zh = "路段", en = "Sector"}},
+  {key = "length_m", label = {zh = "长度", en = "Length"}, unit = "m"},
+  {key = "shade_pct", label = {zh = "遮阴率", en = "Shade"}, unit = "%"},
+  {key = "felt_c", label = {zh = "体感温度", en = "Feels like"}, unit = "°C"}
+]

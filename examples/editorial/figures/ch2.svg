@@ -1,0 +1,100 @@
+<svg width="1040" height="720" viewBox="0 0 1040 720" xmlns="http://www.w3.org/2000/svg" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>正午分段遮阴率（%） · Shade by segment at 12:00</title>
+
+<rect x="0" y="0" width="1040" height="720" rx="0" fill="#fff"/>
+<text x="26" y="50" text-anchor="start" font-size="33" font-weight="700" fill="#112e35">正午分段遮阴率（%）</text>
+<text x="1014" y="48" text-anchor="end" font-size="22" font-weight="600" fill="#4b6570">Shade by segment at 12:00</text>
+<path d="M26 76h988" stroke="#d6e5e3" stroke-width="1.6" fill="none"/>
+<text x="27" y="132" text-anchor="start" font-size="24" font-weight="600" fill="#4b6570">路段编号</text>
+<text x="278" y="132" text-anchor="middle" font-size="27" font-weight="650" fill="#4b6570">S1</text>
+<text x="412" y="132" text-anchor="middle" font-size="27" font-weight="650" fill="#4b6570">S2</text>
+<text x="546" y="132" text-anchor="middle" font-size="27" font-weight="650" fill="#4b6570">S3</text>
+<text x="680" y="132" text-anchor="middle" font-size="27" font-weight="650" fill="#4b6570">S4</text>
+<text x="814" y="132" text-anchor="middle" font-size="27" font-weight="650" fill="#4b6570">S5</text>
+<text x="938" y="132" text-anchor="middle" font-size="23" font-weight="600" fill="#4b6570">均值  Mean</text>
+<path d="M26 153h988" stroke="#d6e5e3" stroke-width="1.6" fill="none"/>
+<circle cx="43" cy="223" r="17" fill="#007c70" stroke="none" stroke-width="0"/>
+<text x="43" y="231" text-anchor="middle" font-size="22" font-weight="740" fill="white">A</text>
+<text x="74" y="232" text-anchor="start" font-size="25" font-weight="640" fill="#112e35">林下  Grove</text>
+<rect x="216" y="164" width="124" height="118" rx="6" fill="#eaf5f0"/>
+<rect x="216" y="164" width="124" height="118" rx="6" fill="#004e49" opacity="0.8"/>
+<text x="278" y="234" text-anchor="middle" font-size="36" font-weight="700" fill="white">80</text>
+<rect x="350" y="164" width="124" height="118" rx="6" fill="#eaf5f0"/>
+<rect x="350" y="164" width="124" height="118" rx="6" fill="#004e49" opacity="0.9"/>
+<text x="412" y="234" text-anchor="middle" font-size="36" font-weight="700" fill="white">90</text>
+<rect x="484" y="164" width="124" height="118" rx="6" fill="#eaf5f0"/>
+<rect x="484" y="164" width="124" height="118" rx="6" fill="#004e49" opacity="0.7"/>
+<text x="546" y="234" text-anchor="middle" font-size="36" font-weight="700" fill="white">70</text>
+<rect x="618" y="164" width="124" height="118" rx="6" fill="#eaf5f0"/>
+<rect x="618" y="164" width="124" height="118" rx="6" fill="#004e49" opacity="0.85"/>
+<text x="680" y="234" text-anchor="middle" font-size="36" font-weight="700" fill="white">85</text>
+<rect x="752" y="164" width="124" height="118" rx="6" fill="#eaf5f0"/>
+<rect x="752" y="164" width="124" height="118" rx="6" fill="#004e49" opacity="0.75"/>
+<text x="814" y="234" text-anchor="middle" font-size="36" font-weight="700" fill="white">75</text>
+<text x="938" y="235" text-anchor="middle" font-size="38" font-weight="700" fill="#007c70">80%</text>
+<circle cx="43" cy="362" r="17" fill="#495aa4" stroke="none" stroke-width="0"/>
+<text x="43" y="370" text-anchor="middle" font-size="22" font-weight="740" fill="white">B</text>
+<text x="74" y="371" text-anchor="start" font-size="25" font-weight="640" fill="#112e35">水岸  Bank</text>
+<rect x="216" y="303" width="124" height="118" rx="6" fill="#eaf5f0"/>
+<rect x="216" y="303" width="124" height="118" rx="6" fill="#004e49" opacity="0.65"/>
+<text x="278" y="373" text-anchor="middle" font-size="36" font-weight="700" fill="white">65</text>
+<rect x="350" y="303" width="124" height="118" rx="6" fill="#eaf5f0"/>
+<rect x="350" y="303" width="124" height="118" rx="6" fill="#004e49" opacity="0.55"/>
+<text x="412" y="373" text-anchor="middle" font-size="36" font-weight="700" fill="white">55</text>
+<rect x="484" y="303" width="124" height="118" rx="6" fill="#eaf5f0"/>
+<rect x="484" y="303" width="124" height="118" rx="6" fill="#004e49" opacity="0.3"/>
+<text x="546" y="373" text-anchor="middle" font-size="36" font-weight="700" fill="#112e35">30</text>
+<rect x="618" y="303" width="124" height="118" rx="6" fill="#eaf5f0"/>
+<rect x="618" y="303" width="124" height="118" rx="6" fill="#004e49" opacity="0.45"/>
+<text x="680" y="373" text-anchor="middle" font-size="36" font-weight="700" fill="#112e35">45</text>
+<rect x="752" y="303" width="124" height="118" rx="6" fill="#eaf5f0"/>
+<rect x="752" y="303" width="124" height="118" rx="6" fill="#004e49" opacity="0.55"/>
+<text x="814" y="373" text-anchor="middle" font-size="36" font-weight="700" fill="white">55</text>
+<text x="938" y="374" text-anchor="middle" font-size="38" font-weight="700" fill="#495aa4">50%</text>
+<circle cx="43" cy="501" r="17" fill="#b8680e" stroke="none" stroke-width="0"/>
+<text x="43" y="509" text-anchor="middle" font-size="22" font-weight="740" fill="white">C</text>
+<text x="74" y="510" text-anchor="start" font-size="25" font-weight="640" fill="#112e35">广场  Plaza</text>
+<rect x="216" y="442" width="124" height="118" rx="6" fill="#eaf5f0"/>
+<rect x="216" y="442" width="124" height="118" rx="6" fill="#004e49" opacity="0.35"/>
+<text x="278" y="512" text-anchor="middle" font-size="36" font-weight="700" fill="#112e35">35</text>
+<rect x="350" y="442" width="124" height="118" rx="6" fill="#eaf5f0"/>
+<rect x="350" y="442" width="124" height="118" rx="6" fill="#004e49" opacity="0.15"/>
+<text x="412" y="512" text-anchor="middle" font-size="36" font-weight="700" fill="#112e35">15</text>
+<rect x="484" y="442" width="124" height="118" rx="6" fill="#eaf5f0"/>
+<rect x="484" y="442" width="124" height="118" rx="6" fill="#004e49" opacity="0.05"/>
+<text x="546" y="512" text-anchor="middle" font-size="36" font-weight="700" fill="#112e35">5</text>
+<rect x="618" y="442" width="124" height="118" rx="6" fill="#eaf5f0"/>
+<rect x="618" y="442" width="124" height="118" rx="6" fill="#004e49" opacity="0.1"/>
+<text x="680" y="512" text-anchor="middle" font-size="36" font-weight="700" fill="#112e35">10</text>
+<rect x="752" y="442" width="124" height="118" rx="6" fill="#eaf5f0"/>
+<rect x="752" y="442" width="124" height="118" rx="6" fill="#004e49" opacity="0.35"/>
+<text x="814" y="512" text-anchor="middle" font-size="36" font-weight="700" fill="#112e35">35</text>
+<text x="938" y="513" text-anchor="middle" font-size="38" font-weight="700" fill="#b8680e">20%</text>
+<rect x="218" y="590" width="61" height="19" rx="0" fill="#eaf5f0"/>
+<rect x="218" y="590" width="61" height="19" rx="0" fill="#004e49" opacity="0"/>
+<rect x="278" y="590" width="61" height="19" rx="0" fill="#eaf5f0"/>
+<rect x="278" y="590" width="61" height="19" rx="0" fill="#004e49" opacity="0.1"/>
+<rect x="338" y="590" width="61" height="19" rx="0" fill="#eaf5f0"/>
+<rect x="338" y="590" width="61" height="19" rx="0" fill="#004e49" opacity="0.2"/>
+<rect x="398" y="590" width="61" height="19" rx="0" fill="#eaf5f0"/>
+<rect x="398" y="590" width="61" height="19" rx="0" fill="#004e49" opacity="0.3"/>
+<rect x="458" y="590" width="61" height="19" rx="0" fill="#eaf5f0"/>
+<rect x="458" y="590" width="61" height="19" rx="0" fill="#004e49" opacity="0.4"/>
+<rect x="518" y="590" width="61" height="19" rx="0" fill="#eaf5f0"/>
+<rect x="518" y="590" width="61" height="19" rx="0" fill="#004e49" opacity="0.5"/>
+<rect x="578" y="590" width="61" height="19" rx="0" fill="#eaf5f0"/>
+<rect x="578" y="590" width="61" height="19" rx="0" fill="#004e49" opacity="0.6"/>
+<rect x="638" y="590" width="61" height="19" rx="0" fill="#eaf5f0"/>
+<rect x="638" y="590" width="61" height="19" rx="0" fill="#004e49" opacity="0.7"/>
+<rect x="698" y="590" width="61" height="19" rx="0" fill="#eaf5f0"/>
+<rect x="698" y="590" width="61" height="19" rx="0" fill="#004e49" opacity="0.8"/>
+<rect x="758" y="590" width="61" height="19" rx="0" fill="#eaf5f0"/>
+<rect x="758" y="590" width="61" height="19" rx="0" fill="#004e49" opacity="0.9"/>
+<rect x="818" y="590" width="61" height="19" rx="0" fill="#eaf5f0"/>
+<rect x="818" y="590" width="61" height="19" rx="0" fill="#004e49" opacity="1"/>
+<text x="200" y="608" text-anchor="end" font-size="22" font-weight="550" fill="#4b6570">少   Low   0%</text>
+<text x="896" y="608" text-anchor="start" font-size="22" font-weight="550" fill="#4b6570">100%   High</text>
+<path d="M26 646h988" stroke="#d6e5e3" stroke-width="1.6" fill="none"/>
+<text x="26" y="689" text-anchor="start" font-size="22" font-weight="550" fill="#4b6570">每格 200 米   /   200 m per cell</text>
+<text x="1014" y="689" text-anchor="end" font-size="20" font-weight="540" fill="#4b6570">合成示例   /   Synthetic     02</text>
+</svg>

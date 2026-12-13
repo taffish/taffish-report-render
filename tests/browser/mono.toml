@@ -1,0 +1,19 @@
+schema_version = "0.2"
+template = "taffish-flow-report"
+languages = ["ja"]
+language_default = "ja"
+
+[theme]
+preset = "editorial"
+
+[project]
+title.ja = "言語の例"
+
+[[sections]]
+id = "results"
+title.ja = "言語の例"
+
+[[presentation.slides]]
+id = "opening"
+kind = "cover"
+title.ja = "言語の例"

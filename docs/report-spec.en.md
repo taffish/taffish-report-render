@@ -1,6 +1,10 @@
 # Report Spec Manual
 
-The 0.4.1 candidate defaults to reading-follow navigation, including hierarchical and filtered TOCs. See the [TOC DSL](toc.en.md). Report-level `[toc] interaction = "manual"` explicitly retains the 0.4.0 interaction; node fields no longer select it implicitly.
+See also [0.5.0 reading, presentation and editions](presentation.en.md).
+
+Schema 0.2 separates layout and appearance. See [color and motion](presentation.en.md#color-and-motion) for `theme.palette` (taffish by default, teal or custom) and light/dark overrides.
+
+Since 0.4.1 the renderer defaults to reading-follow navigation, including hierarchical and filtered TOCs. See the [TOC DSL](toc.en.md). Report-level `[toc] interaction = "manual"` explicitly retains the 0.4.0 interaction; node fields no longer select it implicitly.
 
 `taffish-report-render` compiles one report specification plus one result root
 into a standalone TAFFISH HTML report.

@@ -1,0 +1,94 @@
+{
+  "package": "taffish-report-render",
+  "version": "0.5.0-r1",
+  "candidate": "G",
+  "date": "2026-12-13",
+  "published": false,
+  "release_status": "blocked_not_published",
+  "scope": "Source-package author verification; independent synthetic CLI probes, offline CWL and local Core development build. No production installation or catalog registration.",
+  "descriptor": {
+    "file": "docs/interface.cwl",
+    "profile": "help-v1",
+    "revision": 3,
+    "status": "ready",
+    "bytes": 140511,
+    "sha256": "da0e09a53be9bb9caad0e3e8cb287381d7d9624e31216161e1ffd04d66861f37",
+    "standard_manifest_sha256": "ca3d5ffbc1e2a2ccdcfd03d680db16db937c0cfe334620d042154fccbd1cfa2b",
+    "entryCoverage": "complete",
+    "collection": "partial: only stdout is collected. Read runner stderr, exit status and the declared paths separately.",
+    "rules": "Path and file dependent conditions require runtime review."
+  },
+  "matrix": {
+    "pinned": "da0e09a53be9bb9caad0e3e8cb287381d7d9624e31216161e1ffd04d66861f37",
+    "independent_facts": "c91eb80a0fe291e953433fb64ee34e5a1f7db96e559176cdb99ef43748b757b6",
+    "scope": "ff8387b69d047a2939a4dac1ff2f8578f60fbf66ef6263ceddbb71736397c7fb",
+    "script": "cb32129f5f20f1eda5b699faa9bf1b0f0fb8639de9fe6c69049dcdf3b414d9b3",
+    "validator": "ed3531a6e0c209a5f52705fd9bb6fe5d1584963153fa6f2704e35f2cd7601e35",
+    "validator_stdout": "{\"entries\": 19, \"scenarios\": 35}\n",
+    "validator_stderr": "",
+    "entries": 19,
+    "scenarios": 35,
+    "parameters": 42,
+    "cells": 111,
+    "examples": 42,
+    "matrix": 8499,
+    "valid": 2280,
+    "failures": 0,
+    "first_issues": []
+  },
+  "author": {
+    "sha256": "da0e09a53be9bb9caad0e3e8cb287381d7d9624e31216161e1ffd04d66861f37",
+    "revision": 3,
+    "entries": 19,
+    "scenarios": 35,
+    "validatedDocumentsAndFragments": 20,
+    "warnings": 0,
+    "cwltool": "3.3.20261106131234",
+    "completeExamples": 42,
+    "variants": 59,
+    "skippedPartial": [],
+    "host": 4,
+    "programPreview": 38,
+    "negativeStatic": 11,
+    "targetClean": true,
+    "listBoundaryPreviews": 7,
+    "listNegative": 5
+  },
+  "source": {
+    "unit": 75,
+    "interface_tests": 4,
+    "smoke": true,
+    "independent_cli": 126,
+    "assertions": 630,
+    "edge_calls": 22,
+    "help_lines": 90,
+    "projected_edition_preflight": "all declared editions",
+    "wrapper": "4 host examples; 38 native previews, not container execution"
+  },
+  "core": {
+    "older_client_0_12": "ignores interface",
+    "older_0_13_binary": "rejects help-v1",
+    "development_build_sha256": "bf59be903d8e4cc5d1639cc77b3b7455927bab7c77b8d24df0e97f35d2a14dde",
+    "version": "0.13.0",
+    "platform": "darwin/arm64",
+    "accepted": true,
+    "rejected": [
+      "wrong identity",
+      "unknown profile",
+      "Git ignored descriptor"
+    ],
+    "offline_dry_run": "projected manifest and descriptor matched",
+    "inputs_sha256": {
+      "taffish.toml": "b5ea60b04c3e6c79344d31905b0913b99bd4ab8f28d8def90ae095a9cb8f697a",
+      "docs/interface.cwl": "da0e09a53be9bb9caad0e3e8cb287381d7d9624e31216161e1ffd04d66861f37"
+    },
+    "release_commit": null,
+    "remote": "not tested"
+  },
+  "pending": [
+    "Release client and final Git tree",
+    "G image and backend verification",
+    "Cross-engine and human acceptance",
+    "Maintainer authorization"
+  ]
+}

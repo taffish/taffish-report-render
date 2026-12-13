@@ -1,0 +1,809 @@
+{
+  "package": "taffish-report-render",
+  "version": "0.5.0-r1",
+  "candidate": "K",
+  "date": "2026-12-13",
+  "published": false,
+  "release_status": "blocked_not_published",
+  "scope": "Laser outer caps and glow falloff only; synthetic offline reports, unpublished source",
+  "parent_git_head": "a5e485ba79932c79420b53f79dae106231fec773",
+  "source_toml_sha256": "6bf4dbfb29bb9e0c89680e0da1ef86c7ae279265a8a0de05cf370bec69cf33e6",
+  "assets_and_tests_sha256": {
+    "python/taffish_report_render/assets/presentation-editorial.css": "37db7fad0646c44607c8d00f555483abfbb7b5628fb623e7b718271fef81f058",
+    "python/taffish_report_render/assets/presentation.css": "e58a9310b9fcc3de7fd57e90a8e7e92f6dcdecbeb344a3da0829bf7dc9c4a2b8",
+    "python/taffish_report_render/assets/presentation.js": "7e1777f055124822f0fa3922932f1b5af65d85bf474dd253922b2849d353e6a4",
+    "docs/interface.cwl": "da0e09a53be9bb9caad0e3e8cb287381d7d9624e31216161e1ffd04d66861f37",
+    "docker/Dockerfile": "a65b50ae5e98728667638d1228779439c333f4d0a9922644142941a5dc6876d8",
+    ".github/workflows/build-image.yml": "c1f2fa9d87561bb49447ce346dcb2d4d246fa0b1196d02eca10df6afbe5f12ca",
+    "taffish.toml": "b5ea60b04c3e6c79344d31905b0913b99bd4ab8f28d8def90ae095a9cb8f697a",
+    "tests/browser-editorial.cjs": "bbfdb7ff14a59754d63ca55a8c289453ab2af1bc49c75976877f9cea1b87b679",
+    "tests/browser-ink.cjs": "2aed3c221635bd639286445b44ce98853b610e54726a6e2c5bda6bd479b27a56",
+    "tests/browser-input.cjs": "8d41c55de00c86f139a8e61abd26cf60e2412d649ce7ad2ba6fcea86756cf94d",
+    "tests/browser-interaction.cjs": "38bd74dcefdbeea7dc14be28ce90f27732b8f3f749beae72ac752ba806e95755",
+    "tests/browser-presentation.cjs": "28adb780d1408476501575fb334908a0a9fd7b050056d8a118815ed33318682c",
+    "tests/browser-zoom.cjs": "d49370c8c2d34433bc1dea28709f77f6c842f4ce6e3506c9053354fdafe9a595"
+  },
+  "source": {
+    "unit": 75,
+    "interface_tests": 4,
+    "interface_revision": 3,
+    "smoke": true,
+    "validate_spec": true,
+    "lint_strict": "0 errors, 0 warnings",
+    "migration": "Deep equality JSON to TOML to JSON, including array order. Not byte-identical: object key order.",
+    "taf_check": true,
+    "app_docs": true,
+    "target": [
+      ".gitkeep"
+    ]
+  },
+  "editorial": {
+    "main": {
+      "sha256": "60869cdff003f30f19e2cf294fa2f853f41d3729f539b06e9e285ec734bef4fb",
+      "bytes": 743262,
+      "validated": "ok",
+      "integrity": "verified",
+      "index_entries": 19,
+      "all_files_ok": true,
+      "data_images": 20,
+      "embedded_subreports": 0
+    },
+    "full": {
+      "sha256": "7d31cce9c227cc059aadbe8cd994a19b1ca5357209b02343322c48c3c1374b73",
+      "bytes": 1196499,
+      "validated": "ok",
+      "integrity": "verified",
+      "index_entries": 20,
+      "all_files_ok": true,
+      "data_images": 20,
+      "embedded_subreports": 1
+    }
+  },
+  "browser": {
+    "result": "PASS",
+    "offline": true,
+    "layout": [
+      {
+        "engine": "chromium",
+        "delta": 0,
+        "browser": "159.0.8154.58",
+        "contrast": 9.140628977782141,
+        "geometry": [
+          {
+            "key": "main-zh-1440x900",
+            "count": 23,
+            "delta": 0
+          },
+          {
+            "key": "full-zh-1440x900",
+            "count": 23,
+            "delta": 0
+          }
+        ],
+        "visits": 580,
+        "images": 33,
+        "layouts": 20,
+        "journeys": 20,
+        "fullscreen": 20,
+        "network": 0
+      },
+      {
+        "engine": "webkit",
+        "delta": 0,
+        "browser": "26.5",
+        "contrast": 9.140628977782141,
+        "geometry": [],
+        "visits": 580,
+        "images": 33,
+        "layouts": 20,
+        "journeys": 20,
+        "fullscreen": 20,
+        "network": 0
+      },
+      {
+        "engine": "firefox",
+        "delta": 0,
+        "browser": "153.0",
+        "contrast": 9.140628977782141,
+        "geometry": [],
+        "visits": 580,
+        "images": 33,
+        "layouts": 20,
+        "journeys": 20,
+        "fullscreen": 0,
+        "network": 0
+      }
+    ],
+    "checks": 174,
+    "checks_by_suite": {
+      "ink": 26,
+      "zoom": 91,
+      "interaction": 14,
+      "input": 4,
+      "presentation": 39
+    },
+    "warnings": [
+      "THREE legacy lighting deprecation",
+      "Firefox intentional windowed fallback and scroll-linked positioning"
+    ],
+    "limitations": [
+      "Headless browser fullscreen and simulated touch are not physical device tests.",
+      "Desktop geometry is not pixel or scientific equivalence."
+    ],
+    "geometry_basis": "21 retained reference boxes, 2 revised cross-slide positions. Delta in CSS px, 26 common boxes across all slides per configuration.",
+    "cross_slide": {
+      "compared_with_J": {
+        "coordinates": 180960,
+        "different": 0,
+        "visits": 1740,
+        "rectangles_per_slide": 26
+      }
+    },
+    "arrow": {
+      "fill": "rgb(255, 38, 0)",
+      "length_px": 688,
+      "mask_iou": 0.9827453142227123,
+      "method": "Chrome sRGB, reference-fitted subpixel endpoints; not pixel identity.",
+      "identical_screenshot_to_J": true
+    },
+    "laser": {
+      "lifetime_ms": 2500,
+      "bright_ms": 400,
+      "profile": "Each sample ages independently; releasing stops input. No fixed pixel cutoff.",
+      "sampling": "Actual frame times in ms and cross-section alpha sums. No physical luminance measurement.",
+      "runs": [
+        {
+          "folder": "endpoints-ink-main-chromium",
+          "width": 1440,
+          "drag": 840,
+          "span": 750,
+          "visible": 750,
+          "maxGap": 0,
+          "join_spikes": 0,
+          "turn": {
+            "before": 7.29,
+            "old": 6.91,
+            "fresh": 29,
+            "off": 0
+          },
+          "cap_tests": [
+            {
+              "type": "held",
+              "body": [
+                19.573,
+                19.573
+              ],
+              "halo": [
+                12.286,
+                12.286
+              ]
+            },
+            {
+              "type": "short",
+              "body": [
+                14.369,
+                14.369
+              ],
+              "halo": [
+                6.208,
+                6.208
+              ]
+            },
+            {
+              "type": "line",
+              "body": [
+                13.357,
+                19.545
+              ],
+              "halo": [
+                5.239,
+                12.059
+              ]
+            },
+            {
+              "type": "ellipse",
+              "body": [
+                16.239,
+                20.02
+              ],
+              "halo": [
+                7.722,
+                12.514
+              ]
+            }
+          ],
+          "older_gone_newer_visible_ms": 2445,
+          "both_gone_ms": 3130,
+          "samples": [
+            {
+              "input": "released",
+              "ms": [
+                84,
+                334,
+                1200,
+                2100,
+                2750
+              ],
+              "energy": [
+                10.56,
+                10.56,
+                7.76,
+                0.95,
+                0
+              ]
+            },
+            {
+              "input": "held",
+              "ms": [
+                83,
+                333,
+                1200,
+                2100,
+                2750
+              ],
+              "energy": [
+                10.56,
+                10.56,
+                7.82,
+                1.14,
+                0
+              ]
+            },
+            {
+              "input": "touch",
+              "ms": [
+                83,
+                333,
+                1200,
+                2100,
+                2750
+              ],
+              "energy": [
+                8.51,
+                8.51,
+                6.13,
+                0.63,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "folder": "endpoints-ink-full-chromium",
+          "width": 1440,
+          "drag": 840,
+          "span": 750,
+          "visible": 750,
+          "maxGap": 0,
+          "join_spikes": 0,
+          "turn": {
+            "before": 7.29,
+            "old": 6.91,
+            "fresh": 29,
+            "off": 0
+          },
+          "cap_tests": [
+            {
+              "type": "held",
+              "body": [
+                19.592,
+                19.592
+              ],
+              "halo": [
+                12.322,
+                12.322
+              ]
+            },
+            {
+              "type": "short",
+              "body": [
+                14.4,
+                14.4
+              ],
+              "halo": [
+                6.231,
+                6.231
+              ]
+            },
+            {
+              "type": "line",
+              "body": [
+                14.996,
+                19.914
+              ],
+              "halo": [
+                6.604,
+                12.51
+              ]
+            },
+            {
+              "type": "ellipse",
+              "body": [
+                17.333,
+                19.98
+              ],
+              "halo": [
+                8.847,
+                12.494
+              ]
+            }
+          ],
+          "older_gone_newer_visible_ms": 2429,
+          "both_gone_ms": 2979,
+          "samples": [
+            {
+              "input": "released",
+              "ms": [
+                83,
+                332,
+                1217,
+                2116,
+                2750
+              ],
+              "energy": [
+                10.56,
+                10.56,
+                7.76,
+                0.93,
+                0
+              ]
+            },
+            {
+              "input": "held",
+              "ms": [
+                83,
+                333,
+                1200,
+                2100,
+                2750
+              ],
+              "energy": [
+                10.56,
+                10.56,
+                7.81,
+                1.11,
+                0
+              ]
+            },
+            {
+              "input": "touch",
+              "ms": [
+                84,
+                334,
+                1201,
+                2100,
+                2750
+              ],
+              "energy": [
+                8.51,
+                8.51,
+                6.26,
+                0.74,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "folder": "endpoints-ink-main-webkit",
+          "width": 1440,
+          "drag": 840,
+          "span": 750,
+          "visible": 750,
+          "maxGap": 0,
+          "join_spikes": 0,
+          "turn": {
+            "before": 7.45,
+            "old": 7.25,
+            "fresh": 29,
+            "off": 0
+          },
+          "cap_tests": [
+            {
+              "type": "held",
+              "body": [
+                20.337,
+                20.337
+              ],
+              "halo": [
+                13.035,
+                13.035
+              ]
+            },
+            {
+              "type": "short",
+              "body": [
+                15.561,
+                15.561
+              ],
+              "halo": [
+                7.09,
+                7.09
+              ]
+            },
+            {
+              "type": "line",
+              "body": [
+                16.18,
+                19.882
+              ],
+              "halo": [
+                8.118,
+                12.58
+              ]
+            },
+            {
+              "type": "ellipse",
+              "body": [
+                19.918,
+                20.071
+              ],
+              "halo": [
+                12.384,
+                12.498
+              ]
+            }
+          ],
+          "older_gone_newer_visible_ms": 2446,
+          "both_gone_ms": 2908,
+          "samples": [
+            {
+              "input": "released",
+              "ms": [
+                89,
+                342,
+                1213,
+                2101,
+                2750
+              ],
+              "energy": [
+                10.55,
+                10.55,
+                7.73,
+                1.06,
+                0
+              ]
+            },
+            {
+              "input": "held",
+              "ms": [
+                89,
+                335,
+                1211,
+                2108,
+                2766
+              ],
+              "energy": [
+                10.55,
+                10.55,
+                7.76,
+                1.01,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "folder": "endpoints-ink-full-webkit",
+          "width": 1440,
+          "drag": 840,
+          "span": 750,
+          "visible": 750,
+          "maxGap": 0,
+          "join_spikes": 0,
+          "turn": {
+            "before": 7.4,
+            "old": 7.14,
+            "fresh": 29,
+            "off": 0
+          },
+          "cap_tests": [
+            {
+              "type": "held",
+              "body": [
+                20.322,
+                20.322
+              ],
+              "halo": [
+                13.027,
+                13.027
+              ]
+            },
+            {
+              "type": "short",
+              "body": [
+                15.608,
+                15.608
+              ],
+              "halo": [
+                7.122,
+                7.122
+              ]
+            },
+            {
+              "type": "line",
+              "body": [
+                16.039,
+                19.859
+              ],
+              "halo": [
+                7.859,
+                12.525
+              ]
+            },
+            {
+              "type": "ellipse",
+              "body": [
+                19.918,
+                20.075
+              ],
+              "halo": [
+                12.384,
+                12.498
+              ]
+            }
+          ],
+          "older_gone_newer_visible_ms": 2451,
+          "both_gone_ms": 2903,
+          "samples": [
+            {
+              "input": "released",
+              "ms": [
+                85,
+                339,
+                1202,
+                2100,
+                2752
+              ],
+              "energy": [
+                10.55,
+                10.55,
+                7.73,
+                0.93,
+                0
+              ]
+            },
+            {
+              "input": "held",
+              "ms": [
+                86,
+                333,
+                1217,
+                2107,
+                2753
+              ],
+              "energy": [
+                10.55,
+                10.55,
+                7.67,
+                0.89,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "folder": "endpoints-ink-main-firefox",
+          "width": 1366,
+          "drag": 840,
+          "span": 750,
+          "visible": 750,
+          "maxGap": 0,
+          "join_spikes": 0,
+          "turn": {
+            "before": 7.22,
+            "old": 7.06,
+            "fresh": 29,
+            "off": 0
+          },
+          "cap_tests": [
+            {
+              "type": "held",
+              "body": [
+                19.894,
+                19.89
+              ],
+              "halo": [
+                11.961,
+                11.949
+              ]
+            },
+            {
+              "type": "short",
+              "body": [
+                15.439,
+                15.439
+              ],
+              "halo": [
+                6.271,
+                6.271
+              ]
+            },
+            {
+              "type": "line",
+              "body": [
+                13.835,
+                19.694
+              ],
+              "halo": [
+                5.153,
+                11.722
+              ]
+            },
+            {
+              "type": "ellipse",
+              "body": [
+                18.847,
+                19.424
+              ],
+              "halo": [
+                10.533,
+                11.643
+              ]
+            }
+          ],
+          "older_gone_newer_visible_ms": 2434,
+          "both_gone_ms": 3044,
+          "samples": [
+            {
+              "input": "released",
+              "ms": [
+                83,
+                336,
+                1201,
+                2104,
+                2751
+              ],
+              "energy": [
+                10.38,
+                10.38,
+                7.48,
+                0.71,
+                0
+              ]
+            },
+            {
+              "input": "held",
+              "ms": [
+                87,
+                334,
+                1201,
+                2102,
+                2751
+              ],
+              "energy": [
+                10.38,
+                10.38,
+                7.45,
+                0.7,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "folder": "endpoints-ink-full-firefox",
+          "width": 1366,
+          "drag": 840,
+          "span": 750,
+          "visible": 750,
+          "maxGap": 0,
+          "join_spikes": 0,
+          "turn": {
+            "before": 7.28,
+            "old": 7.15,
+            "fresh": 29,
+            "off": 0
+          },
+          "cap_tests": [
+            {
+              "type": "held",
+              "body": [
+                19.839,
+                19.835
+              ],
+              "halo": [
+                11.835,
+                11.812
+              ]
+            },
+            {
+              "type": "short",
+              "body": [
+                14.486,
+                14.471
+              ],
+              "halo": [
+                5.624,
+                5.6
+              ]
+            },
+            {
+              "type": "line",
+              "body": [
+                15.306,
+                19.694
+              ],
+              "halo": [
+                6.329,
+                11.718
+              ]
+            },
+            {
+              "type": "ellipse",
+              "body": [
+                18.741,
+                19.478
+              ],
+              "halo": [
+                10.451,
+                11.725
+              ]
+            }
+          ],
+          "older_gone_newer_visible_ms": 2679,
+          "both_gone_ms": 2939,
+          "samples": [
+            {
+              "input": "released",
+              "ms": [
+                80,
+                331,
+                1205,
+                2106,
+                2751
+              ],
+              "energy": [
+                10.38,
+                10.38,
+                7.39,
+                0.7,
+                0
+              ]
+            },
+            {
+              "input": "held",
+              "ms": [
+                86,
+                334,
+                1206,
+                2105,
+                2751
+              ],
+              "energy": [
+                10.38,
+                10.38,
+                7.53,
+                0.88,
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "chrome_raf_ms": [
+        {
+          "theme": "light",
+          "scale": 1,
+          "frames": 192,
+          "median": 16.7,
+          "p95": 16.8,
+          "worst": 16.8
+        },
+        {
+          "theme": "dark",
+          "scale": 2,
+          "frames": 186,
+          "median": 16.7,
+          "p95": 16.8,
+          "worst": 16.8
+        }
+      ]
+    }
+  },
+  "pending": [
+    "K-specific image build, native platforms, real launchers and three backends",
+    "Independent review, system fullscreen, physical input, assistive technology and print",
+    "Final tree, publishing client and release authorization"
+  ]
+}

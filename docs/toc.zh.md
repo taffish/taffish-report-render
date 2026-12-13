@@ -1,6 +1,8 @@
 # 0.4.1 目录配置与阅读兼容性
 
-适用候选：`taffish-report-render 0.4.1-r1`。本页不表示该候选已发布。
+另见 [0.5.0 阅读、放映与分版交付](presentation.zh.md)。
+
+适用候选：`taffish-report-render 0.5.0-r1`。本页不表示该候选已发布。
 Flow 必须固定完整 renderer 身份并检查实际 `--version`；0.3.3 不理解这些新字段。
 
 ## 接口

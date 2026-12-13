@@ -1,0 +1,69 @@
+{
+  "package": "taffish-report-render",
+  "version": "0.5.0-r1",
+  "candidate": "G",
+  "date": "2026-12-13",
+  "published": false,
+  "release_status": "blocked_not_published",
+  "scope": "Unpublished local source; synthetic editorial presentation and classic regression",
+  "source_toml_sha256": "6bf4dbfb29bb9e0c89680e0da1ef86c7ae279265a8a0de05cf370bec69cf33e6",
+  "presentation_assets": {
+    "presentation.js": "775c19c5277eee0a9e3f784369aa707b5d11a0007608267ef22614c866516819",
+    "presentation.css": "b746941f0062a1eceb7f223b910e6f677ae92d0abc43364f67d53bfedb130116",
+    "presentation-editorial.css": "11fe9f2830143778f499e90b1801114f81221e1b7d5f87880d5065441fc8d6be"
+  },
+  "source": {
+    "unit": 75,
+    "smoke": true,
+    "lint_strict": "0 errors, 0 warnings",
+    "validate_spec": true,
+    "inspect_html_validated": [
+      "main",
+      "full"
+    ],
+    "taf_check": true,
+    "docs": true,
+    "target": [
+      ".gitkeep"
+    ]
+  },
+  "browser": {
+    "engine": "HeadlessChrome 159.0.8154.58",
+    "layout_driver_sha256": "bbf521168c4083fa869284e0db63ec6456ae8b5110cad80e42930d7625afd812",
+    "interaction_driver_sha256": "f301cd1e2dacc66cfdf5a6153e46acf023aa0f1ccf35fedb7de0793a6f42341c",
+    "layout_cases": 20,
+    "slide_visits": 580,
+    "network_requests": 0,
+    "errors": 0,
+    "rounded_rects_per_edition": 23,
+    "editorial": {
+      "main": {
+        "sha256": "1c64e9a707503ca337d81b2632fd9e8c26e347131ef922e0ac3eea181dab324a",
+        "files": 11,
+        "scripts": 12,
+        "geometry": 23,
+        "journeys": 10,
+        "groups": 6
+      },
+      "full": {
+        "sha256": "a1932b0b29ad2ae9da5612e9aa0cfe76b824934863f5be66184001763e965a01",
+        "files": 11,
+        "scripts": 12,
+        "geometry": 23,
+        "journeys": 10,
+        "groups": 6
+      }
+    },
+    "pointer_keyboard_assertions": 2484,
+    "classic_navigation_checks": 11,
+    "classic_input_editions": 2,
+    "fullscreen": "actual fullscreenElement on start, here and resume; separate unavailable, denied, existing and delayed cases",
+    "touch": "emulation"
+  },
+  "not_revalidated_for_G": [
+    "native images and three runtime backends",
+    "other browser engines",
+    "OS-level fullscreen and physical devices",
+    "full release matrix and independent human review"
+  ]
+}

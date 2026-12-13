@@ -1,5 +1,7 @@
 # Examples and Flow Integration
 
+See also [0.5.0 reading, presentation and editions](presentation.en.md).
+
 This document shows how to use `taffish-report-render` from the command line
 and from a TAFFISH flow.
 
@@ -204,15 +206,16 @@ title.en = "Genome locus browser"
 title.zh = "基因组位点浏览器"
 locus = "chrI:1-5000"
 
-[sections.components.reference]
-name = "SGD_R64_chrI_slice"
-fasta = "03_results/igv/chrI.fa"
-fai = "03_results/igv/chrI.fa.fai"
+reference_name = "SGD_R64_chrI_slice"
+reference_fasta = "03_results/igv/chrI.fa"
+reference_index = "03_results/igv/chrI.fa.fai"
+embed_reference = true
+embed_tracks = true
 
 [[sections.components.tracks]]
 name = "Genes"
 format = "bed"
-path = "03_results/igv/genes.bed"
+source = "03_results/igv/genes.bed"
 ```
 
 Small tracks can be embedded. Large tracks can be linked, but that choice must

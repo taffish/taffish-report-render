@@ -2423,10 +2423,25 @@ body.report-modal-open {
 .image-modal-panel {
   width: min(1320px, calc(100vw - 48px));
   height: min(920px, calc(100vh - 48px));
+  height: min(920px, calc(100dvh - 48px));
+}
+
+.image-modal-panel .modal-toolbar,
+.image-modal-panel .modal-actions {
+  flex: none;
+}
+
+/* A long figure identifier must not consume the space used to calculate Fit. */
+#image-modal-title {
+  line-height: 1.4;
+  max-height: 4.2em;
+  overflow-wrap: anywhere;
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 
 .image-modal-canvas {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-height: 0;
   display: grid;
   place-items: center;
@@ -2448,6 +2463,7 @@ body.report-modal-open {
 
 .image-modal-panel.is-zoomed .image-modal-canvas {
   place-items: start;
+  place-items: safe center;
 }
 
 .image-modal-panel.is-zoomed .image-modal-canvas img {
@@ -3567,6 +3583,34 @@ code {
     align-items: flex-start;
     flex-direction: column;
   }
+
+  .image-modal-panel {
+    height: 100dvh;
+  }
+}
+
+@media (max-width: 980px), (max-height: 480px) {
+  .image-modal-panel .modal-toolbar {
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  #image-modal-title {
+    font-size: 16px;
+    max-height: 2.8em;
+  }
+
+  .image-modal-panel .modal-actions {
+    gap: 4px;
+  }
+
+  .image-modal-panel .modal-actions button {
+    padding-inline: 8px;
+  }
+
+  .image-modal-canvas {
+    padding: 8px;
+  }
 }
 
 @media (max-width: 680px) {
@@ -3680,7 +3724,6 @@ code {
 
   .plot-card,
   .structured-note-item,
-  .table-wrap,
   .executive-card,
   .module-status-panel,
   .warning-card,
@@ -3690,6 +3733,97 @@ code {
   .glossary-card {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  /* Printed tables must paginate as tables, not as scrollable grid items.
+     Keep every embedded row, even after filtering or closing a screen preview. */
+  .table-card::details-content {
+    content-visibility: visible;
+  }
+
+  .table-card,
+  .table-card-body,
+  .table-inline-full-panel,
+  .table-wrap {
+    display: block;
+    overflow: visible;
+    scrollbar-gutter: auto;
+    max-height: none !important;
+    break-inside: auto;
+  }
+
+  .table-card > summary,
+  h3:has(+ .table-wrap) {
+    break-after: avoid-page;
+  }
+
+  .table-card-body {
+    padding: 2mm;
+  }
+
+  .table-toolbar,
+  .table-scroll-controls,
+  .table-usage-note,
+  .table-source-link,
+  .table-preview-actions:has(.table-full-toggle),
+  .table-summary-badge,
+  .table-card > summary::after,
+  .table-card > .trr-scope,
+  .table-sort-button::after,
+  .subreport-actions {
+    display: none;
+  }
+
+  .table-wrap table {
+    width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+    font-size: 9pt;
+    line-height: 1.35;
+  }
+
+  /* The renderer's eight-column file inventory includes 64-digit digests.
+     Reserve wider columns for paths and hashes instead of shrinking the font. */
+  #provenance > .table-wrap th:nth-child(1),
+  #provenance > .table-wrap th:nth-child(2) { width: 7%; }
+  #provenance > .table-wrap th:nth-child(3) { width: 17%; }
+  #provenance > .table-wrap th:nth-child(4) { width: 11%; }
+  #provenance > .table-wrap th:nth-child(5) { width: 11%; }
+  #provenance > .table-wrap th:nth-child(6) { width: 13%; }
+  #provenance > .table-wrap th:nth-child(7) { width: 24%; }
+
+  .table-wrap thead {
+    display: table-header-group;
+    break-inside: avoid;
+  }
+
+  .table-wrap tr {
+    break-inside: avoid;
+  }
+
+  .table-preview-card tr[data-table-row] {
+    display: table-row !important;
+  }
+
+  .table-wrap :is(th, td),
+  .table-wrap .table-sort-button {
+    position: static;
+    min-width: 0;
+    max-width: none;
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+  }
+
+  .table-wrap :is(th, td) {
+    padding: 1.4mm 1mm;
+    border: 1px solid var(--line);
+  }
+
+  .table-wrap .table-sort-button {
+    /* Native button boxes can disappear from repeated header fragments. */
+    display: contents;
   }
 
   .structured-note,
@@ -3716,12 +3850,14 @@ code {
     row-gap: 5mm;
   }
 
-  .plot-card-media.plot-media-note-compact,
-  .plot-card-media.plot-media-note-compact.plot-media-image-right {
-    grid-template-areas:
-      "head"
-      "image"
-      "copy";
+  /* Compact cards already have heading, image and notes in print order.
+     Paginate in normal flow: a fragmented grid can overlap its caption. */
+  .plot-card-media.plot-media-note-compact {
+    display: block;
+  }
+
+  .plot-card-media.plot-media-note-compact > * + * {
+    margin-top: 5mm;
   }
 
   .plot-media-note-compact .plot-media-image {
@@ -3756,6 +3892,12 @@ code {
   .plot-card-media .plot-media-head {
     break-after: avoid-page;
     page-break-after: avoid;
+  }
+
+  /* A percentage-height grid item can paint past its last printed fragment
+     and overlap the following card. Let notes size the row across pages. */
+  .plot-card-media.plot-media-note-compact .plot-media-copy {
+    height: auto;
   }
 
   .plot-media-note-compact .plot-media-copy .structured-note {

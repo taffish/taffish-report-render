@@ -1,0 +1,143 @@
+{
+  "package": "taffish-report-render",
+  "version": "0.5.0-r1",
+  "candidate": "H",
+  "date": "2026-12-13",
+  "published": false,
+  "release_status": "blocked_not_published",
+  "scope": "Seven presentation interactions; unpublished source and synthetic files only",
+  "parent_git_head": "a5e485ba79932c79420b53f79dae106231fec773",
+  "source_toml_sha256": "6bf4dbfb29bb9e0c89680e0da1ef86c7ae279265a8a0de05cf370bec69cf33e6",
+  "assets_and_tests_sha256": {
+    "python/taffish_report_render/assets/presentation-editorial.css": "487d4ec350cfb794b951d92525c0b832ffecbc22439741e2355b17142fef2735",
+    "python/taffish_report_render/assets/presentation.css": "4818dca770ea83d0dbfeaa5f09bbbb5c8f41b79270f15f432eb74cca8f8a7b81",
+    "python/taffish_report_render/assets/presentation.js": "0794e54cd916d2efcc91e90c211fa3dde5661e8b793f5e73b1095fd02faf8cf5",
+    "docs/interface.cwl": "da0e09a53be9bb9caad0e3e8cb287381d7d9624e31216161e1ffd04d66861f37",
+    "docker/Dockerfile": "a65b50ae5e98728667638d1228779439c333f4d0a9922644142941a5dc6876d8",
+    ".github/workflows/build-image.yml": "c1f2fa9d87561bb49447ce346dcb2d4d246fa0b1196d02eca10df6afbe5f12ca",
+    "taffish.toml": "b5ea60b04c3e6c79344d31905b0913b99bd4ab8f28d8def90ae095a9cb8f697a",
+    "tests/browser-editorial.cjs": "417049a38281c045a2369712467e1ae26d2890bdd9684647bd53d241abe04ffa",
+    "tests/browser-ink.cjs": "c346e2b45a3d6d23a47e7d95e68616eb92400d7fdc7fd015e52f7736335b2ee9",
+    "tests/browser-input.cjs": "8d41c55de00c86f139a8e61abd26cf60e2412d649ce7ad2ba6fcea86756cf94d",
+    "tests/browser-interaction.cjs": "38bd74dcefdbeea7dc14be28ce90f27732b8f3f749beae72ac752ba806e95755",
+    "tests/browser-presentation.cjs": "28adb780d1408476501575fb334908a0a9fd7b050056d8a118815ed33318682c",
+    "tests/browser-zoom.cjs": "d49370c8c2d34433bc1dea28709f77f6c842f4ce6e3506c9053354fdafe9a595"
+  },
+  "source": {
+    "unit": 75,
+    "interface_tests": 4,
+    "interface_revision": 3,
+    "smoke": true,
+    "validate_spec": true,
+    "lint_strict": "0 errors, 0 warnings",
+    "migration": "Deep equality JSON to TOML to JSON, including array order. Not byte-identical: object key order.",
+    "taf_check": true,
+    "app_docs": true,
+    "target": [
+      ".gitkeep"
+    ]
+  },
+  "editorial": {
+    "main": {
+      "sha256": "947cee39f26b50f9e80b9b483e443f78b39afa44f37d54125aaccb2e5054b7cd",
+      "bytes": 738516,
+      "validated": "ok",
+      "integrity": "verified",
+      "index_entries": 19,
+      "all_files_ok": true,
+      "data_images": 20,
+      "embedded_subreports": 0
+    },
+    "full": {
+      "sha256": "ced336a5d97ac26cf4fd0088445d764adbf0aeeb34388a9460c9a7c6a87babf2",
+      "bytes": 1191753,
+      "validated": "ok",
+      "integrity": "verified",
+      "index_entries": 20,
+      "all_files_ok": true,
+      "data_images": 20,
+      "embedded_subreports": 1
+    }
+  },
+  "browser": {
+    "result": "PASS",
+    "offline": true,
+    "layout": [
+      {
+        "engine": "chromium",
+        "browser": "159.0.8154.58",
+        "layouts": 20,
+        "visits": 580,
+        "journeys": 20,
+        "fullscreen": 20,
+        "geometry": [
+          {
+            "key": "main-zh-1440x900",
+            "count": 23,
+            "delta": 0
+          },
+          {
+            "key": "full-zh-1440x900",
+            "count": 23,
+            "delta": 0
+          }
+        ],
+        "contrast": 9.140628977782141,
+        "network": 0,
+        "images": 33
+      },
+      {
+        "engine": "webkit",
+        "browser": "26.5",
+        "layouts": 20,
+        "visits": 580,
+        "journeys": 20,
+        "fullscreen": 20,
+        "geometry": [],
+        "contrast": 9.140628977782141,
+        "network": 0,
+        "images": 33
+      },
+      {
+        "engine": "firefox",
+        "browser": "153.0",
+        "layouts": 20,
+        "visits": 580,
+        "journeys": 20,
+        "fullscreen": 0,
+        "geometry": [],
+        "contrast": 9.140628977782141,
+        "network": 0,
+        "images": 33
+      }
+    ],
+    "checks": 168,
+    "checks_by_suite": {
+      "ink": 20,
+      "zoom": 91,
+      "interaction": 14,
+      "input": 4,
+      "presentation": 39
+    },
+    "focus": {
+      "assertions": 2716,
+      "progress_steps": 204,
+      "resize_states": 39,
+      "header_sizes": 28,
+      "canvas_combinations": 132
+    },
+    "warnings": [
+      "THREE legacy lighting deprecation",
+      "Firefox intentional windowed fallback and scroll-linked positioning"
+    ],
+    "limitations": [
+      "Headless browser fullscreen and simulated touch are not physical device tests.",
+      "Desktop geometry is not pixel or scientific equivalence."
+    ]
+  },
+  "pending": [
+    "H-specific image build, native platforms, real launchers and three backends",
+    "Independent review, system fullscreen, physical input, assistive technology and print",
+    "Final tree, publishing client and release authorization"
+  ]
+}

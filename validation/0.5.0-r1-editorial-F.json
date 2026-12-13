@@ -1,0 +1,42 @@
+{
+  "package": "taffish-report-render",
+  "version": "0.5.0-r1",
+  "candidate": "F",
+  "date": "2026-12-13",
+  "release_status": "blocked_not_published",
+  "published": false,
+  "scope": "source and local visual regression only",
+  "example": "new --example editorial",
+  "source_toml_sha256": "6bf4dbfb29bb9e0c89680e0da1ef86c7ae279265a8a0de05cf370bec69cf33e6",
+  "interface_revision": 2,
+  "cli": {
+    "taf_check": true,
+    "unit": 75,
+    "smoke": true,
+    "lint": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "editions": [
+      "main",
+      "full"
+    ]
+  },
+  "browser": {
+    "engine": "Chrome 159.0.8154.58",
+    "driver": "tests/browser-editorial.cjs",
+    "driver_sha256": "57a98d18d41488406fa3069c71e5ea40df69ea5fe99b5ff8ab018573398db5c6",
+    "cases": 20,
+    "slide_visits": 580,
+    "network_requests": 0,
+    "errors": 0,
+    "geometry": "1440x900 zh: 23 rounded CSS boxes matched per edition, not a pixel diff"
+  },
+  "not_revalidated_for_F": [
+    "native images",
+    "three runtime backends",
+    "other browser engines",
+    "full release matrix",
+    "independent human review"
+  ]
+}

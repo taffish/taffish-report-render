@@ -44,6 +44,13 @@ section-nav sidebar-external hero section report-footer">
 
 
 class ImageMimeContractTests(unittest.TestCase):
+    def test_structure_is_not_a_palm_database_or_a_plot(self) -> None:
+        from taffish_report_render.cli import IMAGE_MIME_TYPES
+        with patch("taffish_report_render.cli.mimetypes.guess_type", side_effect=AssertionError):
+            for suffix in (".pdb", ".PDB"):
+                self.assertEqual(mime_type_for_path(Path("model" + suffix)), "chemical/x-pdb")
+        self.assertNotIn(".pdb", IMAGE_MIME_TYPES)
+
     def test_core_image_types_do_not_depend_on_host_mime_database(self) -> None:
         with patch("taffish_report_render.cli.mimetypes.guess_type", return_value=(None, None)):
             for suffix, expected in CORE_IMAGE_MIMES.items():

@@ -1,5 +1,7 @@
 # 固定组件注册表
 
+另见 [0.5.0 阅读、放映与分版交付](presentation.zh.md)。
+
 本文件说明当前 `taffish-report-render` 支持的稳定组件。组件是报告 DSL 的边界：
 flow 作者只能用这些固定元素组织报告，不能临场手写 raw HTML 来绕过统一风格。
 
@@ -330,6 +332,8 @@ color = "#0f766e"
 - 如果只声明一个模式，报告不显示切换按钮，只显示当前模式和可审计配置；
 - 即使浏览器 JS 尚未执行，组件初始 HTML 也必须显示 genome/locus/reference/tracks 和
   JSON 配置审阅面板，不能只显示“正在加载”空白框；
+- 完整内嵌的视图可离线启动；依赖外部资源或按名称查找参考时，需由读者主动加载。
+  内嵌文件可在链接模式取回，未打包文件仍需原路径或外部服务。
 - `viewer_mode = "embedded"` 会尝试启动 IGV；如果真实 runtime 不存在或浏览器阻止执行，
   renderer 会在同一卡片中显示 genome/locus/reference/tracks 和完整
   JSON 配置的 fallback 面板，不能留空白；

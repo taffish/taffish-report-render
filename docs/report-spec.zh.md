@@ -1,5 +1,9 @@
 # Report Spec 结构
 
+另见 [0.5.0 阅读、放映与分版交付](presentation.zh.md)。
+
+schema 0.2 的 `theme.palette` 默认 `taffish`，也可选 `teal`、`custom`。版式、明暗模式和颜色独立；[配置示例和约束](presentation.zh.md#配色和切换)。
+
 0.4.1 默认延续随读目录，同时支持层级与隐藏：参见 [目录配置与兼容性](toc.zh.md)。报告根 `[toc] interaction = "manual"` 可显式恢复 0.4.0 手动体验；节点字段不再决定交互模式。
 
 `taffish-report-render` 的输入是一个结构化 spec，通常写成 `report.toml`。

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 460" width="1440" height="460">
+<title>步行、遮阴与体感温度</title>
+<g font-family="Arial, PingFang SC, sans-serif">
+<rect fill="#f0f6f6" x="20" y="20" width="446" height="315" rx="11"/>
+<rect fill="#eef5fb" x="497" y="20" width="446" height="315" rx="11"/>
+<rect fill="#f5f1f8" x="974" y="20" width="446" height="315" rx="11"/>
+<text x="53" y="78" fill="#193944" font-size="32" font-weight="700" text-anchor="start">怎样对齐三条路线</text>
+<path d="M73 179H413" stroke="#10796e" stroke-width="5"/>
+<circle cx="73" cy="179" r="10" fill="#fff" stroke="#10796e" stroke-width="5"/><circle cx="141" cy="179" r="10" fill="#fff" stroke="#10796e" stroke-width="5"/><circle cx="209" cy="179" r="10" fill="#fff" stroke="#10796e" stroke-width="5"/><circle cx="277" cy="179" r="10" fill="#fff" stroke="#10796e" stroke-width="5"/><circle cx="345" cy="179" r="10" fill="#fff" stroke="#10796e" stroke-width="5"/><circle cx="413" cy="179" r="10" fill="#fff" stroke="#10796e" stroke-width="5"/>
+<text x="243" y="145" fill="#10796e" font-size="34" font-weight="700" text-anchor="middle">1 km</text>
+<text x="243" y="254" fill="#1a4148" font-size="27" font-weight="500" text-anchor="middle">等长分为五段</text>
+<text x="243" y="295" fill="#4d646f" font-size="21" font-weight="400" text-anchor="middle">每一段都是 200 米</text>
+<text x="530" y="78" fill="#193944" font-size="32" font-weight="700" text-anchor="start">何时经过这里</text>
+<text x="535" y="147" fill="#2262a1" font-size="29" font-weight="700" text-anchor="start">08:00</text><text x="670" y="147" fill="#193944" font-size="26" font-weight="500" text-anchor="start">早间出发</text>
+<text x="535" y="201" fill="#8b549d" font-size="29" font-weight="700" text-anchor="start">12:00</text><text x="670" y="201" fill="#193944" font-size="26" font-weight="500" text-anchor="start">正午比较</text>
+<text x="535" y="255" fill="#11776c" font-size="29" font-weight="700" text-anchor="start">16:00</text><text x="670" y="255" fill="#193944" font-size="26" font-weight="500" text-anchor="start">午后复核</text>
+<text x="720" y="301" fill="#4d646f" font-size="21" font-weight="400" text-anchor="middle">同一路段对照三个时点</text>
+<text x="1007" y="78" fill="#193944" font-size="32" font-weight="700" text-anchor="start">沿途有多少阴影</text>
+<circle cx="1064" cy="177" r="53" fill="white" stroke="#d6e4e3" stroke-width="11"/>
+<path d="M1064 124a53 53 0 1 1 -50.4 36.6" fill="none" stroke="#087c71" stroke-width="11"/>
+<text x="1064" y="186" fill="#087c71" font-size="26" font-weight="700" text-anchor="middle">80%</text>
+<text x="1150" y="166" fill="#193944" font-size="26" font-weight="700" text-anchor="start">林下路线 A</text>
+<text x="1150" y="211" fill="#193944" font-size="24" font-weight="500" text-anchor="start">正午 800 米</text>
+<text x="1197" y="295" fill="#4d646f" font-size="21" font-weight="400" text-anchor="middle">遮阴率按距离计算</text>
+<path stroke="#c8d7d9" stroke-width="2" d="M30 368H1410"/>
+<text x="720" y="424" fill="#007568" font-size="33" font-weight="700" text-anchor="middle">主要问题：正午的哪一段路最缺少遮阴？</text>
+</g></svg>

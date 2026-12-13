@@ -1,0 +1,132 @@
+/* Frozen TAFFISH homepage colors, not a link to the current site. These
+ * screen-only roles are independent of the reading/presentation layout.
+ * The opt-in teal palette keeps the previous stylesheets' original colors. */
+@media screen {
+  :root:is([data-palette=taffish],[data-palette=custom]) {
+    --trr-background:#f8f6f0; --trr-surface:#fff;
+    --trr-primary:#0b4fb3; --trr-accent:#a66f4c;
+    --ink:#182332; --muted:#5e6876; --line:#d9dfeb; --soft:#f3f7f8;
+    --trr-selected:#e1ebfb; --trr-on-primary:#fff; --trr-secondary:#277a78;
+    --trr-copper-ink:#7e5135; --trr-past:#8baadc;
+    --shadow:0 18px 44px rgb(20 32 48 / .10);
+    --paper:var(--trr-surface); --deep:var(--ink);
+    --teal:var(--trr-primary); --blue:var(--trr-primary);
+  }
+  :root:is([data-palette=taffish],[data-palette=custom])[data-theme=dark] {
+    --trr-background:#0d111a; --trr-surface:#141a25;
+    --trr-primary:#96bfff; --trr-accent:#d49e77;
+    --ink:#edf2ff; --muted:#aabbd3; --line:#37475e; --soft:#192231;
+    --trr-selected:#293c59; --trr-on-primary:#0d1b31; --trr-secondary:#a3c4ff;
+    --trr-copper-ink:#f0bd97; --trr-past:#5c7ead;
+    --danger:#ff9a9d; --shadow:none;
+  }
+  @supports (color:color-mix(in srgb,red,blue)) {
+    :root[data-palette=custom][data-theme] {
+      --trr-selected:color-mix(in srgb,var(--trr-primary) 15%,var(--paper));
+      --trr-past:color-mix(in srgb,var(--trr-primary) 50%,var(--paper));
+      --soft:color-mix(in srgb,var(--trr-primary) 6%,var(--paper));
+    }
+  }
+
+  /* Reading surfaces. Keep status indicators, source images, categorical
+   * legends, model canvases and residue/track colors outside these rules. */
+  :root[data-palette]:not([data-palette=teal]) body { background:var(--trr-background); }
+  :root[data-palette]:not([data-palette=teal]) :is(.report-sidebar,.trr-reader-shelf) {
+    background:var(--soft); --shelf-bg:var(--soft);
+  }
+  :root[data-palette]:not([data-palette=teal]) :is(.hero,.language-switch,.toc-controls button,
+    .status-card,.module-status-panel,.glossary-card,.table-card,.table-card-body,.taffish-table td,
+    .table-search-label input,.subreport-source-link,.interactive-plot-side,.trr-roadmap) {
+    background:var(--paper); color:var(--ink);
+  }
+  :root[data-palette]:not([data-palette=teal]) .hero { border-top-color:var(--trr-accent); }
+  :root[data-palette]:not([data-palette=teal]) .hero .meta-item {background:transparent}
+  :root[data-palette]:not([data-palette=teal]) :is(.status-dot,.status-pill,.structure-model-color,
+    .structure-control-swatch,.structured-note-kind-observation,.structured-note-kind-result,
+    .structured-note-kind-meaning) {--teal:#087f74}
+  :root[data-palette]:not([data-palette=teal]) :is(.tree-svg-wrap,.alignment-scroll,.genome-browser-stage) {
+    --ink:#13252d; --muted:#63757d; --deep:#0a2d36; --teal:#087f74;
+  }
+  :root[data-palette]:not([data-palette=teal])[data-theme=dark] :is(.status-dot,.status-pill,
+    .structured-note-kind-observation,.structured-note-kind-result,.structured-note-kind-meaning) {
+    --teal:#88d9c5;
+  }
+  :root[data-palette]:not([data-palette=teal])[data-theme=dark] :is(.status-pill,.warning-warn .warning-label) {
+    color:var(--trr-on-primary);
+  }
+  :root[data-palette]:not([data-palette=teal]) .report-main > .section[data-section-depth="2"] {
+    border-color:var(--trr-accent);
+  }
+  :root[data-palette]:not([data-palette=teal]) :is(.executive-card,.workflow-step,.workflow-status,
+    .table-card > summary,.component-intro,.plot-note-top,.table-toolbar,.table-preview-actions,
+    .file-category,.insight-card,.method-card,.taffish-table th,.interactive-plot-controls,
+    .subreport-card,.card,.plot-card,.file-card,.table-preview-card,.table-scroll-controls,
+    .code-file-card,.modal-toolbar,.image-modal-canvas,.modal-tool-button,.report-modal-panel) {
+    background:var(--soft); color:var(--ink);
+  }
+  :root[data-palette]:not([data-palette=teal]) .executive-card {border-color:var(--line)}
+  :root[data-palette]:not([data-palette=teal]) :is(.section-nav a,.nav-group summary,.sidebar-external a) {
+    color:var(--muted);
+  }
+  :root[data-palette]:not([data-palette=teal]) :is(.section-nav a:hover,.nav-group summary:hover,
+    .section-nav a.active,.section-nav a[aria-current],.trr-reader-shelf button[aria-pressed=true],
+    .language-switch button[aria-pressed=true],.trr-tools button[data-trr-mode][aria-pressed=true],
+    .table-summary-badge,.table-source-link,.subreport-open-link:not([aria-disabled=true]):not(.disabled),
+    .subreport-source-link.primary,.plot-links a,.plot-zoom-link,.copy-code-button,
+    .genome-mode-button.is-active,.table-full-toggle[aria-expanded=true],.taffish-table td.cell-copied) {
+    color:var(--ink); background:var(--trr-selected); border-color:var(--line);
+  }
+  :root[data-palette]:not([data-palette=teal]) .section-nav a.active { border-color:var(--trr-primary); }
+  :root[data-palette]:not([data-palette=teal]) :is(.section-nav a.active,.table-card summary):hover {
+    color:var(--trr-primary);
+  }
+  :root[data-palette]:not([data-palette=teal]) :is(.insight-card small,.warning-card small) {
+    color:var(--trr-copper-ink);
+  }
+
+  /* Common deck controls and editorial projection. */
+  :root[data-palette]:not([data-palette=teal]) :is(.trr-launch,.trr-quick,.trr-show) {
+    --surface:var(--trr-background); --frame:var(--line); --caption:var(--muted);
+    --control:var(--ink); --edge:var(--line); --mast:var(--ink); --action:var(--trr-primary);
+    --ring:var(--trr-primary); --button-fill:var(--trr-primary); --sub:var(--muted);
+    --step:var(--muted); --active:var(--ink); --selected:var(--trr-selected);
+    --future:var(--line); --past:var(--trr-past); --present:var(--trr-primary);
+    --accent1:var(--trr-primary); --accent2:var(--trr-secondary); --accent3:var(--trr-copper-ink);
+  }
+  :root[data-palette]:not([data-palette=teal]) .trr-show {background:var(--trr-background)}
+  :root[data-palette]:not([data-palette=teal]) .trr-show .trr-page[data-kind] h2 {color:var(--ink)}
+  :root[data-palette]:not([data-palette=teal]) .trr-show .trr-signature {
+    color:var(--trr-copper-ink); filter:none;
+  }
+  :root[data-palette]:not([data-palette=teal]) .trr-show :is(.trr-signature,.trr-brand) + span {
+    border-color:var(--trr-accent);
+  }
+  :root[data-palette]:not([data-palette=teal]) .trr-show .trr-thumb i {background:var(--past)}
+  :root[data-palette]:not([data-palette=teal]) .trr-show :is(.trr-drawbar,.trr-palette,.trr-languages) button[aria-pressed=true] {
+    background:var(--selected); color:var(--ink);
+  }
+  :root[data-palette]:not([data-palette=teal]) :is(.trr-show,.trr-launch,.trr-quick) button.trr-primary,
+  :root[data-palette]:not([data-palette=teal]) .trr-reader-shelf button[data-trr-action=resume],
+  :root[data-palette]:not([data-palette=teal]) :is([data-trr-return],.modal-close) {
+    color:var(--trr-on-primary); background:var(--trr-primary); border-color:var(--trr-primary);
+  }
+}
+
+/* Scope transitions to a deliberate theme change. No layout interpolation,
+ * per-cell animations on long tables, or filters over images / ink. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  :root[data-theme-changing] :where(body,.report-main,.report-sidebar,.hero,.section,.report-footer,
+    .trr-roadmap,.trr-reader-shelf,.trr-launch,.trr-show,.trr-title,.trr-footer,.trr-picker,
+    .trr-body,.trr-figure,.trr-table,.trr-model,.trr-palette,.trr-languages,.trr-drawbar,.trr-strip,.trr-metrics,
+    .trr-caption,.trr-summary,.trr-folio,.trr-current,.trr-quick,.trr-view-options,
+    .section-nav a,.nav-group summary,.brand-link,.language-switch,.trr-chapter-links a,
+    .meta-item,.card,.plot-card,.table-card,.table-card summary,.structured-note-item,.component-intro,
+    .report-modal-panel,.file-card,.subreport-card,h1,h2,h3,.lead,.kicker,
+    .trr-show button,.trr-show select,.trr-show input,.report-sidebar button,.trr-tools button),
+  :root[data-theme-changing] .trr-segments button::before {
+    transition:background-color 200ms ease-out,color 200ms ease-out,border-color 200ms ease-out;
+  }
+  /* The inert reader may contain thousands of cards. Update it to the
+   * destination immediately while the visible slide and controls animate. */
+  :root[data-theme-changing][data-presenting=true] .report-shell :where(*) {transition:none}
+}

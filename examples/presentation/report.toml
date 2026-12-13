@@ -1,0 +1,128 @@
+schema_version = "0.2"
+template = "taffish-flow-report"
+languages = ["zh", "en"]
+language_default = "zh"
+
+[project]
+title.zh = "两组示例数据"
+title.en = "Two synthetic groups"
+
+[toc]
+interaction = "follow"
+
+[body]
+section_style = "hierarchical"
+reading_mode = "compact"
+
+[theme]
+preset = "academic"
+mode = "system"
+
+[assets]
+sharing = "document"
+
+[editions]
+build = ["main", "full"]
+
+[[project.research_map.groups]]
+id = "question"
+title.zh = "两组差别在哪里？"
+title.en = "How do the groups differ?"
+sections = ["comparison"]
+
+[[sections]]
+id = "comparison"
+title.zh = "1. 两组比较"
+title.en = "1. Group comparison"
+
+[[sections.components]]
+id = "scores"
+type = "plot_card"
+layout = "wide"
+title.zh = "1.1 平均值"
+title.en = "1.1 Means"
+image = "figures/means.svg"
+alt.zh = "两组平均值的柱形示意图"
+alt.en = "Bars showing the two example means"
+toc.visible = false
+citations = ["guide"]
+
+[[sections.components]]
+id = "spread"
+type = "plot_card"
+layout = "wide"
+title.zh = "1.2 组内分布"
+title.en = "1.2 Within-group distributions"
+image = "figures/spread.svg"
+alt.zh = "两组样本分布示意图"
+alt.en = "Distribution of observations in each group"
+toc.visible = false
+
+[[sections.components]]
+id = "check_link"
+type = "native_subreport"
+title.zh = "查阅详细记录"
+title.en = "Review the detailed records"
+path = "details/check.html"
+embed_policy = "always"
+detail_id = "check"
+detail_languages = ["zh"]
+editions = ["full"]
+toc.visible = false
+
+[[references]]
+id = "guide"
+text.zh = "示例说明，第 1 节（合成题录）"
+text.en = "Example notes, section 1 (synthetic citation)"
+
+[delivery]
+mode = "package_paths"
+
+[[delivery.sources]]
+component = "scores"
+role = "exact"
+package_id = "current"
+asset = "image"
+path = "figures/means.svg"
+
+[[delivery.sources]]
+component = "spread"
+role = "data"
+package_id = "current"
+path = "support/observations/paired_group_comparison_with_a_long_stable_identifier_for_narrow_screen_layout_checks/observations.tsv"
+
+[presentation]
+default_deck = "brief"
+
+[[presentation.slides]]
+id = "means"
+reader_section = "comparison"
+components = ["scores"]
+title.zh = "先看平均值"
+title.en = "Start with the means"
+summary.zh = "两根柱子分别表示两组的平均值。"
+summary.en = "Each bar represents one group mean."
+
+[[presentation.slides]]
+id = "compare"
+reader_section = "comparison"
+reader_component = "spread"
+components = ["scores", "spread"]
+layout = "pair"
+title.zh = "再看组内差异"
+title.en = "Check the variation"
+summary.zh = "结合分布阅读平均值。"
+summary.en = "Read each mean alongside its distribution."
+
+[[presentation.decks]]
+id = "brief"
+title.zh = "快速汇报"
+title.en = "Briefing"
+slides = ["means", "compare"]
+
+[[presentation.decks]]
+id = "review"
+title.zh = "讨论"
+title.en = "Discussion"
+slides = ["compare", "means"]
+entries = { scores = "means" }

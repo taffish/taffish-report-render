@@ -20,15 +20,65 @@ Package identity:
 
 - name: `taffish-report-render`
 - command: `taf-taffish-report-render`
-- TAFFISH version: `0.4.1-r1`
+- TAFFISH version: `0.5.0-r1`
 - kind: `tool`
-- image candidate: `ghcr.io/taffish/taffish-report-render:0.4.1-r1`
-- runtime identity: `taffish-report-render 0.4.1-r1`
+- image candidate: `ghcr.io/taffish/taffish-report-render:0.5.0-r1`
+- runtime identity: `taffish-report-render 0.5.0-r1`
 - native platforms: `linux/amd64`, `linux/arm64`
 
 This is an unpublished successor candidate. Publication and system installation
 remain maintainer-controlled; use the release validation receipt for readiness,
 not the version number alone.
+
+After publication and Index acceptance, use `taf update` and
+`taf install taffish-report-render 0.5.0-r1`. Check the example command with
+`taf-taffish-report-render --version`; if your alias selects another release,
+use `taf-taffish-report-render-v0.5.0-r1` instead. When citing a report, record
+the [renderer repository](https://github.com/taffish/taffish-report-render),
+package version, spec and source provenance separately from the analysis tools.
+
+## Read and present the same results
+
+[Author guide](docs/presentation.en.md) · [中文](docs/presentation.zh.md) · [Release notes](docs/releases/0.5.0-r1.md)
+
+To preview the complete design, build the [eight-chapter editorial example](examples/editorial/README.md).
+It contains a bilingual reading roadmap, 29 slides, shared figures, local
+tables, a full-only detail and navigation back to the original evidence.
+
+```sh
+taf-taffish-report-render new --example editorial --outdir riverside
+taf-taffish-report-render render --spec riverside/report.toml --root riverside --outdir delivery --validate
+```
+
+Open `delivery/main/report.html` and choose Start in the sidebar. Editorial
+requests fullscreen on launch and resume. If denied, the show stays in the
+window. Esc returns to the reader unless it first cancels an edit or closes a
+panel. Use the fullscreen button to continue windowed. W toggles the pen;
+Tab / Shift+Tab cycle shapes, including a pointed, tapering arrow. Click a
+line, arrow or rectangle (including its interior) to select it, then drag the mark or its handles. Delete removes
+the selection, Esc deselects and Z undoes an edit. Toggle Q
+and drag to trace a bright curve. Each segment fades over about 1.8 seconds,
+even if you keep holding. Release only stops drawing. Use the slider or type 100–500%
+and press Enter to zoom. Click the navigator to jump or drag its viewport to
+pan. In editorial mode the header and footer stay in
+place across slides. The evidence button is disabled on unlinked slides.
+Leave pen mode to use Tab. The progress rail takes one stop: use arrows to
+preview, Enter or Space to go, or Tab to leave without jumping. The smaller
+`new --example presentation --outdir demo` is a two-plot smoke example.
+With schema 0.2 one specification can project an illustrated reader and several
+slide sequences into the same offline file. Decks reference stable component
+IDs. Optional main/full editions exclude restricted details at build time.
+Only distribute the intended edition; do not package the private _audit folder.
+Legacy schema 0.1 does not opt in. There is no separate database or downloadable
+model package; result files, including structures, are local input assets.
+
+Schema 0.2 uses the offline TAFFISH light and dark colors by default.
+Keep layout (`theme.preset`) independent of color: use `theme.palette = "teal"`
+for the previous colors or [set custom colors](docs/presentation.en.md#color-and-motion).
+The reader and slides share `theme.mode` (light, dark or system). Short
+transitions respect reduced motion; figures and data legends retain their colors.
+The reader and show share language selection. Switching languages on the same
+slide and layout keeps zoom, pan within bounds, annotations and undo history.
 
 ## Container Backends
 
@@ -44,9 +94,10 @@ TAFFISH_CONTAINER_BACKEND=apptainer taf-taffish-report-render -- --version
 Docker and Podman require a working engine; Apptainer requires a compatible
 Linux host and a writable personal SIF cache or an administrator-prepared SIF.
 Image acquisition is a setup step; report rendering itself is offline. Linux
-amd64 native Docker/Podman/Apptainer and arm64 native Docker are this candidate's
-validation targets. Other low-risk backend/platform combinations must not be
-inferred to have been separately tested; consult the validation matrix.
+amd64 native Docker/Podman/Apptainer and arm64 native Docker/Podman were checked
+with offline probes and the generated launcher. See the candidate receipt for
+the exact build and remaining review gates. No database, model mount or service
+port is required. Supply report assets, including any PDB files, under your input root.
 
 On Linux, Docker's default container root can create root-owned output
 directories. Select the host UID/GID as a local runtime policy when outputs
@@ -73,9 +124,24 @@ from expanding dollar signs or substitutions when TAFFISH selects heredoc mode.
 No extra entrypoint script or service is introduced. The CLI uses file arguments,
 not stdin for report specs/assets.
 
+### Machine-readable help
+
+[docs/interface.cwl](docs/interface.cwl) is the bundled English `help-v1` description
+for this package. In a compatible reader, start with `#main` for packaged help,
+`#new` for an editable example or `#render` for an ordinary report, a set of
+editions or one selected edition. For a shell preview without execution use
+`taf-taffish-report-render --compile render --help`. To actually run native help
+use `taf-taffish-report-render -- render --help`.
+
+Examples referring to local resources require real files and the original asset
+tree. Only stdout is captured by these CWL entries. Keep the working directory
+and check the actual output files, sibling indexes, exit status and stderr.
+Use a fresh destination: an ordinary `render --force` can also replace indexes
+next to the HTML. Keep the batch `_audit` directory private.
+
 ### Paths containing spaces or shell punctuation
 
-TAFFISH 0.11.0 expands `*ARGV*` as shell text, so ordinary single-layer shell
+TAFFISH 0.11.0 and 0.12.0 expand `*ARGV*` as shell text, so ordinary single-layer shell
 quoting does not preserve wrapper argument boundaries. Keep one literal quoting
 layer in each affected argument (same workaround on all three backends):
 
@@ -309,8 +375,7 @@ collapse controls. `collapsed` controls initial/manual state; the active reading
 path takes precedence in follow mode. Focused navigation branches remain open
 until focus leaves, without stealing keyboard focus or moving the reading viewport.
 Existing 0.4.0 TOML remains valid, but the default interaction intentionally changes.
-This is a new unpublished candidate, not an
-instruction to replace installed renderers. See [English](docs/toc.en.md) /
+Version 0.5.0 retains the 0.4.1 navigation defaults. See [English](docs/toc.en.md) /
 [中文](docs/toc.zh.md) and [minimal example](examples/toc-minimal/report.toml).
 
 ## Output Contract
@@ -351,7 +416,7 @@ documentation, schemas, examples, and small required assets; local `testdata`
 payloads and generated `tests/*-out/` directories are ignored.
 
 The two orchestrators remain `tests/smoke.sh` and `tests/test-real-run.sh`.
-`toc_fixture.py`, `toc-offline-smoke.py`, `image-offline-smoke.py` and
+`presentation-offline-smoke.py`, `toc_fixture.py`, `toc-offline-smoke.py`, `image-offline-smoke.py` and
 `browser-toc.cjs`, `browser-follow.cjs` and `prepare-toc-browser.py` are focused
 fixtures/checkers, not alternative renderers.
 Smoke requires a fresh output directory; it does not delete an existing path.
@@ -362,12 +427,12 @@ Run from the app root, matching canonical Action `context: .` and
 `file: docker/Dockerfile`:
 
 ```sh
-docker build --platform linux/amd64 -f docker/Dockerfile -t taffish-report-render:0.4.1-r1-amd64 .
-docker build --platform linux/arm64 -f docker/Dockerfile -t taffish-report-render:0.4.1-r1-arm64 .
+docker build --platform linux/amd64 -f docker/Dockerfile -t taffish-report-render:0.5.0-r1-amd64 .
+docker build --platform linux/arm64 -f docker/Dockerfile -t taffish-report-render:0.5.0-r1-arm64 .
 docker run --rm --network none --read-only --tmpfs /tmp:rw,exec,nosuid,nodev \
-  taffish-report-render:0.4.1-r1-arm64 python3 /opt/taffish-report-render/tests/toc-offline-smoke.py
+  taffish-report-render:0.5.0-r1-arm64 python3 /opt/taffish-report-render/tests/toc-offline-smoke.py
 docker run --rm --network none --read-only --tmpfs /tmp:rw,exec,nosuid,nodev \
-  taffish-report-render:0.4.1-r1-arm64 python3 /opt/taffish-report-render/tests/image-offline-smoke.py
+  taffish-report-render:0.5.0-r1-arm64 python3 /opt/taffish-report-render/tests/image-offline-smoke.py
 ```
 
 Use the matching tag/platform on an amd64 host. A cross-architecture build can
@@ -398,10 +463,72 @@ TAFFISH_TEST_BROWSER=/path/to/chrome node tests/browser-toc.cjs \
   /path/to/new-toc-cases/manual/report.html /path/to/new-manual-receipt
 ```
 
+Extended synthetic example (two decks, 29 pages, nested details, tables,
+SVG crop and offline models); use fresh directories on every run:
+
+```sh
+export PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1
+python3 tests/browser/prepare-extended.py --outdir cases
+bin/report-render render --root cases/long --spec cases/long/report.toml --outdir long-report --validate
+bin/report-render render --root cases/demo --spec cases/demo/report.toml --outdir short-report --validate
+node tests/browser-reader.cjs short-report long-report reader-qa
+node tests/browser-presentation.cjs long-report/main/report.html deck-qa --long --extended-cases --matrix
+node tests/browser-models.cjs long-report/full/report.html model-qa --stress
+node tests/browser-input.cjs long-report/main/report.html input-main
+node tests/browser-input.cjs long-report/full/report.html input-full
+node tests/browser-editorial.cjs delivery editorial-layout
+node tests/browser-language.cjs delivery/main/report.html language-main
+node tests/browser-language.cjs delivery/full/report.html language-full
+bin/report-render render --root tests/browser --spec tests/browser/multi.toml --out multilingual/report.html --validate
+node tests/browser-language-variants.cjs multilingual/report.html language-menu
+node tests/browser-palette.cjs delivery/main/report.html palette-main
+node tests/browser-palette.cjs delivery/full/report.html palette-full
+node tests/browser-interaction.cjs delivery/main/report.html editorial-main
+node tests/browser-interaction.cjs delivery/full/report.html editorial-full
+node tests/browser-ink.cjs delivery/main/report.html ink-main
+node tests/browser-edit-ink.cjs delivery/main/report.html edit-main
+node tests/browser-edit-interrupt.cjs delivery/main/report.html interrupted-main
+node tests/browser-minimap.cjs delivery/main/report.html map-main
+node tests/browser-zoom.cjs delivery/main/report.html zoom-main
+node tests/browser-lightbox.cjs lightbox-qa
+node tests/browser-igv.cjs /path/to/new-real-run viewer-qa
+```
+
+The editorial tests use the eight-chapter delivery above. Use Chromium with
+fullscreen support for the interaction test; missing and denied API paths
+are also tested separately. Repeat ink, editing, minimap and zoom on the full edition and zoom
+on the classic starter. Set TAFFISH_TEST_ENGINE to chromium, firefox or webkit
+for editorial layout, language, palette, ink, editing, minimap and zoom. Firefox uses windowed mode in size matrices
+to avoid resizing to its headless screen. Simulated touch is not a device test.
+
+The input test uses Chromium and pngjs to check actual focus pixels and
+fullscreen event order. Run the viewer test on the output of test-real-run.sh.
+It checks both link/download mode and embedded display with the network blocked.
+Self-contained tracks open offline. External files or named references need a
+reader action; a report cannot carry a file that was deliberately left external.
+The structure asset inventory uses chemical/x-pdb independently of the host.
+
+For slide references, table units, artwork and interrupted navigation, and to
+check actual A4 table cells and repeated headers, run the following from the
+same app root. Use an empty QA directory, a Playwright Chromium installation
+(or set TAFFISH_TEST_BROWSER to Chrome), and a Python with pypdf and
+pdfplumber (TAFFISH_PDF_PYTHON). The notes test checks overlapping glyphs
+on bilingual A4 pages at 0, 10, 12 and 15 mm margins. Browser and PDF
+dependencies are for QA only.
+
+```sh
+export PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1
+bin/report-render new --example presentation --outdir journey/demo
+bin/report-render render --spec tests/browser/journey.toml --root journey/demo --outdir journey/delivery --validate
+node tests/browser-journey.cjs journey journey-chromium chromium
+node tests/browser-print.cjs print-qa
+node tests/browser-print-notes.cjs print-notes-qa
+```
+
 Real-run fixture preparation and source-data requirements are documented in
 `testdata/README.md`; missing real data is not replaced with fake scientific data.
-Do not publish automatically. See the [release checklist](validation/0.4.1-r1-checklist.md)
-and [machine receipt](validation/0.4.1-r1-validation-receipt.json).
+Do not publish automatically. See the [release checklist](validation/0.5.0-r1-checklist.md)
+and [candidate O machine receipt](validation/0.5.0-r1-prepublish-O.json).
 
 ## Boundaries
 
