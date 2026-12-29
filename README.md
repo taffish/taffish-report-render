@@ -1,178 +1,37 @@
-# taffish-report-render
+# TAFFISH Report Render
 
-`taffish-report-render` is a TAFFISH-native report compiler. It turns one
-structured report specification plus one local result directory into a
-standalone TAFFISH HTML report.
+TAFFISH Report Render combines a structured report specification and local results into a standalone HTML report.
 
-It does not run biological analysis, re-compute statistics, or decide scientific
-interpretation. Flows remain responsible for producing results and writing a
-report spec. The renderer is responsible for the shared TAFFISH report shell,
-fixed components, asset embedding, language switching, navigation, native
-subreport packaging, provenance sidecars, and final standalone HTML validation.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-Core model:
+**TAFFISH Tool** · `taffish-report-render` · `0.5.0-r1` · [TAFFISH Hub](https://taffish.github.io/en/apps/taffish-report-render/0.5.0-r1/)
 
-```text
-report.toml or report.manifest.json + local result root -> standalone HTML report
-```
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
-Package identity:
+## Installation
 
-- name: `taffish-report-render`
-- command: `taf-taffish-report-render`
-- TAFFISH version: `0.5.0-r1`
-- kind: `tool`
-- image candidate: `ghcr.io/taffish/taffish-report-render:0.5.0-r1`
-- runtime identity: `taffish-report-render 0.5.0-r1`
-- native platforms: `linux/amd64`, `linux/arm64`
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
 
-This is an unpublished successor candidate. Publication and system installation
-remain maintainer-controlled; use the release validation receipt for readiness,
-not the version number alone.
-
-After publication and Index acceptance, use `taf update` and
-`taf install taffish-report-render 0.5.0-r1`. Check the example command with
-`taf-taffish-report-render --version`; if your alias selects another release,
-use `taf-taffish-report-render-v0.5.0-r1` instead. When citing a report, record
-the [renderer repository](https://github.com/taffish/taffish-report-render),
-package version, spec and source provenance separately from the analysis tools.
-
-## Read and present the same results
-
-[Author guide](docs/presentation.en.md) · [中文](docs/presentation.zh.md) · [Release notes](docs/releases/0.5.0-r1.md)
-
-To preview the complete design, build the [eight-chapter editorial example](examples/editorial/README.md).
-It contains a bilingual reading roadmap, 29 slides, shared figures, local
-tables, a full-only detail and navigation back to the original evidence.
+Container platforms: `linux/amd64`, `linux/arm64`.
 
 ```sh
-taf-taffish-report-render new --example editorial --outdir riverside
-taf-taffish-report-render render --spec riverside/report.toml --root riverside --outdir delivery --validate
+taf update
+taf install taffish-report-render 0.5.0-r1
 ```
 
-Open `delivery/main/report.html` and choose Start in the sidebar. Editorial
-requests fullscreen on launch and resume. If denied, the show stays in the
-window. Esc returns to the reader unless it first cancels an edit or closes a
-panel. Use the fullscreen button to continue windowed. W toggles the pen;
-Tab / Shift+Tab cycle shapes, including a pointed, tapering arrow. Click a
-line, arrow or rectangle (including its interior) to select it, then drag the mark or its handles. Delete removes
-the selection, Esc deselects and Z undoes an edit. Toggle Q
-and drag to trace a bright curve. Each segment fades over about 1.8 seconds,
-even if you keep holding. Release only stops drawing. Use the slider or type 100–500%
-and press Enter to zoom. Click the navigator to jump or drag its viewport to
-pan. In editorial mode the header and footer stay in
-place across slides. The evidence button is disabled on unlinked slides.
-Leave pen mode to use Tab. The progress rail takes one stop: use arrows to
-preview, Enter or Space to go, or Tab to leave without jumping. The smaller
-`new --example presentation --outdir demo` is a two-plot smoke example.
-With schema 0.2 one specification can project an illustrated reader and several
-slide sequences into the same offline file. Decks reference stable component
-IDs. Optional main/full editions exclude restricted details at build time.
-Only distribute the intended edition; do not package the private _audit folder.
-Legacy schema 0.1 does not opt in. There is no separate database or downloadable
-model package; result files, including structures, are local input assets.
+## Quick Start
 
-Schema 0.2 uses the offline TAFFISH light and dark colors by default.
-Keep layout (`theme.preset`) independent of color: use `theme.palette = "teal"`
-for the previous colors or [set custom colors](docs/presentation.en.md#color-and-motion).
-The reader and slides share `theme.mode` (light, dark or system). Short
-transitions respect reduced motion; figures and data legends retain their colors.
-The reader and show share language selection. Switching languages on the same
-slide and layout keeps zoom, pan within bounds, annotations and undo history.
-
-## Container Backends
-
-Use one installed, fixed-version wrapper from a directory containing your input
-and output paths. The same report arguments apply on each backend:
+Start in a writable directory with no existing `riverside/` project.
 
 ```sh
-TAFFISH_CONTAINER_BACKEND=docker taf-taffish-report-render -- --version
-TAFFISH_CONTAINER_BACKEND=podman taf-taffish-report-render -- --version
-TAFFISH_CONTAINER_BACKEND=apptainer taf-taffish-report-render -- --version
+taf-taffish-report-render-v0.5.0-r1 new --example editorial --outdir riverside
 ```
 
-Docker and Podman require a working engine; Apptainer requires a compatible
-Linux host and a writable personal SIF cache or an administrator-prepared SIF.
-Image acquisition is a setup step; report rendering itself is offline. Linux
-amd64 native Docker/Podman/Apptainer and arm64 native Docker/Podman were checked
-with offline probes and the generated launcher. See the candidate receipt for
-the exact build and remaining review gates. No database, model mount or service
-port is required. Supply report assets, including any PDB files, under your input root.
+Open `riverside/report.toml` to inspect the example before rendering.
 
-On Linux, Docker's default container root can create root-owned output
-directories. Select the host UID/GID as a local runtime policy when outputs
-must remain writable/removable by the ordinary host user:
+## Usage
 
-```sh
-TAFFISH_CONTAINER_BACKEND=docker \
-TAFFISH_DOCKER_RUN_ARGS="--user $(id -u):$(id -g)" \
-  taf-taffish-report-render render --spec my-run/report.toml --root my-run \
-  --out my-run/new-report/report.html --validate
-```
-
-Rootless Podman and Apptainer use the normal user on the validated Linux host.
-The renderer requires no root-only writes; it does not chmod/chown user inputs
-or output trees at startup. The UID/GID choice is a site policy, not a new app
-requirement or permission escalation.
-
-The wrapper deliberately exposes a stable renderer subcommand interface
-(`command_mode = false`), not arbitrary automatic executable dispatch. `--help`
-and `--version` refer to the wrapper; `-- --help` and `-- --version` query the
-container's renderer. The two-line TAF entry uses the native quoted container
-heredoc switch (`<'container:...>`) and bundled Bash. This prevents the host shell
-from expanding dollar signs or substitutions when TAFFISH selects heredoc mode.
-No extra entrypoint script or service is introduced. The CLI uses file arguments,
-not stdin for report specs/assets.
-
-### Machine-readable help
-
-[docs/interface.cwl](docs/interface.cwl) is the bundled English `help-v1` description
-for this package. In a compatible reader, start with `#main` for packaged help,
-`#new` for an editable example or `#render` for an ordinary report, a set of
-editions or one selected edition. For a shell preview without execution use
-`taf-taffish-report-render --compile render --help`. To actually run native help
-use `taf-taffish-report-render -- render --help`.
-
-Examples referring to local resources require real files and the original asset
-tree. Only stdout is captured by these CWL entries. Keep the working directory
-and check the actual output files, sibling indexes, exit status and stderr.
-Use a fresh destination: an ordinary `render --force` can also replace indexes
-next to the HTML. Keep the batch `_audit` directory private.
-
-### Paths containing spaces or shell punctuation
-
-TAFFISH 0.11.0 and 0.12.0 expand `*ARGV*` as shell text, so ordinary single-layer shell
-quoting does not preserve wrapper argument boundaries. Keep one literal quoting
-layer in each affected argument (same workaround on all three backends):
-
-```sh
-taf-taffish-report-render new --outdir '"report with spaces"'
-taf-taffish-report-render render --spec '"report with spaces/report.toml"' \
-  --root '"report with spaces"' --out '"report with spaces/04_reports/report.html"' --validate
-```
-
-For single-line paths (including apostrophes, `$`, semicolons and Unicode), call the
-wrapper from Python with `subprocess.run([wrapper, *map(shlex.quote, args)], check=True)`.
-Do not interpolate untrusted filenames into a shell string. This is the narrow
-workaround for the current TAFFISH core, not a claim that plain quoted argv was
-fixed. Wrapper paths containing newlines/heredoc delimiters are not supported;
-use ordinary single-line paths or direct container argv for those cases.
-Direct container `report-render` takes normal argv and needs no extra layer.
-`new` prints a wrapper command escaped for both layers. Keep free-text titles
-inside TOML/JSON; there are no `new --title-en/--title-zh` options.
-
-Runtime writes: explicit HTML/sidecar output paths and temporary scratch only.
-No project input, installation tree, bundled runtime, system cache or model/database
-root needs modification. Python bytecode writes are disabled. Large scientific
-inputs remain user-owned; the renderer does not download or select them.
-
-The report spec is the only structural configuration input. Users do not write
-custom HTML, JavaScript, CSS, or per-report code. The result root provides data
-assets such as tables, plots, PDB files, Newick trees, alignments, text files,
-and native HTML/QC reports. Optional browser runtimes such as ECharts, NGL, and
-IGV are managed by the tool/image and are activated by TOML components.
-
-## Directory Model
+### Directory Model
 
 The three render arguments have different jobs:
 
@@ -226,7 +85,7 @@ my-run/03_results/plots/pca.png
 The final HTML is the file to share with readers. The copied spec, normalized
 manifest, and asset indexes written next to it are audit/debug sidecars.
 
-## Quick Start
+### Additional examples
 
 List available components:
 
@@ -269,7 +128,7 @@ All `source`, `image`, `path`, and similar asset fields are resolved relative to
 `--root`. Absolute paths and path traversal outside the result root are rejected
 so reports do not accidentally embed maintainer-local files.
 
-## Documentation
+### Documentation
 
 User-facing documentation is split by language:
 
@@ -289,7 +148,7 @@ User-facing documentation is split by language:
 The command-line help is intentionally concise and terminal-oriented. Detailed
 field explanations live in the manuals above.
 
-## Stable Components
+### Stable Components
 
 Current stable components include:
 
@@ -362,7 +221,7 @@ Use `taf-taffish-report-render component-doc COMPONENT` for concise CLI field
 documentation, or read the full
 [component reference](docs/components.en.md).
 
-## Reading-Follow and Hierarchical Navigation (0.4.1)
+### Reading-Follow and Hierarchical Navigation (0.4.1)
 
 Sections can declare `toc.parent`, `toc.collapsed`, and localized `toc.title`.
 Every component can declare `toc.visible` and `toc.title`. Hiding a TOC entry
@@ -378,7 +237,60 @@ Existing 0.4.0 TOML remains valid, but the default interaction intentionally cha
 Version 0.5.0 retains the 0.4.1 navigation defaults. See [English](docs/toc.en.md) /
 [中文](docs/toc.zh.md) and [minimal example](examples/toc-minimal/report.toml).
 
-## Output Contract
+### TAFFISH help
+
+```sh
+taf-taffish-report-render-v0.5.0-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/taffish-report-render/0.5.0-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Read and present the same results
+
+[Author guide](docs/presentation.en.md) · [中文](docs/presentation.zh.md) · [Release notes](docs/releases/0.5.0-r1.md)
+
+To preview the complete design, build the [eight-chapter editorial example](examples/editorial/README.md).
+It contains a bilingual reading roadmap, 29 slides, shared figures, local
+tables, a full-only detail and navigation back to the original evidence.
+
+```sh
+taf-taffish-report-render new --example editorial --outdir riverside
+taf-taffish-report-render render --spec riverside/report.toml --root riverside --outdir delivery --validate
+```
+
+Open `delivery/main/report.html` and choose Start in the sidebar. Editorial
+requests fullscreen on launch and resume. If denied, the show stays in the
+window. Esc returns to the reader unless it first cancels an edit or closes a
+panel. Use the fullscreen button to continue windowed. W toggles the pen;
+Tab / Shift+Tab cycle shapes, including a pointed, tapering arrow. Click a
+line, arrow or rectangle (including its interior) to select it, then drag the mark or its handles. Delete removes
+the selection, Esc deselects and Z undoes an edit. Toggle Q
+and drag to trace a bright curve. Each segment fades over about 1.8 seconds,
+even if you keep holding. Release only stops drawing. Use the slider or type 100–500%
+and press Enter to zoom. Click the navigator to jump or drag its viewport to
+pan. In editorial mode the header and footer stay in
+place across slides. The evidence button is disabled on unlinked slides.
+Leave pen mode to use Tab. The progress rail takes one stop: use arrows to
+preview, Enter or Space to go, or Tab to leave without jumping. The smaller
+`new --example presentation --outdir demo` is a two-plot smoke example.
+With schema 0.2 one specification can project an illustrated reader and several
+slide sequences into the same offline file. Decks reference stable component
+IDs. Optional main/full editions exclude restricted details at build time.
+Only distribute the intended edition; do not package the private _audit folder.
+Legacy schema 0.1 does not opt in. There is no separate database or downloadable
+model package; result files, including structures, are local input assets.
+
+Schema 0.2 uses the offline TAFFISH light and dark colors by default.
+Keep layout (`theme.preset`) independent of color: use `theme.palette = "teal"`
+for the previous colors or [set custom colors](docs/presentation.en.md#color-and-motion).
+The reader and slides share `theme.mode` (light, dark or system). Short
+transitions respect reduced motion; figures and data legends retain their colors.
+The reader and show share language selection. Switching languages on the same
+slide and layout keeps zoom, pan within bounds, annotations and undo history.
+
+### Output Contract
 
 The primary deliverable is one standalone HTML file. The renderer also writes
 audit sidecars next to the report, including:
@@ -404,7 +316,149 @@ and `inspect-html` counts as separate contracts.
 effective note layout plus the valid structured-item count. This makes the
 default `auto` decision auditable without rewriting the normalized spec.
 
-## Testing Contract
+## Technical Details
+
+Release: [v0.5.0-r1](https://github.com/taffish/taffish-report-render/tree/v0.5.0-r1) · [Package manifest](https://github.com/taffish/taffish-report-render/blob/728e98b2c810922b65ed192b286fcedbff8a8cbc/taffish.toml) · Image: `ghcr.io/taffish/taffish-report-render:0.5.0-r1`
+
+<details>
+<summary>Package overview</summary>
+
+`taffish-report-render` is a TAFFISH-native report compiler. It turns one
+structured report specification plus one local result directory into a
+standalone TAFFISH HTML report.
+
+It does not run biological analysis, re-compute statistics, or decide scientific
+interpretation. Flows remain responsible for producing results and writing a
+report spec. The renderer is responsible for the shared TAFFISH report shell,
+fixed components, asset embedding, language switching, navigation, native
+subreport packaging, provenance sidecars, and final standalone HTML validation.
+
+Core model:
+
+```text
+report.toml or report.manifest.json + local result root -> standalone HTML report
+```
+
+Package identity:
+
+- name: `taffish-report-render`
+- command: `taf-taffish-report-render`
+- TAFFISH version: `0.5.0-r1`
+- kind: `tool`
+- image: `ghcr.io/taffish/taffish-report-render:0.5.0-r1`
+- runtime identity: `taffish-report-render 0.5.0-r1`
+- native platforms: `linux/amd64`, `linux/arm64`
+
+This release is published and indexed. System installation remains under
+maintainer control. Check the release validation receipt for readiness,
+not the version number alone.
+
+Run `taf update` and
+`taf install taffish-report-render 0.5.0-r1`. Check the example command with
+`taf-taffish-report-render --version`; if your alias selects another release,
+use `taf-taffish-report-render-v0.5.0-r1` instead. When citing a report, record
+the [renderer repository](https://github.com/taffish/taffish-report-render),
+package version, spec and source provenance separately from the analysis tools.
+
+</details>
+
+<details>
+<summary>Container Backends</summary>
+
+Use one installed, fixed-version wrapper from a directory containing your input
+and output paths. The same report arguments apply on each backend:
+
+```sh
+TAFFISH_CONTAINER_BACKEND=docker taf-taffish-report-render -- --version
+TAFFISH_CONTAINER_BACKEND=podman taf-taffish-report-render -- --version
+TAFFISH_CONTAINER_BACKEND=apptainer taf-taffish-report-render -- --version
+```
+
+Docker and Podman require a working engine; Apptainer requires a compatible
+Linux host and a writable personal SIF cache or an administrator-prepared SIF.
+Image acquisition is a setup step; report rendering itself is offline. Linux
+amd64 native Docker/Podman/Apptainer and arm64 native Docker/Podman were checked
+with offline probes and the generated launcher. See the candidate receipt for
+the exact build and remaining review gates. No database, model mount or service
+port is required. Supply report assets, including any PDB files, under your input root.
+
+On Linux, Docker's default container root can create root-owned output
+directories. Select the host UID/GID as a local runtime policy when outputs
+must remain writable/removable by the ordinary host user:
+
+```sh
+TAFFISH_CONTAINER_BACKEND=docker \
+TAFFISH_DOCKER_RUN_ARGS="--user $(id -u):$(id -g)" \
+  taf-taffish-report-render render --spec my-run/report.toml --root my-run \
+  --out my-run/new-report/report.html --validate
+```
+
+Rootless Podman and Apptainer use the normal user on the validated Linux host.
+The renderer requires no root-only writes; it does not chmod/chown user inputs
+or output trees at startup. The UID/GID choice is a site policy, not a new app
+requirement or permission escalation.
+
+The wrapper deliberately exposes a stable renderer subcommand interface
+(`command_mode = false`), not arbitrary automatic executable dispatch. `--help`
+and `--version` refer to the wrapper; `-- --help` and `-- --version` query the
+container's renderer. The two-line TAF entry uses the native quoted container
+heredoc switch (`<'container:...>`) and bundled Bash. This prevents the host shell
+from expanding dollar signs or substitutions when TAFFISH selects heredoc mode.
+No extra entrypoint script or service is introduced. The CLI uses file arguments,
+not stdin for report specs/assets.
+
+#### Machine-readable help
+
+[docs/interface.cwl](docs/interface.cwl) is the bundled English `help-v1` description
+for this package. In a compatible reader, start with `#main` for packaged help,
+`#new` for an editable example or `#render` for an ordinary report, a set of
+editions or one selected edition. For a shell preview without execution use
+`taf-taffish-report-render --compile render --help`. To actually run native help
+use `taf-taffish-report-render -- render --help`.
+
+Examples referring to local resources require real files and the original asset
+tree. Only stdout is captured by these CWL entries. Keep the working directory
+and check the actual output files, sibling indexes, exit status and stderr.
+Use a fresh destination: an ordinary `render --force` can also replace indexes
+next to the HTML. Keep the batch `_audit` directory private.
+
+#### Paths containing spaces or shell punctuation
+
+TAFFISH 0.11.0 and 0.12.0 expand `*ARGV*` as shell text, so ordinary single-layer shell
+quoting does not preserve wrapper argument boundaries. Keep one literal quoting
+layer in each affected argument (same workaround on all three backends):
+
+```sh
+taf-taffish-report-render new --outdir '"report with spaces"'
+taf-taffish-report-render render --spec '"report with spaces/report.toml"' \
+  --root '"report with spaces"' --out '"report with spaces/04_reports/report.html"' --validate
+```
+
+For single-line paths (including apostrophes, `$`, semicolons and Unicode), call the
+wrapper from Python with `subprocess.run([wrapper, *map(shlex.quote, args)], check=True)`.
+Do not interpolate untrusted filenames into a shell string. This is the narrow
+workaround for the current TAFFISH core, not a claim that plain quoted argv was
+fixed. Wrapper paths containing newlines/heredoc delimiters are not supported;
+use ordinary single-line paths or direct container argv for those cases.
+Direct container `report-render` takes normal argv and needs no extra layer.
+`new` prints a wrapper command escaped for both layers. Keep free-text titles
+inside TOML/JSON; there are no `new --title-en/--title-zh` options.
+
+Runtime writes: explicit HTML/sidecar output paths and temporary scratch only.
+No project input, installation tree, bundled runtime, system cache or model/database
+root needs modification. Python bytecode writes are disabled. Large scientific
+inputs remain user-owned; the renderer does not download or select them.
+
+The report spec is the only structural configuration input. Users do not write
+custom HTML, JavaScript, CSS, or per-report code. The result root provides data
+assets such as tables, plots, PDB files, Newick trees, alignments, text files,
+and native HTML/QC reports. Optional browser runtimes such as ECharts, NGL, and
+IGV are managed by the tool/image and are activated by TOML components.
+
+</details>
+
+<details>
+<summary>Testing Contract</summary>
 
 Maintainer regression tests generate reports from TOML specs through the tool
 CLI only. Test scripts must not hand-write, patch, or copy final HTML. Generated
@@ -421,7 +475,10 @@ The two orchestrators remain `tests/smoke.sh` and `tests/test-real-run.sh`.
 fixtures/checkers, not alternative renderers.
 Smoke requires a fresh output directory; it does not delete an existing path.
 
-## Reproducible Candidate Build
+</details>
+
+<details>
+<summary>Reproducible Candidate Build</summary>
 
 Run from the app root, matching canonical Action `context: .` and
 `file: docker/Dockerfile`:
@@ -437,8 +494,8 @@ docker run --rm --network none --read-only --tmpfs /tmp:rw,exec,nosuid,nodev \
 
 Use the matching tag/platform on an amd64 host. A cross-architecture build can
 use local emulation, but that is not native runtime evidence. The canonical
-Action builds on native runners; local success does not claim that unpublished
-GitHub Actions have run. Base-image digest and bundled runtime checksums are
+Action builds on native runners; local success is not evidence of a public
+GitHub Actions run. Base-image digest and bundled runtime checksums are
 fixed in the Dockerfile; generated image IDs can differ with builder metadata.
 
 The final image copies the cleaned Python/Alpine runtime from a pinned seed
@@ -530,7 +587,10 @@ Real-run fixture preparation and source-data requirements are documented in
 Do not publish automatically. See the [release checklist](validation/0.5.0-r1-checklist.md)
 and [candidate O machine receipt](validation/0.5.0-r1-prepublish-O.json).
 
-## Boundaries
+</details>
+
+<details>
+<summary>Boundaries</summary>
 
 Use this renderer when a flow already has result assets and needs a stable
 TAFFISH report. Do not use it as:
@@ -544,7 +604,13 @@ TAFFISH report. Do not use it as:
 When a report needs new visual behavior, add or extend a fixed renderer
 component and document its TOML contract instead of writing one-off report code.
 
-## License
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+### License
 
 The TAFFISH app, renderer source, Dockerfile, documentation, and report shell are
 licensed under Apache-2.0. Bundled browser runtimes retain their upstream
@@ -560,3 +626,7 @@ https://www.gnu.org/software/bash/bash.html and its Alpine packaging source is
 The image's `/lib/apk/db/installed` retains package identity/source metadata;
 `bash --version` exposes the upstream copyright/license notice. The distribution's
 base-runtime licenses remain separate from the renderer and report data.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
