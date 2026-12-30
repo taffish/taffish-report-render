@@ -8,6 +8,10 @@ TAFFISH Report Render combines a structured report specification and local resul
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**TAFFISH Report Render 0.5.0** runs `report-render` internally. Give a subcommand such as `init`, `lint`, `render` or `inspect-html` directly to `taf-taffish-report-render`. The renderer takes a local report specification and existing results.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
