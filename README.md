@@ -8,7 +8,7 @@ TAFFISH Report Render combines a structured report specification and local resul
 
 **TAFFISH Tool** · `taffish-report-render` · `0.5.0-r1`
 
-📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/taffish-report-render/0.5.0-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/taffish-report-render/0.5.0-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/taffish-report-render) and [GHCR](https://github.com/taffish/taffish-report-render/pkgs/container/taffish-report-render).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
