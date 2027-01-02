@@ -2,9 +2,14 @@
 
 TAFFISH Report Render combines a structured report specification and local results into a standalone HTML report.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+[TAFFISH](https://taffish.com) develops and maintains this renderer and its container images.
 
-**TAFFISH Tool** · `taffish-report-render` · `0.5.0-r1` · [TAFFISH Hub](https://taffish.github.io/en/apps/taffish-report-render/0.5.0-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `taffish-report-render` · `0.5.0-r1`
+
+📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/taffish-report-render/0.5.0-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/taffish-report-render) and [GHCR](https://github.com/taffish/taffish-report-render/pkgs/container/taffish-report-render).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
